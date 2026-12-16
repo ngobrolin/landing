@@ -76,7 +76,7 @@ describe("episode-pipeline skill: references", () => {
 
 describe("episode-pipeline skill: human-owned steps stay out of its commands", () => {
   it("never instructs a sync, audio extraction, upload or paid transcription", () => {
-    const forbidden = /tsx scripts\/(fetch-playlist|extract-audio|upload-s3)\.ts|transcribe:openai|gh pr merge|git push/;
+    const forbidden = /tsx scripts\/(fetch-playlist|extract-audio|upload-gcs)\.ts|transcribe:openai|gh pr merge|git push/;
     expect(commandLines.filter((line) => forbidden.test(line))).toEqual([]);
   });
 

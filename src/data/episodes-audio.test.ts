@@ -4,7 +4,7 @@ import rawEpisodes from "./episodes.json";
 // The podcast pipeline has two independent sources of truth for how long an
 // episode is: `duration`, copied from the YouTube video snippet by
 // scripts/fetch-playlist.ts, and `audioDuration`, measured with ffprobe by
-// scripts/upload-s3.ts after the mp3 is encoded.
+// scripts/upload-gcs.ts after the mp3 is encoded.
 //
 // src/lib/podcast.test.ts already guards the file-size-to-duration ratio, which
 // catches a truncated upload. It cannot catch a *complete* mp3 that belongs to

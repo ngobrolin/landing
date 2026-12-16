@@ -11,7 +11,7 @@ import { getEpisodes } from './episodes';
 import { getPodcastEpisodes } from './podcast';
 
 const complete = {
-  audioUrl: 'https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/abc.mp3',
+  audioUrl: 'https://storage.googleapis.com/ngobrolinweb-podcast/audio/abc.mp3',
   audioDuration: 5100,
   audioFileSize: 81_600_000,
 };

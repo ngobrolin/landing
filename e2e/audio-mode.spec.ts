@@ -28,13 +28,13 @@ const pathOf = (ep: RawEpisode) => `/episodes/${resolveSlug(ep)}`;
 const withAudio = EPISODES.find((ep) => hasAudio(ep) && TRANSCRIPT_IDS.has(ep.videoId));
 const withoutAudio = EPISODES.find((ep) => !hasAudio(ep));
 
-const AUDIO_HOST = 'https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/**';
+const AUDIO_HOST = 'https://storage.googleapis.com/ngobrolinweb-podcast/**';
 const MODE_KEY = 'ngobrolin:media-mode';
 const RATE_KEY = 'ngobrolin:playback-rate';
 
 /**
  * Two minutes of 8 kHz unsigned 8-bit silence. The real mp3s are ~80 MB on
- * S3; the suite stubs that host so it never depends on the network and so a
+ * GCS; the suite stubs that host so it never depends on the network and so a
  * test can count exactly when the page asks for audio.
  */
 function silentWav(seconds = 120): Buffer {
@@ -61,7 +61,7 @@ const WAV = silentWav();
 
 /**
  * Stub the audio host and return a live list of the audio urls requested.
- * Honours Range like S3 does; without it Chrome treats the file as unseekable.
+ * Honours Range like GCS does; without it Chrome treats the file as unseekable.
  */
 async function stubAudio(page: Page, mode: 'ok' | 'fail' = 'ok'): Promise<string[]> {
   const requested: string[] = [];
