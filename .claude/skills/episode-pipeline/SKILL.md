@@ -25,7 +25,7 @@ This file adds order, gates and hand-offs. The rules for each stage live where t
 
 Never, in any mode: edit `src/data/episodes.json` or a slug, delete or overwrite an existing
 transcript or summary, run `scripts/fetch-playlist.ts`, `scripts/extract-audio.ts` or
-`scripts/upload-s3.ts`, use paid ASR (the OpenAI Whisper generator), merge, push to `main`, deploy.
+`scripts/upload-gcs.ts`, use paid ASR (the OpenAI Whisper generator), merge, push to `main`, deploy.
 A playlist gap is fixed by a human in YouTube; the read-only `YOUTUBE_API_KEY` cannot add a video.
 
 A prepared skill is not an enabled schedule, and neither is an authorized production run.
@@ -148,8 +148,8 @@ should touch only the new videos' entries. Done when no tag left the file.
 
 **8. Audio: status and hand-off only.** List "No podcast audio" IDs. Do not extract or upload.
 Uploads belong to Riza by default. Hand off each ID with the two steps in "Podcast audio pipeline"
-in `AGENTS.md`, including the `aws s3api head-object` check, because `upload-s3.ts` overwrites
-without checking, and the reminder to commit the `episodes.json` edit it makes. Audio blocked
+in `AGENTS.md` (`scripts/extract-audio.ts` then `scripts/upload-gcs.ts`), along with the reminder
+to commit the `episodes.json` edit `upload-gcs.ts` makes. Audio blocked
 never hides finished text work, and a run with audio gaps is never reported as fully complete.
 Done when each gap has an owner and next step.
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Superseded by [ADR-003](003-audio-podcast-hosting-gcs.md)
 
 ## Date
 

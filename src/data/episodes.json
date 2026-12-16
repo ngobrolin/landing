@@ -38,7 +38,7 @@
     "position": 3,
     "duration": "PT1H54M42S",
     "slug": "Nq3uKguMNCA-state-of-devs-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Nq3uKguMNCA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Nq3uKguMNCA.mp3",
     "audioDuration": 6881,
     "audioFileSize": 110097179
   },
@@ -71,7 +71,7 @@
     "position": 7,
     "duration": "PT1H34M6S",
     "slug": "HeA7bGiTMMA-laracon-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/HeA7bGiTMMA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/HeA7bGiTMMA.mp3",
     "audioDuration": 5645,
     "audioFileSize": 90321858
   },
@@ -84,7 +84,7 @@
     "position": 8,
     "duration": "PT1H13M1S",
     "slug": "6PTamSfxRM4-ngobrolin-rails-world-conference-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/6PTamSfxRM4.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/6PTamSfxRM4.mp3",
     "audioDuration": 4380,
     "audioFileSize": 70082185
   },
@@ -97,7 +97,7 @@
     "position": 9,
     "duration": "PT1H20M17S",
     "slug": "-DdLCXFsrRY-diskusi-bebas-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/-DdLCXFsrRY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/-DdLCXFsrRY.mp3",
     "audioDuration": 4816,
     "audioFileSize": 77060849
   },
@@ -110,7 +110,7 @@
     "position": 10,
     "duration": "PT1H31M35S",
     "slug": "_VoS7mnsUdQ-bedah-buku-panduan-coding-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/_VoS7mnsUdQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/_VoS7mnsUdQ.mp3",
     "audioDuration": 5495,
     "audioFileSize": 87919847
   },
@@ -123,7 +123,7 @@
     "position": 11,
     "duration": "PT1H50M39S",
     "slug": "JJqLKn25DJI-pengaruh-kecerdasan-buatan-terhadap-kecerdasan-manusia-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/JJqLKn25DJI.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/JJqLKn25DJI.mp3",
     "audioDuration": 6638,
     "audioFileSize": 106210577
   },
@@ -136,7 +136,7 @@
     "position": 12,
     "duration": "PT1H31M38S",
     "slug": "0RCXRNHhBfo-modern-web-ui-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/0RCXRNHhBfo.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/0RCXRNHhBfo.mp3",
     "audioDuration": 5498,
     "audioFileSize": 87965405
   },
@@ -149,7 +149,7 @@
     "position": 13,
     "duration": "PT1H24M39S",
     "slug": "qei6_h3wwPY-model-context-protocol-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/qei6_h3wwPY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/qei6_h3wwPY.mp3",
     "audioDuration": 5078,
     "audioFileSize": 81256742
   },
@@ -162,7 +162,7 @@
     "position": 14,
     "duration": "PT1H19M35S",
     "slug": "-TwyNC_SSFY-local-development-server-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/-TwyNC_SSFY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/-TwyNC_SSFY.mp3",
     "audioDuration": 4775,
     "audioFileSize": 76399639
   },
@@ -175,7 +175,7 @@
     "position": 15,
     "duration": "PT1H28M46S",
     "slug": "YBFDo2jSSJA-state-of-css-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/YBFDo2jSSJA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/YBFDo2jSSJA.mp3",
     "audioDuration": 5326,
     "audioFileSize": 85211472
   },
@@ -188,7 +188,7 @@
     "position": 16,
     "duration": "PT1H18M53S",
     "slug": "wHi7Q711vW8-liputan-langsung-google-io-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/wHi7Q711vW8.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/wHi7Q711vW8.mp3",
     "audioDuration": 4732,
     "audioFileSize": 75717529
   },
@@ -201,7 +201,7 @@
     "position": 17,
     "duration": "PT1H44M22S",
     "slug": "oNrHsiogsQY-ngobrolin-state-of-ai-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/oNrHsiogsQY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/oNrHsiogsQY.mp3",
     "audioDuration": 6261,
     "audioFileSize": 100181098
   },
@@ -214,7 +214,7 @@
     "position": 18,
     "duration": "PT1H28M50S",
     "slug": "eexwOhPaMso-tailwind-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/eexwOhPaMso.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/eexwOhPaMso.mp3",
     "audioDuration": 5329,
     "audioFileSize": 85271658
   },
@@ -227,7 +227,7 @@
     "position": 19,
     "duration": "PT1H9M6S",
     "slug": "a_MmIT8QLxI-pekerja-web-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/a_MmIT8QLxI.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/a_MmIT8QLxI.mp3",
     "audioDuration": 4145,
     "audioFileSize": 66324315
   },
@@ -240,7 +240,7 @@
     "position": 20,
     "duration": "PT1H26M10S",
     "slug": "nJhk892C4_U-bedah-framework-anvia-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/nJhk892C4_U.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/nJhk892C4_U.mp3",
     "audioDuration": 5169,
     "audioFileSize": 82710404
   },
@@ -253,7 +253,7 @@
     "position": 21,
     "duration": "PT1H27M35S",
     "slug": "80Cnky1uvyk-testing-dengan-playwright-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/80Cnky1uvyk.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/80Cnky1uvyk.mp3",
     "audioDuration": 5255,
     "audioFileSize": 84074623
   },
@@ -266,7 +266,7 @@
     "position": 22,
     "duration": "PT1H21M33S",
     "slug": "JUu7WUGt1eU-optimasi-javascript-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/JUu7WUGt1eU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/JUu7WUGt1eU.mp3",
     "audioDuration": 4892,
     "audioFileSize": 78273768
   },
@@ -279,7 +279,7 @@
     "position": 23,
     "duration": "PT1H31M53S",
     "slug": "hDtImY8hikU-google-io-2026-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/hDtImY8hikU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/hDtImY8hikU.mp3",
     "audioDuration": 5512,
     "audioFileSize": 88192774
   },
@@ -292,7 +292,7 @@
     "position": 24,
     "duration": "PT1H23M48S",
     "slug": "dD1AajkCSe0-alat-desain-ai-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/dD1AajkCSe0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/dD1AajkCSe0.mp3",
     "audioDuration": 5027,
     "audioFileSize": 80436705
   },
@@ -305,7 +305,7 @@
     "position": 25,
     "duration": "PT1H33M23S",
     "slug": "_BnH4kIsSwk-bedah-web-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/_BnH4kIsSwk.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/_BnH4kIsSwk.mp3",
     "audioDuration": 5602,
     "audioFileSize": 89635151
   },
@@ -318,7 +318,7 @@
     "position": 26,
     "duration": "PT1H39M31S",
     "slug": "4vHgtGtsDFg-zona-waktu-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/4vHgtGtsDFg.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/4vHgtGtsDFg.mp3",
     "audioDuration": 5970,
     "audioFileSize": 95523778
   },
@@ -331,7 +331,7 @@
     "position": 27,
     "duration": "PT1H5M59S",
     "slug": "Edez-dpX0Hw-vite-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Edez-dpX0Hw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Edez-dpX0Hw.mp3",
     "audioDuration": 3959,
     "audioFileSize": 63340085
   },
@@ -344,7 +344,7 @@
     "position": 28,
     "duration": "PT1H25M33S",
     "slug": "g6gKeLGYPQU-scam-dan-penipuan-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/g6gKeLGYPQU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/g6gKeLGYPQU.mp3",
     "audioDuration": 5132,
     "audioFileSize": 82118991
   },
@@ -357,7 +357,7 @@
     "position": 29,
     "duration": "PT1H45M42S",
     "slug": "YoeCPP6c2LI-bedah-situs-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/YoeCPP6c2LI.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/YoeCPP6c2LI.mp3",
     "audioDuration": 6341,
     "audioFileSize": 101461306
   },
@@ -370,7 +370,7 @@
     "position": 30,
     "duration": "PT1H41M30S",
     "slug": "KJ96IaRARvQ-bedah-situs-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/KJ96IaRARvQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/KJ96IaRARvQ.mp3",
     "audioDuration": 6089,
     "audioFileSize": 97425074
   },
@@ -383,7 +383,7 @@
     "position": 31,
     "duration": "PT1H51M16S",
     "slug": "qlL_42q4mUE-project-management-tools-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/qlL_42q4mUE.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/qlL_42q4mUE.mp3",
     "audioDuration": 6675,
     "audioFileSize": 106807422
   },
@@ -396,7 +396,7 @@
     "position": 32,
     "duration": "PT1H14M9S",
     "slug": "UMNXxUqlZS0-ngobrolin-otorisasi",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/UMNXxUqlZS0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/UMNXxUqlZS0.mp3",
     "audioDuration": 4449,
     "audioFileSize": 71183925
   },
@@ -409,7 +409,7 @@
     "position": 33,
     "duration": "PT1H58M42S",
     "slug": "00ZHWKLlp5g-stack-dan-tools-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/00ZHWKLlp5g.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/00ZHWKLlp5g.mp3",
     "audioDuration": 7122,
     "audioFileSize": 113949509
   },
@@ -422,7 +422,7 @@
     "position": 34,
     "duration": "PT1H25M33S",
     "slug": "TdgJMT3NrRM-library-animasi-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/TdgJMT3NrRM.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/TdgJMT3NrRM.mp3",
     "audioDuration": 5133,
     "audioFileSize": 82122335
   },
@@ -435,7 +435,7 @@
     "position": 35,
     "duration": "PT2H3M32S",
     "slug": "c5RSiDy2sRM-computational-thinking-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/c5RSiDy2sRM.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/c5RSiDy2sRM.mp3",
     "audioDuration": 7412,
     "audioFileSize": 118592617
   },
@@ -448,7 +448,7 @@
     "position": 36,
     "duration": "PT1H55M3S",
     "slug": "Tkh8-LleLws-alat-pengkodean-agen-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Tkh8-LleLws.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Tkh8-LleLws.mp3",
     "audioDuration": 6902,
     "audioFileSize": 110434472
   },
@@ -461,7 +461,7 @@
     "position": 37,
     "duration": "PT1H14M1S",
     "slug": "ZcYNuHirHOA-agentic-ai-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ZcYNuHirHOA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ZcYNuHirHOA.mp3",
     "audioDuration": 4441,
     "audioFileSize": 71056447
   },
@@ -474,7 +474,7 @@
     "position": 38,
     "duration": "PT1H47M32S",
     "slug": "Qh0ImRYTync-css-wrapped-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Qh0ImRYTync.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Qh0ImRYTync.mp3",
     "audioDuration": 6452,
     "audioFileSize": 103232199
   },
@@ -487,7 +487,7 @@
     "position": 39,
     "duration": "PT1H41M19S",
     "slug": "lPTtyv8Hzgs-ngobrolin-gemini-3-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/lPTtyv8Hzgs.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/lPTtyv8Hzgs.mp3",
     "audioDuration": 6079,
     "audioFileSize": 97261652
   },
@@ -500,7 +500,7 @@
     "position": 40,
     "duration": "PT1H37M4S",
     "slug": "puCZUlxrSpg-webai-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/puCZUlxrSpg.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/puCZUlxrSpg.mp3",
     "audioDuration": 5824,
     "audioFileSize": 93182789
   },
@@ -513,7 +513,7 @@
     "position": 41,
     "duration": "PT1H42M34S",
     "slug": "yfgMjKu89u0-serba-serbi-pengujian-vitest-jest-dkk-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/yfgMjKu89u0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/yfgMjKu89u0.mp3",
     "audioDuration": 6153,
     "audioFileSize": 98451582
   },
@@ -526,7 +526,7 @@
     "position": 42,
     "duration": "PT1H53M24S",
     "slug": "aY57UgFCC48-kisah-kisah-menyeramkan-dgn-zainfathoni-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/aY57UgFCC48.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/aY57UgFCC48.mp3",
     "audioDuration": 6803,
     "audioFileSize": 108849153
   },
@@ -539,7 +539,7 @@
     "position": 43,
     "duration": "PT1H29M15S",
     "slug": "x1jm57leZW0-ngobrolin-css-unit-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/x1jm57leZW0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/x1jm57leZW0.mp3",
     "audioDuration": 5354,
     "audioFileSize": 85671644
   },
@@ -552,7 +552,7 @@
     "position": 44,
     "duration": "PT1H38M38S",
     "slug": "uPiv9JbEOPA-desain-aplikasi-cli-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/uPiv9JbEOPA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/uPiv9JbEOPA.mp3",
     "audioDuration": 5917,
     "audioFileSize": 94674903
   },
@@ -565,7 +565,7 @@
     "position": 45,
     "duration": "PT1H45M19S",
     "slug": "_H9EkkzDGTs-file-upload-strategy-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/_H9EkkzDGTs.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/_H9EkkzDGTs.mp3",
     "audioDuration": 6319,
     "audioFileSize": 101097682
   },
@@ -578,7 +578,7 @@
     "position": 46,
     "duration": "PT1H28M12S",
     "slug": "7WbdKRP1QY4-toolkit-modern-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/7WbdKRP1QY4.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/7WbdKRP1QY4.mp3",
     "audioDuration": 5292,
     "audioFileSize": 84671050
   },
@@ -591,7 +591,7 @@
     "position": 47,
     "duration": "PT1H24M6S",
     "slug": "3C-psD7dx9w-ngobrolin-jwt-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/3C-psD7dx9w.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/3C-psD7dx9w.mp3",
     "audioDuration": 5046,
     "audioFileSize": 80729695
   },
@@ -604,7 +604,7 @@
     "position": 48,
     "duration": "PT1H35M24S",
     "slug": "2Y7gmbdrnqc-ngobrolin-dokumentasi-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/2Y7gmbdrnqc.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/2Y7gmbdrnqc.mp3",
     "audioDuration": 5724,
     "audioFileSize": 91582423
   },
@@ -617,7 +617,7 @@
     "position": 49,
     "duration": "PT1H30M17S",
     "slug": "Lg3hspyi4eg-fundamental-javascript-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Lg3hspyi4eg.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Lg3hspyi4eg.mp3",
     "audioDuration": 5416,
     "audioFileSize": 86660536
   },
@@ -630,7 +630,7 @@
     "position": 50,
     "duration": "PT1H21M44S",
     "slug": "p4Gk1NTKYoo-io-connect-shanghai-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/p4Gk1NTKYoo.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/p4Gk1NTKYoo.mp3",
     "audioDuration": 4903,
     "audioFileSize": 78455161
   },
@@ -643,7 +643,7 @@
     "position": 51,
     "duration": "PT1H29M20S",
     "slug": "cYH8NfEPPu0-stackoverflow-survey-2025-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/cYH8NfEPPu0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/cYH8NfEPPu0.mp3",
     "audioDuration": 5359,
     "audioFileSize": 85746041
   },
@@ -656,7 +656,7 @@
     "position": 52,
     "duration": "PT1H15M37S",
     "slug": "Viq69Sv_MrI-konsep-dependency-injection-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Viq69Sv_MrI.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Viq69Sv_MrI.mp3",
     "audioDuration": 4536,
     "audioFileSize": 72576565
   },
@@ -669,7 +669,7 @@
     "position": 53,
     "duration": "PT1H29M",
     "slug": "ZwXgk5yeUD0-bedah-buku-problem-solving-101-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ZwXgk5yeUD0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ZwXgk5yeUD0.mp3",
     "audioDuration": 5339,
     "audioFileSize": 85427556
   },
@@ -682,7 +682,7 @@
     "position": 54,
     "duration": "PT1H34M",
     "slug": "hSUqstbgNgI-bedah-situs-meutianet-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/hSUqstbgNgI.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/hSUqstbgNgI.mp3",
     "audioDuration": 5639,
     "audioFileSize": 90231579
   },
@@ -695,7 +695,7 @@
     "position": 55,
     "duration": "PT1H14M34S",
     "slug": "GGfh-olIzl0-ngobrolin-ecmascript-2025-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/GGfh-olIzl0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/GGfh-olIzl0.mp3",
     "audioDuration": 4473,
     "audioFileSize": 71571373
   },
@@ -708,7 +708,7 @@
     "position": 56,
     "duration": "PT1H27M26S",
     "slug": "RQ6KMuo9PPg-ngobrolin-storybook-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/RQ6KMuo9PPg.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/RQ6KMuo9PPg.mp3",
     "audioDuration": 5246,
     "audioFileSize": 83930426
   },
@@ -721,7 +721,7 @@
     "position": 57,
     "duration": "PT1H23M59S",
     "slug": "f1g2zrOmzN0-web-interop-baseline-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/f1g2zrOmzN0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/f1g2zrOmzN0.mp3",
     "audioDuration": 5039,
     "audioFileSize": 80618100
   },
@@ -734,7 +734,7 @@
     "position": 58,
     "duration": "PT1H43M48S",
     "slug": "zX0gDaovb1w-ngobrolin-database-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/zX0gDaovb1w.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/zX0gDaovb1w.mp3",
     "audioDuration": 6227,
     "audioFileSize": 99640676
   },
@@ -747,7 +747,7 @@
     "position": 59,
     "duration": "PT1H22M51S",
     "slug": "0sMCTZ77Fjk-bedah-situs-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/0sMCTZ77Fjk.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/0sMCTZ77Fjk.mp3",
     "audioDuration": 4971,
     "audioFileSize": 79535167
   },
@@ -760,7 +760,7 @@
     "position": 60,
     "duration": "PT1H39M9S",
     "slug": "0o-PcX6pR2E-ngobrolin-astro-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/0o-PcX6pR2E.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/0o-PcX6pR2E.mp3",
     "audioDuration": 5948,
     "audioFileSize": 95174782
   },
@@ -773,7 +773,7 @@
     "position": 61,
     "duration": "PT1H27M34S",
     "slug": "ZRQrg3dABLQ-ngobrolin-google-io-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ZRQrg3dABLQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ZRQrg3dABLQ.mp3",
     "audioDuration": 5253,
     "audioFileSize": 84054560
   },
@@ -786,7 +786,7 @@
     "position": 62,
     "duration": "PT1H43M46S",
     "slug": "KzqALj3KpDo-ngobrolin-react-server-component",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/KzqALj3KpDo.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/KzqALj3KpDo.mp3",
     "audioDuration": 6226,
     "audioFileSize": 99611419
   },
@@ -799,7 +799,7 @@
     "position": 63,
     "duration": "PT1H32M54S",
     "slug": "v28qyGyoMw4-web-performance-update-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/v28qyGyoMw4.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/v28qyGyoMw4.mp3",
     "audioDuration": 5574,
     "audioFileSize": 89179158
   },
@@ -812,7 +812,7 @@
     "position": 64,
     "duration": "PT1H6M41S",
     "slug": "8ke0CsKPjAU-ngobrolin-tanstack-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/8ke0CsKPjAU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/8ke0CsKPjAU.mp3",
     "audioDuration": 4001,
     "audioFileSize": 64015507
   },
@@ -825,7 +825,7 @@
     "position": 65,
     "duration": "PT1H52M6S",
     "slug": "99CaLw7Q7os-ngobrolin-seo-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/99CaLw7Q7os.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/99CaLw7Q7os.mp3",
     "audioDuration": 6725,
     "audioFileSize": 107606142
   },
@@ -838,7 +838,7 @@
     "position": 66,
     "duration": "PT1H32M13S",
     "slug": "RZ0hw1FcdnA-ngobrolin-cors-browser-policy-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/RZ0hw1FcdnA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/RZ0hw1FcdnA.mp3",
     "audioDuration": 5532,
     "audioFileSize": 88516274
   },
@@ -851,7 +851,7 @@
     "position": 67,
     "duration": "PT1H24M4S",
     "slug": "dk8JSYuOmhc-bedah-situs-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/dk8JSYuOmhc.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/dk8JSYuOmhc.mp3",
     "audioDuration": 5043,
     "audioFileSize": 80694168
   },
@@ -864,7 +864,7 @@
     "position": 68,
     "duration": "PT50S",
     "slug": "L4VUZPu-IMQ-ngobrolin-lebaran-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/L4VUZPu-IMQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/L4VUZPu-IMQ.mp3",
     "audioDuration": 50,
     "audioFileSize": 796673
   },
@@ -877,7 +877,7 @@
     "position": 69,
     "duration": "PT1H24M33S",
     "slug": "utmuHV8-MAU-ngobrolin-design-pattern-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/utmuHV8-MAU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/utmuHV8-MAU.mp3",
     "audioDuration": 5072,
     "audioFileSize": 81160611
   },
@@ -890,7 +890,7 @@
     "position": 70,
     "duration": "PT1H30M4S",
     "slug": "wRF7vpvs95s-ngobrolin-kata-sandi-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/wRF7vpvs95s.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/wRF7vpvs95s.mp3",
     "audioDuration": 5403,
     "audioFileSize": 86451556
   },
@@ -903,7 +903,7 @@
     "position": 71,
     "duration": "PT1H23M34S",
     "slug": "7TR-vxCBiZ4-ngobrolin-keamanan-bareng-mazipan-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/7TR-vxCBiZ4.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/7TR-vxCBiZ4.mp3",
     "audioDuration": 5013,
     "audioFileSize": 80209754
   },
@@ -916,7 +916,7 @@
     "position": 72,
     "duration": "PT1H21M9S",
     "slug": "j-wZjh62Gaw-ngobrolin-monorepo-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/j-wZjh62Gaw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/j-wZjh62Gaw.mp3",
     "audioDuration": 4868,
     "audioFileSize": 77888408
   },
@@ -929,7 +929,7 @@
     "position": 73,
     "duration": "PT1H25M51S",
     "slug": "QdWmc9bMo48-ngobrolin-fitur-terbaru-css-bersama-adamargyleink-dan-bramus-chromedevs",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/QdWmc9bMo48.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/QdWmc9bMo48.mp3",
     "audioDuration": 5151,
     "audioFileSize": 82409891
   },
@@ -942,7 +942,7 @@
     "position": 74,
     "duration": "PT1H38M10S",
     "slug": "iLILgsmq9mg-ngobrolin-protokol-jaringan-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/iLILgsmq9mg.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/iLILgsmq9mg.mp3",
     "audioDuration": 5890,
     "audioFileSize": 94234792
   },
@@ -955,7 +955,7 @@
     "position": 75,
     "duration": "PT1H36M6S",
     "slug": "ObTg-XT9C64-optimasi-performa-js-ngborlin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ObTg-XT9C64.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ObTg-XT9C64.mp3",
     "audioDuration": 5765,
     "audioFileSize": 92241963
   },
@@ -968,7 +968,7 @@
     "position": 76,
     "duration": "PT1H17M23S",
     "slug": "KiBErl9F2a0-ngobrolin-video-player-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/KiBErl9F2a0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/KiBErl9F2a0.mp3",
     "audioDuration": 4642,
     "audioFileSize": 74275987
   },
@@ -981,7 +981,7 @@
     "position": 77,
     "duration": "PT1H18M19S",
     "slug": "2E52qAB9Pq4-ngobrolin-css-wrapped-2024-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/2E52qAB9Pq4.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/2E52qAB9Pq4.mp3",
     "audioDuration": 4698,
     "audioFileSize": 75169584
   },
@@ -994,7 +994,7 @@
     "position": 78,
     "duration": "PT1H32M42S",
     "slug": "Ggx5EOiZIwA-ngobrolin-localfirst-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Ggx5EOiZIwA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Ggx5EOiZIwA.mp3",
     "audioDuration": 5562,
     "audioFileSize": 88986478
   },
@@ -1007,7 +1007,7 @@
     "position": 79,
     "duration": "PT1H43M9S",
     "slug": "QgnEdmGl814-ngobrolin-video-singkat-bareng-dannydwic-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/QgnEdmGl814.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/QgnEdmGl814.mp3",
     "audioDuration": 6188,
     "audioFileSize": 99008722
   },
@@ -1020,7 +1020,7 @@
     "position": 80,
     "duration": "PT1H20M11S",
     "slug": "_6HCMH8SREU-ngborolin-2025-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/_6HCMH8SREU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/_6HCMH8SREU.mp3",
     "audioDuration": 4810,
     "audioFileSize": 76962629
   },
@@ -1033,7 +1033,7 @@
     "position": 81,
     "duration": "PT37M44S",
     "slug": "bu4mEcws2h0-ngobrolin-web-edisi-offline-surabaya",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/bu4mEcws2h0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/bu4mEcws2h0.mp3",
     "audioDuration": 2263,
     "audioFileSize": 36208683
   },
@@ -1046,7 +1046,7 @@
     "position": 82,
     "duration": "PT1H25M40S",
     "slug": "94-ige23PDs-ngobrolin-desktop-app-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/94-ige23PDs.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/94-ige23PDs.mp3",
     "audioDuration": 5139,
     "audioFileSize": 82226407
   },
@@ -1059,7 +1059,7 @@
     "position": 83,
     "duration": "PT1H29M35S",
     "slug": "jxW4wishA8s-ngobrolin-pengalaman-frontend-imrenagi-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/jxW4wishA8s.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/jxW4wishA8s.mp3",
     "audioDuration": 5374,
     "audioFileSize": 85990965
   },
@@ -1072,7 +1072,7 @@
     "position": 84,
     "duration": "PT1H5M9S",
     "slug": "8MhHQNJ6OzE-persiapan-devfest-surabaya-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/8MhHQNJ6OzE.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/8MhHQNJ6OzE.mp3",
     "audioDuration": 3909,
     "audioFileSize": 62539275
   },
@@ -1085,7 +1085,7 @@
     "position": 85,
     "duration": "PT1H33M51S",
     "slug": "w0--WVHU5DE-ngobrolin-alat-dokumentasi-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/w0--WVHU5DE.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/w0--WVHU5DE.mp3",
     "audioDuration": 5631,
     "audioFileSize": 90095324
   },
@@ -1098,7 +1098,7 @@
     "position": 86,
     "duration": "PT1H28M16S",
     "slug": "uYnfyW3M790-ngobrolin-slide-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/uYnfyW3M790.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/uYnfyW3M790.mp3",
     "audioDuration": 5295,
     "audioFileSize": 84726221
   },
@@ -1111,7 +1111,7 @@
     "position": 87,
     "duration": "PT1H27M55S",
     "slug": "4B17oXqMoRY-ngobrolin-microfrontend-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/4B17oXqMoRY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/4B17oXqMoRY.mp3",
     "audioDuration": 5274,
     "audioFileSize": 84391853
   },
@@ -1124,7 +1124,7 @@
     "position": 88,
     "duration": "PT1H11M42S",
     "slug": "8tZIeQH1DSU-ngborolin-svelte-feat-lihautan-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/8tZIeQH1DSU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/8tZIeQH1DSU.mp3",
     "audioDuration": 4302,
     "audioFileSize": 68830815
   },
@@ -1137,7 +1137,7 @@
     "position": 89,
     "duration": "PT1H17M37S",
     "slug": "4yHA-8Bu4XM-ngobrolin-javascript-bangkok-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/4yHA-8Bu4XM.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/4yHA-8Bu4XM.mp3",
     "audioDuration": 4656,
     "audioFileSize": 74502939
   },
@@ -1150,7 +1150,7 @@
     "position": 90,
     "duration": "PT1H22M44S",
     "slug": "RfOoMPVgYjM-ngobrolin-viteconf-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/RfOoMPVgYjM.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/RfOoMPVgYjM.mp3",
     "audioDuration": 4963,
     "audioFileSize": 79413959
   },
@@ -1163,7 +1163,7 @@
     "position": 91,
     "duration": "PT1H48M37S",
     "slug": "d7L_jRDJb-E-ngobrolin-deno-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/d7L_jRDJb-E.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/d7L_jRDJb-E.mp3",
     "audioDuration": 6516,
     "audioFileSize": 104256617
   },
@@ -1176,7 +1176,7 @@
     "position": 92,
     "duration": "PT1H39S",
     "slug": "V1yh7lLkzbw-ngobrolin-drama-trademark-open-source-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/V1yh7lLkzbw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/V1yh7lLkzbw.mp3",
     "audioDuration": 3639,
     "audioFileSize": 58220503
   },
@@ -1189,7 +1189,7 @@
     "position": 93,
     "duration": "PT1H42M17S",
     "slug": "NxIfTz_DN-0-ngobrolin-fomo-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/NxIfTz_DN-0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/NxIfTz_DN-0.mp3",
     "audioDuration": 6137,
     "audioFileSize": 98192030
   },
@@ -1202,7 +1202,7 @@
     "position": 94,
     "duration": "PT1H37M33S",
     "slug": "ayiRFLsM-mM--ngobrolin-htmx-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ayiRFLsM-mM.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ayiRFLsM-mM.mp3",
     "audioDuration": 5852,
     "audioFileSize": 93633349
   },
@@ -1215,7 +1215,7 @@
     "position": 95,
     "duration": "PT1H28M4S",
     "slug": "hsf-T40wRz0-diskusi-bebas-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/hsf-T40wRz0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/hsf-T40wRz0.mp3",
     "audioDuration": 5284,
     "audioFileSize": 84542318
   },
@@ -1228,7 +1228,7 @@
     "position": 96,
     "duration": "PT1H23M48S",
     "slug": "fZtxF7gECuI-ngobrolin-buku-halo-koding-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/fZtxF7gECuI.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/fZtxF7gECuI.mp3",
     "audioDuration": 5028,
     "audioFileSize": 80444229
   },
@@ -1241,7 +1241,7 @@
     "position": 97,
     "duration": "PT51M57S",
     "slug": "vQIu4ekqhvY-ngobrolin-google-io-connect-china-2024-wpucast-x-ngobrolinweb",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/vQIu4ekqhvY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/vQIu4ekqhvY.mp3",
     "audioDuration": 3117,
     "audioFileSize": 49868843
   },
@@ -1254,7 +1254,7 @@
     "position": 98,
     "duration": "PT1H11M55S",
     "slug": "89TRqTXfwrg-ngobrolin-astro-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/89TRqTXfwrg.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/89TRqTXfwrg.mp3",
     "audioDuration": 4315,
     "audioFileSize": 69036451
   },
@@ -1267,7 +1267,7 @@
     "position": 99,
     "duration": "PT1H22M38S",
     "slug": "NDQXIdPWaUQ-ngobrolin-big-o-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/NDQXIdPWaUQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/NDQXIdPWaUQ.mp3",
     "audioDuration": 4957,
     "audioFileSize": 79319083
   },
@@ -1280,7 +1280,7 @@
     "position": 100,
     "duration": "PT1H44M53S",
     "slug": "aPv5UxXSPfM-ngobrolin-state-of-js-bagian-2-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/aPv5UxXSPfM.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/aPv5UxXSPfM.mp3",
     "audioDuration": 6292,
     "audioFileSize": 100674289
   },
@@ -1293,7 +1293,7 @@
     "position": 101,
     "duration": "PT1H35M",
     "slug": "q2Xe49Du4no-ngobrolin-state-of-javascript-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/q2Xe49Du4no.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/q2Xe49Du4no.mp3",
     "audioDuration": 5700,
     "audioFileSize": 91195811
   },
@@ -1306,7 +1306,7 @@
     "position": 102,
     "duration": "PT1H31M4S",
     "slug": "vufuDf7MrmA-ngobrolin-elixir-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/vufuDf7MrmA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/vufuDf7MrmA.mp3",
     "audioDuration": 5463,
     "audioFileSize": 87414116
   },
@@ -1319,7 +1319,7 @@
     "position": 103,
     "duration": "PT1H23M",
     "slug": "pCUea-03ZbQ-ngobrolin-layout-email-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/pCUea-03ZbQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/pCUea-03ZbQ.mp3",
     "audioDuration": 4980,
     "audioFileSize": 79676438
   },
@@ -1332,7 +1332,7 @@
     "position": 104,
     "duration": "PT1H25M16S",
     "slug": "ZrMsScX7sh0-ngobrolin-safari-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ZrMsScX7sh0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ZrMsScX7sh0.mp3",
     "audioDuration": 5116,
     "audioFileSize": 81850243
   },
@@ -1345,7 +1345,7 @@
     "position": 105,
     "duration": "PT1H28M28S",
     "slug": "aedr75hKoZ0-ngobrolin-websocket-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/aedr75hKoZ0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/aedr75hKoZ0.mp3",
     "audioDuration": 5308,
     "audioFileSize": 84926005
   },
@@ -1358,7 +1358,7 @@
     "position": 106,
     "duration": "PT1H43M57S",
     "slug": "upgl3jIWEqc-ngobrolin-nextjs-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/upgl3jIWEqc.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/upgl3jIWEqc.mp3",
     "audioDuration": 6237,
     "audioFileSize": 99787798
   },
@@ -1371,7 +1371,7 @@
     "position": 107,
     "duration": "PT1H29M50S",
     "slug": "1w9mppcKs8M-mengintip-masa-depan-web-ai-apa-yang-disiapkan-google",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/1w9mppcKs8M.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/1w9mppcKs8M.mp3",
     "audioDuration": 5390,
     "audioFileSize": 86237561
   },
@@ -1384,7 +1384,7 @@
     "position": 108,
     "duration": "PT1H23M14S",
     "slug": "Rbs_UFZdUT8-inovasi-web-dari-google-io-2024-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Rbs_UFZdUT8.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Rbs_UFZdUT8.mp3",
     "audioDuration": 4993,
     "audioFileSize": 79892523
   },
@@ -1397,7 +1397,7 @@
     "position": 109,
     "duration": "PT1H8M39S",
     "slug": "32B5A4eX_aw-ngobrolin-web-api-baru-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/32B5A4eX_aw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/32B5A4eX_aw.mp3",
     "audioDuration": 4118,
     "audioFileSize": 65892562
   },
@@ -1410,7 +1410,7 @@
     "position": 110,
     "duration": "PT1H34M1S",
     "slug": "nGvDLYPcv1Q-ngobrol-dan-diskusi-bebas-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/nGvDLYPcv1Q.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/nGvDLYPcv1Q.mp3",
     "audioDuration": 5640,
     "audioFileSize": 90244954
   },
@@ -1423,7 +1423,7 @@
     "position": 111,
     "duration": "PT1H31M44S",
     "slug": "fnKxblQw57c--ui-component-library-pakai-atau-gak-untung-rugi-tips-memilih-pengalaman-developer",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/fnKxblQw57c.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/fnKxblQw57c.mp3",
     "audioDuration": 5504,
     "audioFileSize": 88063625
   },
@@ -1436,7 +1436,7 @@
     "position": 112,
     "duration": "PT1H23M39S",
     "slug": "B_k1563IOz0-ngobrolin-buku-refactoring-to-collections-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/B_k1563IOz0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/B_k1563IOz0.mp3",
     "audioDuration": 5018,
     "audioFileSize": 80296689
   },
@@ -1449,7 +1449,7 @@
     "position": 113,
     "duration": "PT1H19M23S",
     "slug": "SgILyFtQs5k-ngobrolin-oop-di-js-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/SgILyFtQs5k.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/SgILyFtQs5k.mp3",
     "audioDuration": 4763,
     "audioFileSize": 76207376
   },
@@ -1462,7 +1462,7 @@
     "position": 114,
     "duration": "PT1H25M34S",
     "slug": "mYBN0iKfWUA-ngobrolin-kontainer-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/mYBN0iKfWUA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/mYBN0iKfWUA.mp3",
     "audioDuration": 5133,
     "audioFileSize": 82132784
   },
@@ -1475,7 +1475,7 @@
     "position": 115,
     "duration": "PT1H16M36S",
     "slug": "m7rsN2Wmb78-ngobrolin-cache-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/m7rsN2Wmb78.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/m7rsN2Wmb78.mp3",
     "audioDuration": 4596,
     "audioFileSize": 73530348
   },
@@ -1488,7 +1488,7 @@
     "position": 116,
     "duration": "PT1H26M2S",
     "slug": "AtRclaIb4zE-ngobrolin-kerja-jarak-jauh-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/AtRclaIb4zE.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/AtRclaIb4zE.mp3",
     "audioDuration": 5161,
     "audioFileSize": 82580000
   },
@@ -1501,7 +1501,7 @@
     "position": 117,
     "duration": "PT1H19M50S",
     "slug": "kpyPIYuChU0-ngobrolin-ekosistem-vue-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/kpyPIYuChU0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/kpyPIYuChU0.mp3",
     "audioDuration": 4789,
     "audioFileSize": 76632859
   },
@@ -1514,7 +1514,7 @@
     "position": 118,
     "duration": "PT1H17M4S",
     "slug": "5P6heS1ZtPw-ngobrolin-php-ngobrolin-web-sandhikagalihwpu",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/5P6heS1ZtPw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/5P6heS1ZtPw.mp3",
     "audioDuration": 4624,
     "audioFileSize": 73978400
   },
@@ -1527,7 +1527,7 @@
     "position": 119,
     "duration": "PT1H21M33S",
     "slug": "d28J0ZgkORY-ngobrolin-gemini-ai-bareng-estherirawati-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/d28J0ZgkORY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/d28J0ZgkORY.mp3",
     "audioDuration": 4893,
     "audioFileSize": 78283380
   },
@@ -1540,7 +1540,7 @@
     "position": 120,
     "duration": "PT1H45M6S",
     "slug": "9PpM7f7TEbw-ngobrolin-fungsional-js-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/9PpM7f7TEbw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/9PpM7f7TEbw.mp3",
     "audioDuration": 6306,
     "audioFileSize": 100892046
   },
@@ -1553,7 +1553,7 @@
     "position": 121,
     "duration": "PT1H10M49S",
     "slug": "7JewigkI4Do-ngobrolin-interop-2024-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/7JewigkI4Do.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/7JewigkI4Do.mp3",
     "audioDuration": 4248,
     "audioFileSize": 67969819
   },
@@ -1566,7 +1566,7 @@
     "position": 122,
     "duration": "PT1H19M31S",
     "slug": "IPWEi0I3bf0-ngobrolin-open-source-bareng-ariyahidayat-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/IPWEi0I3bf0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/IPWEi0I3bf0.mp3",
     "audioDuration": 4771,
     "audioFileSize": 76331092
   },
@@ -1579,7 +1579,7 @@
     "position": 123,
     "duration": "PT1H41M31S",
     "slug": "TsJQsHCdhUQ-ngobrolin-css-wrapped-bagian-2-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/TsJQsHCdhUQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/TsJQsHCdhUQ.mp3",
     "audioDuration": 6091,
     "audioFileSize": 97454332
   },
@@ -1592,7 +1592,7 @@
     "position": 124,
     "duration": "PT1H33M43S",
     "slug": "lb6jvnmDM6I-ngobrolin-koneksi-real-time-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/lb6jvnmDM6I.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/lb6jvnmDM6I.mp3",
     "audioDuration": 5623,
     "audioFileSize": 89967011
   },
@@ -1605,7 +1605,7 @@
     "position": 125,
     "duration": "PT1H31M16S",
     "slug": "SAGNwE--Htw-ngobrolin-css-wrapped-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/SAGNwE--Htw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/SAGNwE--Htw.mp3",
     "audioDuration": 5476,
     "audioFileSize": 87613483
   },
@@ -1618,7 +1618,7 @@
     "position": 126,
     "duration": "PT1H31M54S",
     "slug": "Rem4xNV92fs-ngobrolin-form-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Rem4xNV92fs.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Rem4xNV92fs.mp3",
     "audioDuration": 5514,
     "audioFileSize": 88218270
   },
@@ -1631,7 +1631,7 @@
     "position": 127,
     "duration": "PT1H24M7S",
     "slug": "Nk9Z7BwGUUQ-ngobrolin-cors-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Nk9Z7BwGUUQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Nk9Z7BwGUUQ.mp3",
     "audioDuration": 5047,
     "audioFileSize": 80751847
   },
@@ -1644,7 +1644,7 @@
     "position": 128,
     "duration": "PT1H26M32S",
     "slug": "hLDgpdLdb9c-yang-seru-di-2024-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/hLDgpdLdb9c.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/hLDgpdLdb9c.mp3",
     "audioDuration": 5191,
     "audioFileSize": 83059817
   },
@@ -1657,7 +1657,7 @@
     "position": 129,
     "duration": "PT1H42M43S",
     "slug": "OvSawGB6Kuo-rahasia-dibalik-konfigurasi-file-ini-xml-json-yaml-toml-mana-yang-terbaik-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/OvSawGB6Kuo.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/OvSawGB6Kuo.mp3",
     "audioDuration": 6163,
     "audioFileSize": 98608735
   },
@@ -1670,7 +1670,7 @@
     "position": 130,
     "duration": "PT1H44M46S",
     "slug": "-ThmdHbkH-c-ngobrolin-manajemen-kode-sumber-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/-ThmdHbkH-c.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/-ThmdHbkH-c.mp3",
     "audioDuration": 6285,
     "audioFileSize": 100561440
   },
@@ -1683,7 +1683,7 @@
     "position": 131,
     "duration": "PT1H44M2S",
     "slug": "r5JKkGJEbko-ngobrolin-web-kultum",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/r5JKkGJEbko.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/r5JKkGJEbko.mp3",
     "audioDuration": 6242,
     "audioFileSize": 99872643
   },
@@ -1696,7 +1696,7 @@
     "position": 132,
     "duration": "PT44M57S",
     "slug": "SYXywMW05GY-ngobrolin-web-offline-di-devfest-bogor",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/SYXywMW05GY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/SYXywMW05GY.mp3",
     "audioDuration": 2696,
     "audioFileSize": 43137192
   },
@@ -1709,7 +1709,7 @@
     "position": 133,
     "duration": "PT1H41M24S",
     "slug": "KhIlxKS1vwc-ngobrolin-festival-developer-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/KhIlxKS1vwc.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/KhIlxKS1vwc.mp3",
     "audioDuration": 6083,
     "audioFileSize": 97333959
   },
@@ -1722,7 +1722,7 @@
     "position": 134,
     "duration": "PT1H33M39S",
     "slug": "_5rmu9SJsJY-ngobrolin-redwoodjs-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/_5rmu9SJsJY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/_5rmu9SJsJY.mp3",
     "audioDuration": 5619,
     "audioFileSize": 89902227
   },
@@ -1735,7 +1735,7 @@
     "position": 135,
     "duration": "PT1H31M36S",
     "slug": "LaoReWcsyao-ngobrolin-code-review-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/LaoReWcsyao.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/LaoReWcsyao.mp3",
     "audioDuration": 5495,
     "audioFileSize": 87924026
   },
@@ -1748,7 +1748,7 @@
     "position": 136,
     "duration": "PT1H43M3S",
     "slug": "3W1Vk95usrg-ngoding-di-browser-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/3W1Vk95usrg.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/3W1Vk95usrg.mp3",
     "audioDuration": 6183,
     "audioFileSize": 98925130
   },
@@ -1761,7 +1761,7 @@
     "position": 137,
     "duration": "PT1H22M23S",
     "slug": "IG1x81EIb54-jangan-gunakan-nodejs-sebelum-nonton-video-ini",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/IG1x81EIb54.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/IG1x81EIb54.mp3",
     "audioDuration": 4942,
     "audioFileSize": 79079174
   },
@@ -1774,7 +1774,7 @@
     "position": 138,
     "duration": "PT1H39M41S",
     "slug": "oyQSFpOjcEo-ngobrolin-css-layout-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/oyQSFpOjcEo.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/oyQSFpOjcEo.mp3",
     "audioDuration": 5980,
     "audioFileSize": 95681349
   },
@@ -1787,7 +1787,7 @@
     "position": 139,
     "duration": "PT1H27M39S",
     "slug": "TgNDGcvEEfg-ngobrolin-ngobrolin-web-edisi-spesial-1-tahun",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/TgNDGcvEEfg.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/TgNDGcvEEfg.mp3",
     "audioDuration": 5259,
     "audioFileSize": 84144003
   },
@@ -1800,7 +1800,7 @@
     "position": 140,
     "duration": "PT1H8M1S",
     "slug": "yhlD16hyW90-ngobrolin-package-manager-ngobrolin-web-ep52",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/yhlD16hyW90.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/yhlD16hyW90.mp3",
     "audioDuration": 4080,
     "audioFileSize": 65281923
   },
@@ -1813,7 +1813,7 @@
     "position": 141,
     "duration": "PT1H15M38S",
     "slug": "2dqsz5Y4Mlk-ngobrolin-linter-ngobrolin-web-ep51",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/2dqsz5Y4Mlk.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/2dqsz5Y4Mlk.mp3",
     "audioDuration": 4537,
     "audioFileSize": 72594955
   },
@@ -1826,7 +1826,7 @@
     "position": 142,
     "duration": "PT1H53M35S",
     "slug": "ORga5NqFQ10-ngobrolin-framework-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ORga5NqFQ10.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ORga5NqFQ10.mp3",
     "audioDuration": 6814,
     "audioFileSize": 109028875
   },
@@ -1839,7 +1839,7 @@
     "position": 143,
     "duration": "PT1H25M27S",
     "slug": "M5lUhWTF9As-ngobrolin-ai-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/M5lUhWTF9As.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/M5lUhWTF9As.mp3",
     "audioDuration": 5126,
     "audioFileSize": 82021189
   },
@@ -1852,7 +1852,7 @@
     "position": 144,
     "duration": "PT1H27M28S",
     "slug": "MZ4dViTkIZ0-ngobrolin-http-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/MZ4dViTkIZ0.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/MZ4dViTkIZ0.mp3",
     "audioDuration": 5248,
     "audioFileSize": 83965535
   },
@@ -1865,7 +1865,7 @@
     "position": 145,
     "duration": "PT1H23M32S",
     "slug": "9ECU9Wz0wzU-ngobrolin-wasm-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/9ECU9Wz0wzU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/9ECU9Wz0wzU.mp3",
     "audioDuration": 5012,
     "audioFileSize": 80186348
   },
@@ -1878,7 +1878,7 @@
     "position": 146,
     "duration": "PT1H53S",
     "slug": "uKWkLVtKb7g-ngobrolin-performa-cls-feat-jessica-cecilia-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/uKWkLVtKb7g.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/uKWkLVtKb7g.mp3",
     "audioDuration": 3652,
     "audioFileSize": 58435752
   },
@@ -1891,7 +1891,7 @@
     "position": 147,
     "duration": "PT1H10M17S",
     "slug": "EMynH33TrBI-ngobrolin-url-ngobrolin-web-ep45",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/EMynH33TrBI.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/EMynH33TrBI.mp3",
     "audioDuration": 4216,
     "audioFileSize": 67464924
   },
@@ -1904,7 +1904,7 @@
     "position": 148,
     "duration": "PT1H2M15S",
     "slug": "IA3ECrPgbZU-ngobrolin-privacy-sandbox-ngobrolin-web-ep44",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/IA3ECrPgbZU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/IA3ECrPgbZU.mp3",
     "audioDuration": 3735,
     "audioFileSize": 59759011
   },
@@ -1917,7 +1917,7 @@
     "position": 149,
     "duration": "PT58M59S",
     "slug": "aSAW5q7xEaY-ngobrolin-web-bersama-thomas-steiner-ep43",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/aSAW5q7xEaY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/aSAW5q7xEaY.mp3",
     "audioDuration": 3539,
     "audioFileSize": 56618047
   },
@@ -1930,7 +1930,7 @@
     "position": 150,
     "duration": "PT2H4M37S",
     "slug": "neF7qCLqUaY-ngobrolin-public-speaking-ngobrolin-web-ep42",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/neF7qCLqUaY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/neF7qCLqUaY.mp3",
     "audioDuration": 7476,
     "audioFileSize": 119623305
   },
@@ -1943,7 +1943,7 @@
     "position": 151,
     "duration": "PT1H24M37S",
     "slug": "hnJLh0JoQ84-ngobrolin-fluttercon-ngobrolin-web-ep41",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/hnJLh0JoQ84.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/hnJLh0JoQ84.mp3",
     "audioDuration": 5076,
     "audioFileSize": 81219543
   },
@@ -1956,7 +1956,7 @@
     "position": 152,
     "duration": "PT1H18M56S",
     "slug": "M2zdLxrm4F4-ngobrolin-io-extended-ngobrolin-web-ep40",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/M2zdLxrm4F4.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/M2zdLxrm4F4.mp3",
     "audioDuration": 4736,
     "audioFileSize": 75775207
   },
@@ -1969,7 +1969,7 @@
     "position": 153,
     "duration": "PT1H35M22S",
     "slug": "bwpPxqgFyWQ-ngobrolin-bundler-ngobrolin-web-ep39",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/bwpPxqgFyWQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/bwpPxqgFyWQ.mp3",
     "audioDuration": 5722,
     "audioFileSize": 91550658
   },
@@ -1982,7 +1982,7 @@
     "position": 154,
     "duration": "PT1H25M59S",
     "slug": "zzhCUMQNjN8-ngobrolin-devtools-ngobrolin-web-ep38",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/zzhCUMQNjN8.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/zzhCUMQNjN8.mp3",
     "audioDuration": 5158,
     "audioFileSize": 82531935
   },
@@ -1995,7 +1995,7 @@
     "position": 155,
     "duration": "PT1H12M13S",
     "slug": "GIlzAKp7rI8-ngobrolin-svg-ngobrolin-web",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/GIlzAKp7rI8.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/GIlzAKp7rI8.mp3",
     "audioDuration": 4333,
     "audioFileSize": 69324007
   },
@@ -2008,7 +2008,7 @@
     "position": 156,
     "duration": "PT1H22M26S",
     "slug": "2Kcb9uIQW8M-ngobrolin-otomasi-bersama-jecelyn-ngobrolin-web-ep36",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/2Kcb9uIQW8M.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/2Kcb9uIQW8M.mp3",
     "audioDuration": 4946,
     "audioFileSize": 79130165
   },
@@ -2021,7 +2021,7 @@
     "position": 157,
     "duration": "PT1H24M13S",
     "slug": "y7orEQReOns-ngobrolin-core-web-vitals-ngobrolin-web-ep35",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/y7orEQReOns.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/y7orEQReOns.mp3",
     "audioDuration": 5052,
     "audioFileSize": 80833767
   },
@@ -2034,7 +2034,7 @@
     "position": 158,
     "duration": "PT1H16M53S",
     "slug": "OwdCWP1FWNE-ngobrolin-google-io-lebih-dalam-ngobrolin-web-ep34",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/OwdCWP1FWNE.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/OwdCWP1FWNE.mp3",
     "audioDuration": 4612,
     "audioFileSize": 73797006
   },
@@ -2047,7 +2047,7 @@
     "position": 159,
     "duration": "PT1H42M2S",
     "slug": "mUrwxwrehqE-ngobrolin-google-io-ngobrolin-web-ep33",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/mUrwxwrehqE.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/mUrwxwrehqE.mp3",
     "audioDuration": 6121,
     "audioFileSize": 97938746
   },
@@ -2060,7 +2060,7 @@
     "position": 160,
     "duration": "PT2H7M35S",
     "slug": "_5-m3tfD5tU-ngobrolin-reactkomunitas-ngobrolin-web-ep32",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/_5-m3tfD5tU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/_5-m3tfD5tU.mp3",
     "audioDuration": 7655,
     "audioFileSize": 122479220
   },
@@ -2073,7 +2073,7 @@
     "position": 161,
     "duration": "PT1H29M45S",
     "slug": "ypxWNOnW10Y-ngobrolin-accessibility-ngobrolin-web-ep31",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ypxWNOnW10Y.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ypxWNOnW10Y.mp3",
     "audioDuration": 5385,
     "audioFileSize": 86158985
   },
@@ -2086,7 +2086,7 @@
     "position": 162,
     "duration": "PT1H13M50S",
     "slug": "mJ6t8TJc6cQ-ngobrolin-templating-language-ngobrolin-web-ep30",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/mJ6t8TJc6cQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/mJ6t8TJc6cQ.mp3",
     "audioDuration": 4430,
     "audioFileSize": 70875471
   },
@@ -2099,7 +2099,7 @@
     "position": 163,
     "duration": "PT1H11M5S",
     "slug": "zc2NxphfHeE-ngobrolin-cms-ngobrolin-web-ep29",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/zc2NxphfHeE.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/zc2NxphfHeE.mp3",
     "audioDuration": 4264,
     "audioFileSize": 68230207
   },
@@ -2112,7 +2112,7 @@
     "position": 164,
     "duration": "PT1H12M5S",
     "slug": "uYqnB9rhIaQ-ngobrolin-format-warna-ngobrolin-web-ep28",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/uYqnB9rhIaQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/uYqnB9rhIaQ.mp3",
     "audioDuration": 4324,
     "audioFileSize": 69187752
   },
@@ -2125,7 +2125,7 @@
     "position": 165,
     "duration": "PT1H19M47S",
     "slug": "2nJE0rvIUps-ngobrolin-web-jadul-ngobrolin-web-ep27",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/2nJE0rvIUps.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/2nJE0rvIUps.mp3",
     "audioDuration": 4787,
     "audioFileSize": 76590645
   },
@@ -2138,7 +2138,7 @@
     "position": 166,
     "duration": "PT1H42M25S",
     "slug": "J8qef9MI1rY-ngobrolin-teknologi-edge-ngobrolin-web-ep25",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/J8qef9MI1rY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/J8qef9MI1rY.mp3",
     "audioDuration": 6145,
     "audioFileSize": 98316999
   },
@@ -2151,7 +2151,7 @@
     "position": 167,
     "duration": "PT1H36M1S",
     "slug": "cjqz5C0eWgc-ngobrolin-typescript-ngobrolin-web-ep24",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/cjqz5C0eWgc.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/cjqz5C0eWgc.mp3",
     "audioDuration": 5761,
     "audioFileSize": 92170492
   },
@@ -2164,7 +2164,7 @@
     "position": 168,
     "duration": "PT1H18M36S",
     "slug": "YMFz1Ky2E0k-ngobrolin-proyek-fugu-ngobrolin-web-ep23",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/YMFz1Ky2E0k.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/YMFz1Ky2E0k.mp3",
     "audioDuration": 4716,
     "audioFileSize": 75454632
   },
@@ -2177,7 +2177,7 @@
     "position": 169,
     "duration": "PT1H26M43S",
     "slug": "mN01Hg41tB8-ngobrolin-interop-2023-ngobrolin-web-ep22",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/mN01Hg41tB8.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/mN01Hg41tB8.mp3",
     "audioDuration": 5203,
     "audioFileSize": 83246227
   },
@@ -2190,7 +2190,7 @@
     "position": 170,
     "duration": "PT1H29M10S",
     "slug": "18LNXOF8IPA-ngobrolin-belajar-ngobrolin-web-ep21",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/18LNXOF8IPA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/18LNXOF8IPA.mp3",
     "audioDuration": 5350,
     "audioFileSize": 85599755
   },
@@ -2203,7 +2203,7 @@
     "position": 171,
     "duration": "PT59M44S",
     "slug": "H-NPmffVrcw-ngobrolin-otentikasi-ngobrolin-web-ep20",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/H-NPmffVrcw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/H-NPmffVrcw.mp3",
     "audioDuration": 3584,
     "audioFileSize": 57344043
   },
@@ -2216,7 +2216,7 @@
     "position": 172,
     "duration": "PT1H17M3S",
     "slug": "WC230bL6YnY-ngobrolin-metode-rendering-ngobrolin-web-ep19",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/WC230bL6YnY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/WC230bL6YnY.mp3",
     "audioDuration": 4622,
     "audioFileSize": 73953741
   },
@@ -2229,7 +2229,7 @@
     "position": 173,
     "duration": "PT1H11M40S",
     "slug": "k-4ZMXMGISA-ngobrolin-storage-ngobrolin-web-ep18",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/k-4ZMXMGISA.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/k-4ZMXMGISA.mp3",
     "audioDuration": 4299,
     "audioFileSize": 68788601
   },
@@ -2242,7 +2242,7 @@
     "position": 174,
     "duration": "PT1H9M4S",
     "slug": "B0Ar5k_h2uk-ngobrolin-web-components-ngobrolin-web-ep10",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/B0Ar5k_h2uk.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/B0Ar5k_h2uk.mp3",
     "audioDuration": 4144,
     "audioFileSize": 66297146
   },
@@ -2255,7 +2255,7 @@
     "position": 175,
     "duration": "PT1H13M5S",
     "slug": "KPZ-BgtX1kk-ngobrolin-cookies-ngobrolin-web-ep17",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/KPZ-BgtX1kk.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/KPZ-BgtX1kk.mp3",
     "audioDuration": 4384,
     "audioFileSize": 70150312
   },
@@ -2268,7 +2268,7 @@
     "position": 176,
     "duration": "PT1H11M49S",
     "slug": "WJvTvTSm9l8-ngobrolin-font-ngobrolin-web-ep11",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/WJvTvTSm9l8.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/WJvTvTSm9l8.mp3",
     "audioDuration": 4308,
     "audioFileSize": 68929453
   },
@@ -2281,7 +2281,7 @@
     "position": 177,
     "duration": "PT1H17M58S",
     "slug": "Dwy3ydXygaY-ngobrolin-2023-ngobrolin-web-ep15",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Dwy3ydXygaY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Dwy3ydXygaY.mp3",
     "audioDuration": 4677,
     "audioFileSize": 74839396
   },
@@ -2294,7 +2294,7 @@
     "position": 178,
     "duration": "PT1H18M48S",
     "slug": "O2c3Q2QTZI4-ngobrolin-browser-ngobrolin-web-ep14",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/O2c3Q2QTZI4.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/O2c3Q2QTZI4.mp3",
     "audioDuration": 4727,
     "audioFileSize": 75634772
   },
@@ -2307,7 +2307,7 @@
     "position": 179,
     "duration": "PT1H4M11S",
     "slug": "NwXiJKBW35U-nobrolin-image-ngobrolin-web-ep13",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/NwXiJKBW35U.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/NwXiJKBW35U.mp3",
     "audioDuration": 3851,
     "audioFileSize": 61613914
   },
@@ -2320,7 +2320,7 @@
     "position": 180,
     "duration": "PT1H16M46S",
     "slug": "TPetwHcfXns-ngobrolin-testing-ngobrolin-web-ep12",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/TPetwHcfXns.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/TPetwHcfXns.mp3",
     "audioDuration": 4605,
     "audioFileSize": 73687083
   },
@@ -2333,7 +2333,7 @@
     "position": 181,
     "duration": "PT1H7M11S",
     "slug": "CH5rh-zHktQ-ngobrolin-i18n-ngobrolin-web-ep6",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/CH5rh-zHktQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/CH5rh-zHktQ.mp3",
     "audioDuration": 4031,
     "audioFileSize": 64495742
   },
@@ -2346,7 +2346,7 @@
     "position": 182,
     "duration": "PT1H4M35S",
     "slug": "qU3POeBk-0E-ngobrolin-konsep-js-event-loop-ngobrolin-web-ep5",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/qU3POeBk-0E.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/qU3POeBk-0E.mp3",
     "audioDuration": 3875,
     "audioFileSize": 61994674
   },
@@ -2359,7 +2359,7 @@
     "position": 183,
     "duration": "PT1H40M23S",
     "slug": "TGEH6ovjnjU-ngobrolin-android-ngobrolin-web-ep9",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/TGEH6ovjnjU.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/TGEH6ovjnjU.mp3",
     "audioDuration": 6022,
     "audioFileSize": 96354263
   },
@@ -2372,7 +2372,7 @@
     "position": 184,
     "duration": "PT1H20M16S",
     "slug": "8Diqwtb6hKs-ngobrolin-viteconf-ngobrolin-web-ep4",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/8Diqwtb6hKs.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/8Diqwtb6hKs.mp3",
     "audioDuration": 4815,
     "audioFileSize": 77044967
   },
@@ -2385,7 +2385,7 @@
     "position": 185,
     "duration": "PT55M56S",
     "slug": "LrPBLlURfIs-ngobrolin-devfest-ngobrolin-web-ep3",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/LrPBLlURfIs.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/LrPBLlURfIs.mp3",
     "audioDuration": 3356,
     "audioFileSize": 53691079
   },
@@ -2398,7 +2398,7 @@
     "position": 186,
     "duration": "PT1H7M22S",
     "slug": "ghLVcP_CgkY-ngobrolin-css-ngobrolin-web-ep2",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/ghLVcP_CgkY.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/ghLVcP_CgkY.mp3",
     "audioDuration": 4042,
     "audioFileSize": 64672539
   },
@@ -2411,7 +2411,7 @@
     "position": 187,
     "duration": "PT1H8M53S",
     "slug": "1p7nM1Yr6tw-ngobrolin-island-architecture-ngobrolin-web-ep1",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/1p7nM1Yr6tw.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/1p7nM1Yr6tw.mp3",
     "audioDuration": 4132,
     "audioFileSize": 66114080
   },
@@ -2424,7 +2424,7 @@
     "position": 188,
     "duration": "PT1H21M8S",
     "slug": "Aneo-LjbnoI-ngobrolin-web-episode-perdana",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/Aneo-LjbnoI.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/Aneo-LjbnoI.mp3",
     "audioDuration": 4868,
     "audioFileSize": 77885483
   },
@@ -2437,7 +2437,7 @@
     "position": 189,
     "duration": "PT1H52M49S",
     "slug": "fv-M_fFil0c-ngobrolin-ecmascript-ngobrolin-web-ep8",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/fv-M_fFil0c.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/fv-M_fFil0c.mp3",
     "audioDuration": 6768,
     "audioFileSize": 108294521
   },
@@ -2450,7 +2450,7 @@
     "position": 190,
     "duration": "PT1H4M42S",
     "slug": "UEaMZRG_OnQ-perkembangan-teknologi-web-dari-httparchive-ngobrolin-web-ep7",
-    "audioUrl": "https://ngobrolinweb-podcast.s3.ap-southeast-1.amazonaws.com/audio/UEaMZRG_OnQ.mp3",
+    "audioUrl": "https://storage.googleapis.com/ngobrolinweb-podcast/audio/UEaMZRG_OnQ.mp3",
     "audioDuration": 3881,
     "audioFileSize": 62102090
   }

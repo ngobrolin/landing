@@ -476,14 +476,17 @@ just a missing episode. `/rss.xml` is the separate web feed and carries no
 enclosures by design.
 
 Backfilling audio is two steps: `scripts/extract-audio.ts <videoId>` then
-`scripts/upload-s3.ts <videoId>` (bucket `ngobrolinweb-podcast`, key
-`audio/<videoId>.mp3`).
+`scripts/upload-gcs.ts <videoId>` (GCP project `ngobrolin-web`, bucket
+`gs://ngobrolinweb-podcast` in `asia-southeast1`, key `audio/<videoId>.mp3`,
+served from `https://storage.googleapis.com/ngobrolinweb-podcast/audio/<videoId>.mp3`).
 
-- ⚠️ **`upload-s3.ts` writes `src/data/episodes.json` as its last act. Commit that
-  edit.** If it is lost, S3 holds the mp3 but the repo has no record, and the
+- ⚠️ **`upload-gcs.ts` writes `src/data/episodes.json` as its last act. Commit that
+  edit.** If it is lost, GCS holds the mp3 but the repo has no record, and the
   episode vanishes from the feed with nothing erroring anywhere.
-- `upload-s3.ts` defines `checkS3Exists()` but never calls it, so it will
-  overwrite. Run `aws s3api head-object` yourself before uploading.
+- `upload-gcs.ts` authenticates via Application Default Credentials
+  (`gcloud auth application-default login`) and refuses to overwrite an existing
+  GCS object unless `--force` is passed. Run `pnpm exec tsx scripts/upload-gcs.ts --verify`
+  to HEAD-check every published `audioUrl` against `audioFileSize` and `Accept-Ranges: bytes`.
 - Encoder output is 128kbps mono = **16000 bytes/sec**. A file-size-to-duration
   ratio outside that band means a truncated or mismatched file;
   `src/lib/podcast.test.ts` asserts this invariant across all episodes.

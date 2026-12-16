@@ -54,21 +54,21 @@ Priority order for podcast distribution and content enrichment:
    - Requires: `yt-dlp`, `ffmpeg`
    - See [Audio Podcast](#audio-podcast) for details
 
-3. **Upload to Amazon S3**
+3. **Upload to Google Cloud Storage**
    ```bash
-   # Check if object already exists (upload-s3.ts overwrites without checking)
-   aws s3api head-object --bucket ngobrolinweb-podcast --key audio/<videoId>.mp3
-   
    # Check status
-   pnpm exec tsx scripts/upload-s3.ts --status
-   
-   # Upload (--missing checks local episodes.json only, not S3)
-   pnpm exec tsx scripts/upload-s3.ts --missing
+   pnpm exec tsx scripts/upload-gcs.ts --status
+
+   # Upload (--missing checks local episodes.json; refuses to overwrite existing GCS objects unless --force)
+   pnpm exec tsx scripts/upload-gcs.ts --missing
+
+   # Verify live public audio URLs and byte sizes
+   pnpm exec tsx scripts/upload-gcs.ts --verify
    ```
-   - Requires: AWS credentials via `~/.aws/credentials` or environment variables
+   - Requires: Google Cloud ADC via `gcloud auth application-default login` (project `ngobrolin-web`)
    - See [Audio Podcast](#audio-podcast) for details
 
-4. **Commit audio metadata** — `upload-s3.ts` writes `audioUrl`/`audioDuration`/`audioFileSize` into `src/data/episodes.json`; commit that edit or the episode silently disappears from `/podcast-rss.xml`
+4. **Commit audio metadata** — `upload-gcs.ts` writes `audioUrl`/`audioDuration`/`audioFileSize` into `src/data/episodes.json`; commit that edit or the episode silently disappears from `/podcast-rss.xml`
 
 5. **Publish RSS** — `pnpm run build` generates `/podcast-rss.xml` from committed audio metadata
 
@@ -343,12 +343,12 @@ Each script finds executables in your PATH, with fallback to hardcoded paths if 
 
 ## Audio Podcast
 
-Extract audio from YouTube and upload to S3 for Apple Podcasts/Spotify distribution:
+Extract audio from YouTube and upload to Google Cloud Storage (`gs://ngobrolinweb-podcast`) for Apple Podcasts/Spotify distribution:
 
 ```bash
 # Check status
 pnpm exec tsx scripts/extract-audio.ts --status
-pnpm exec tsx scripts/upload-s3.ts --status
+pnpm exec tsx scripts/upload-gcs.ts --status
 
 # Extract next episode (oldest first)
 pnpm exec tsx scripts/extract-audio.ts
@@ -356,14 +356,17 @@ pnpm exec tsx scripts/extract-audio.ts
 # Extract all missing
 pnpm exec tsx scripts/extract-audio.ts --missing
 
-# Upload to S3 (requires AWS credentials)
-pnpm exec tsx scripts/upload-s3.ts
+# Upload to GCS (requires gcloud ADC; refuses to overwrite unless --force)
+pnpm exec tsx scripts/upload-gcs.ts
 
 # Upload all extracted
-pnpm exec tsx scripts/upload-s3.ts --missing
+pnpm exec tsx scripts/upload-gcs.ts --missing
+
+# Verify published audio enclosures
+pnpm exec tsx scripts/upload-gcs.ts --verify
 ```
 
-Requires `yt-dlp` and `ffmpeg` installed locally. AWS credentials via `~/.aws/credentials` or environment variables.
+Requires `yt-dlp` and `ffmpeg` installed locally, plus Google Cloud Application Default Credentials (`gcloud auth application-default login`).
 
 Podcast RSS feed available at `/podcast-rss.xml`.
 
