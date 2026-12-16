@@ -1,11 +1,12 @@
 #!/usr/bin/env -S pnpm exec tsx
 
-import { execSync } from "child_process";
+import { execFileSync, execSync } from "child_process";
 import {
   existsSync,
   readFileSync,
   mkdirSync,
   statSync,
+  unlinkSync,
 } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -17,7 +18,8 @@ const AUDIO_DIR = join(ROOT_DIR, ".audio");
 const EPISODES_FILE = join(ROOT_DIR, "src/data/episodes.json");
 
 const YT_DLP = process.env.YT_DLP || "yt-dlp";
-const YT_DLP_COOKIES_FROM_BROWSER = process.env.YT_DLP_COOKIES_FROM_BROWSER || "";
+const YT_DLP_COOKIES_FROM_BROWSER =
+  process.env.YT_DLP_COOKIES_FROM_BROWSER?.trim() || "";
 const FFMPEG = process.env.FFMPEG || "ffmpeg";
 
 interface Episode {
@@ -69,25 +71,33 @@ function extractAudio(videoId: string): {
   const url = `https://www.youtube.com/watch?v=${videoId}`;
   const tempPath = join(AUDIO_DIR, `${videoId}.temp.wav`);
 
-  const cookiesFlag = YT_DLP_COOKIES_FROM_BROWSER
-    ? ` --cookies-from-browser ${YT_DLP_COOKIES_FROM_BROWSER}`
-    : "";
+  const ytDlpArgs = [
+    "-x",
+    "--audio-format",
+    "wav",
+    "--audio-quality",
+    "0",
+    ...(YT_DLP_COOKIES_FROM_BROWSER
+      ? ["--cookies-from-browser", YT_DLP_COOKIES_FROM_BROWSER]
+      : []),
+    "-o",
+    tempPath,
+    url,
+  ];
 
   // Download as WAV first
-  execSync(
-    `${YT_DLP} -x --audio-format wav --audio-quality 0${cookiesFlag} -o "${tempPath}" "${url}"`,
-    { stdio: "inherit" }
-  );
+  execFileSync(YT_DLP, ytDlpArgs, { stdio: "inherit" });
 
   // Convert to MP3 128kbps mono
-  execSync(
-    `${FFMPEG} -i "${tempPath}" -ac 1 -ab 128k -ar 44100 "${outputPath}" -y`,
+  execFileSync(
+    FFMPEG,
+    ["-i", tempPath, "-ac", "1", "-ab", "128k", "-ar", "44100", outputPath, "-y"],
     { stdio: "inherit" }
   );
 
   // Clean up temp file
   if (existsSync(tempPath)) {
-    execSync(`rm "${tempPath}"`);
+    unlinkSync(tempPath);
   }
 
   const stats = statSync(outputPath);
