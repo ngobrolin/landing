@@ -17,6 +17,7 @@ const AUDIO_DIR = join(ROOT_DIR, ".audio");
 const EPISODES_FILE = join(ROOT_DIR, "src/data/episodes.json");
 
 const YT_DLP = process.env.YT_DLP || "yt-dlp";
+const YT_DLP_COOKIES_FROM_BROWSER = process.env.YT_DLP_COOKIES_FROM_BROWSER || "";
 const FFMPEG = process.env.FFMPEG || "ffmpeg";
 
 interface Episode {
@@ -68,9 +69,13 @@ function extractAudio(videoId: string): {
   const url = `https://www.youtube.com/watch?v=${videoId}`;
   const tempPath = join(AUDIO_DIR, `${videoId}.temp.wav`);
 
-  // Download as WAV first (use cookies to avoid 403)
+  const cookiesFlag = YT_DLP_COOKIES_FROM_BROWSER
+    ? ` --cookies-from-browser ${YT_DLP_COOKIES_FROM_BROWSER}`
+    : "";
+
+  // Download as WAV first
   execSync(
-    `${YT_DLP} -x --audio-format wav --audio-quality 0 --cookies-from-browser brave -o "${tempPath}" "${url}"`,
+    `${YT_DLP} -x --audio-format wav --audio-quality 0${cookiesFlag} -o "${tempPath}" "${url}"`,
     { stdio: "inherit" }
   );
 
