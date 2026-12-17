@@ -57,31 +57,31 @@ export const MEDIA_KIT_FIGURES: readonly MediaKitFigure[] = [
   {
     key: 'age25to34Percent',
     label: 'Audiens berusia 25-34',
-    where: 'YouTube Studio → Analytics → Audience → Age (last 28 days)',
+    where: 'YouTube Studio → Earn → Partnerships → Media Kit → Age (last 28 days)',
   },
   {
     key: 'returningViewersPercent',
     label: 'Penonton yang kembali',
-    where: 'YouTube Studio → Analytics → Audience → New vs returning (last 28 days)',
+    where: 'YouTube Studio → Earn → Partnerships → Media Kit → Returning viewers (last 28 days)',
   },
   {
     key: 'fromIndonesiaPercent',
     label: 'Dari Indonesia',
-    where: 'YouTube Studio → Analytics → Audience → Top geographies (last 28 days)',
+    where: 'YouTube Studio → Earn → Partnerships → Media Kit → Geography (last 28 days)',
   },
   {
     key: 'watchHours28d',
     label: 'Jam ditonton per 28 hari',
-    where: 'YouTube Studio → Analytics → Overview → Watch time (last 28 days)',
+    where: 'YouTube Studio → Earn → Partnerships → Media Kit → Watch time (last 28 days)',
   },
   {
     key: 'averageViewDuration',
     label: 'Rata-rata durasi tayangan',
-    where: 'YouTube Studio → Analytics → Overview → Average view duration (last 28 days)',
+    where: 'YouTube Studio → Earn → Partnerships → Media Kit → Average view duration (last 28 days)',
   },
   {
     key: 'topInterest',
     label: 'Minat teratas audiens',
-    where: 'YouTube Studio → Analytics → Audience → Top interests',
+    where: 'YouTube Studio → Earn → Partnerships → Media Kit → Affinity / In-market interests (last 28 days)',
   },
 ];
