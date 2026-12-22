@@ -150,12 +150,19 @@ the channel but never added to that playlist is invisible to the whole pipeline 
 and feed still look healthy. `scripts/check-playlist-drift.ts` (daily via
 `.github/workflows/playlist-drift.yml`) detects that gap and opens a GitHub issue.
 
-Two things worth knowing before touching that path:
+What to know before touching that path:
 
-- Episode titles do **not** follow one clean convention. Alongside `<topic> - Ngobrolin WEB`
-  the playlist holds `... - Ngobrolin WEB ep51`, `... - Ngobrolin WEB & @handle`, a
-  `Ngborlin WEB` typo, and 2022–2024 one-offs with no suffix at all. Any title-based rule
-  belongs in `EPISODE_TITLE_PATTERN` (`scripts/lib/playlist-drift.ts`) and nowhere else.
+- **`isEpisode()` in `scripts/lib/playlist-drift.ts` is the one episode classifier**, and both
+  the missing-episode check and the convention-drift check call it. Do not add a second rule.
+  A title is branded when it carries the show credit after a dash or pipe
+  (`EPISODE_TITLE_PATTERN`), as in `<topic> - Ngobrolin WEB` and `<topic> | Ngobrolin WEB`,
+  plus legacy shapes like `... ep51`, `... & @handle` and the `Ngborlin WEB` typo. Some
+  episodes carry no credit at all. An unbranded title of 30 minutes or more by `videos.list`
+  is only a review candidate: the issue lists it as matched on length alone for a human to
+  confirm. Titles opening with ✨🔴 are the channel's other livestream series and never take
+  the duration fallback.
+- A failed or incomplete duration lookup throws before any issue sync. A missing duration could
+  hide an episode and let the run close the alert, so the run exits 1 instead.
 - `YOUTUBE_API_KEY` is read-only for playlists. Adding a video needs OAuth the repo does not
   have, so tooling can detect drift but never fix it — that stays a human action in YouTube.
 - A playlist item's `publishedAt` is when the video joined the *playlist*, not when it aired,

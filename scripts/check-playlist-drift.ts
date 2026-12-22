@@ -19,8 +19,12 @@
 import {
   DEFAULT_WINDOW_DAYS,
   ISSUE_TITLE,
+  assertDurationsComplete,
+  recentPlaylistSample,
   detectConventionDrift,
+  durationLookupBatches,
   findMissingEpisodes,
+  isEpisodeTitle,
   formatIssueBody,
   playlistUrl,
   watchUrl,
@@ -105,6 +109,24 @@ async function fetchAllPlaylistVideos(playlistId: string): Promise<ChannelVideo[
   } while (pageToken);
 
   return videos;
+}
+
+/** Durations by video ID. Any failure or gap throws: a partial result must exit 1, never close the alert. */
+async function fetchDurations(batches: string[][]): Promise<Map<string, string>> {
+  const durations = new Map<string, string>();
+
+  for (const ids of batches) {
+    const data = await youtube<{ items: Array<{ id: string; contentDetails?: { duration?: string } }> }>("videos", {
+      part: "contentDetails",
+      id: ids.join(","),
+    });
+    for (const item of data.items) {
+      if (item.contentDetails?.duration) durations.set(item.id, item.contentDetails.duration);
+    }
+  }
+
+  assertDurationsComplete(batches.flat(), durations);
+  return durations;
 }
 
 /**
@@ -203,13 +225,14 @@ function report(missing: ChannelVideo[], drift: ConventionDrift | null): void {
   } else {
     console.log(`✗ ${missing.length} episode(s) published but missing from ${playlistUrl(PLAYLIST_ID)}:`);
     for (const video of missing) {
-      console.log(`  - ${video.title} (${video.publishedAt.slice(0, 10)}) ${watchUrl(video.videoId)}`);
+      const review = isEpisodeTitle(video.title) ? "" : " [matched on length alone: review]";
+      console.log(`  - ${video.title} (${video.publishedAt.slice(0, 10)}) ${watchUrl(video.videoId)}${review}`);
     }
   }
 
   if (drift) {
     console.log(
-      `! Title convention may have drifted: only ${drift.matched}/${drift.sampled} recent playlist entries match the rule`,
+      `! Episode convention may have drifted: only ${drift.matched}/${drift.sampled} recent playlist entries pass the title or duration rule`,
     );
   }
 }
@@ -238,13 +261,16 @@ async function main() {
   console.log(`Playlist has ${playlistVideos.length} videos; checked ${uploads.length} recent uploads`);
 
   const playlistVideoIds = new Set(playlistVideos.map((video) => video.videoId));
-  const missing = findMissingEpisodes(uploads, playlistVideoIds, { now, windowDays: WINDOW_DAYS });
+  const options = { now, windowDays: WINDOW_DAYS };
+  const recentPlaylistVideos = recentPlaylistSample(playlistVideos, CONVENTION_SAMPLE_SIZE);
 
-  const recentPlaylistTitles = [...playlistVideos]
-    .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
-    .slice(0, CONVENTION_SAMPLE_SIZE)
-    .map((video) => video.title);
-  const drift = detectConventionDrift(recentPlaylistTitles);
+  const durations = await fetchDurations(
+    durationLookupBatches(uploads, playlistVideoIds, recentPlaylistVideos, options),
+  );
+  const withDuration = (video: ChannelVideo): ChannelVideo => ({ ...video, duration: durations.get(video.videoId) });
+
+  const missing = findMissingEpisodes(uploads.map(withDuration), playlistVideoIds, options);
+  const drift = detectConventionDrift(recentPlaylistVideos.map(withDuration));
 
   report(missing, drift);
 
