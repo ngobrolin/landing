@@ -194,7 +194,7 @@ export function formatIssueBody(
     '',
     '### How to refresh',
     '',
-    `1. Open **YouTube Studio → Analytics**, set the range these figures are quoted over, and read the current values (the media kit view under *Audience* has most of them side by side).`,
+    `1. Open **YouTube Studio → Earn → Partnerships → Media Kit**, set the range these figures are quoted over (last 28 days), and read the current values.`,
     `2. Edit \`${MEDIA_KIT_FILE}\`: update each value **and** set \`capturedAt\` to today's date in \`YYYY-MM-DD\`.`,
     `3. Open a PR. \`/partners\`, its meta description and its share card all read from that one file, so nothing else needs touching — and nothing else may restate a figure.`,
     '',
