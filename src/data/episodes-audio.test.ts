@@ -12,9 +12,13 @@ import rawEpisodes from "./episodes.json";
 // Cross-checking the two durations does catch it, because they are derived from
 // different systems and only agree when the mp3 really is that video's audio.
 //
-// Across the whole archive the two never differ by more than one second, which
-// is just the encoder rounding a fractional final frame.
-const MAX_DRIFT_SECONDS = 2;
+// Most episodes agree within a second, which is just the encoder rounding a
+// fractional final frame. Post-live episodes can drift more: YouTube's snippet
+// duration for a livestream VOD (e.g. M9vL50TBopE at 4864s) can differ from the
+// extracted MP3's measured length (4871s) by several seconds. The 10-second
+// tolerance absorbs that post-live metadata drift while still catching a
+// wrong-episode upload, whose duration would differ by far more.
+const MAX_DRIFT_SECONDS = 10;
 
 interface RawEpisode {
   videoId: string;
