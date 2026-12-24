@@ -183,14 +183,27 @@
       }
     }
 
-    :is(.scroll-reveal, .scroll-reveal-grid > :nth-child(n + 9)):not(:focus-within, :target, :has(:target)) {
+    :is(.scroll-reveal, .scroll-reveal-grid > *):not(:focus-within, :target, :has(:target)) {
       animation: scroll-reveal auto ease-out;
       animation-timeline: view();
       animation-range: entry 0% entry 30%;
     }
 
+    .scroll-reveal-grid > :nth-child(-n + 2),
     main:has(#search-input:not(:placeholder-shown)) .scroll-reveal-grid > * {
-      animation: none;
+      animation-name: none;
+    }
+
+    @media (width >= 40rem) {
+      .scroll-reveal-grid > :nth-child(-n + 4) {
+        animation-name: none;
+      }
+    }
+
+    @media (width >= 64rem) {
+      .scroll-reveal-grid > :nth-child(-n + 8) {
+        animation-name: none;
+      }
     }
   }
 
