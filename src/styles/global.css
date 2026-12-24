@@ -184,7 +184,7 @@
     }
 
     :is(.scroll-reveal, .scroll-reveal-grid > *):not(:focus-within, :target, :has(:target)) {
-      animation: scroll-reveal auto ease-out;
+      animation: var(--scroll-reveal-animation, scroll-reveal) auto ease-out;
       animation-timeline: view();
       animation-range: entry 0% entry 30%;
     }
@@ -203,6 +203,12 @@
     @media (width >= 64rem) {
       .scroll-reveal-grid > :nth-child(-n + 8) {
         animation-name: none;
+      }
+    }
+
+    @media (height > 900px) {
+      .scroll-reveal-grid {
+        --scroll-reveal-animation: none;
       }
     }
   }
