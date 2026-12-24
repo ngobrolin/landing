@@ -1,0 +1,16 @@
+{
+  "videoId": "M9vL50TBopE",
+  "generatedAt": "2026-12-24T10:56:38Z",
+  "brief": "Riza, Ivan, dan Eka menutup 2026 dengan membuka lagi prediksi yang mereka buat di akhir tahun lalu, lalu mencocokkannya dengan yang benar-benar terjadi. Yang tepat antara lain munculnya banyak browser baru seperti Ladybird, Zen, dan Helium menjelang hari terakhir Arc, serta CSS Masonry yang akhirnya hadir di CSS. Yang meleset: Anthropic ternyata memilih IPO alih-alih diakuisisi Amazon, dan stack Next.js, Tailwind, dan shadcn/ui tidak makin dominan seperti dugaan Eka. Tailwind Labs sendiri sempat melakukan layoff sebelum diakuisisi Shopify, sementara Tailwind CSS tetap open source.\n\nObrolan lalu bergeser ke cara kerja yang berubah karena coding agent. Git dan pull request dibuat untuk ritme manusia, sehingga bermunculan version control yang lebih ramah agent, termasuk dari TanStack. Pengujian ikut dipertanyakan ketika agent menulis ribuan tes yang tidak lagi dipahami pembuatnya, dan mereka menjelaskan urutan dari unit test dan end-to-end test ke fuzz testing, property-based testing, sampai formal verification dengan bahasa seperti Lean. Mereka juga menolak jumlah PR, baris kode, dan konsumsi token sebagai ukuran produktivitas.\n\nBagian akhir membahas agent yang berjalan lama seperti Hermes dan OpenClaw, batas model AI lokal untuk coding, serta demo Kotoba, aplikasi penerjemah bahasa Jepang yang berjalan di perangkat dengan Apple Foundation Models. Satu hal yang tidak masuk prediksi siapa pun adalah maraknya serangan siber yang dipermudah AI. Prediksi untuk 2027 mereka simpan untuk episode berikutnya.",
+  "keyPoints": [
+    "Prediksi yang tepat untuk 2026: browser baru bermunculan, dengan Ladybird, Zen, dan Helium sebagai contoh, dan CSS Masonry jadi kenyataan. Yang meleset: Anthropic diakuisisi Amazon dan dominasi stack Next.js.",
+    "Tailwind CSS makin banyak dipakai karena AI, tetapi Tailwind Labs kesulitan karena agent tidak melihat iklan di dokumentasinya; perusahaan itu melakukan layoff, menerima donasi, lalu diakuisisi Shopify.",
+    "Agent yang mengerjakan banyak fitur sekaligus membuat alur Git, worktree, dan review PR manual terasa lambat, sehingga TanStack dan pihak lain mencoba version control yang lebih cocok untuk agent.",
+    "Ribuan tes buatan agent belum tentu berguna: buang yang tidak penting, lalu kenali fuzz testing, property-based testing, dan formal verification untuk menangkap kasus yang tidak terpikirkan.",
+    "Jumlah PR, baris kode, dan token mudah diakali; jumlah insiden atau error setelah memakai AI lebih relevan untuk menilai hasil kerja.",
+    "Model lokal masih berat untuk coding agent di laptop atau Mac Mini 24 GB, tetapi cocok untuk fitur di dalam aplikasi, seperti Kotoba yang mentranskripsi dan menerjemahkan bahasa Jepang dengan Apple Foundation Models.",
+    "Serangan siber yang dipermudah AI luput dari prediksi mereka, dan kode buatan manusia pun ternyata banyak yang rapuh tanpa ketahuan."
+  ],
+  "seoTitle": "Kaleidoskop 2026: Web Dev di Era AI Agent | Ngobrolin WEB",
+  "metaDescription": "Riza, Ivan, dan Eka mengecek prediksi 2026: nasib Tailwind Labs, browser baru, version control untuk agent, formal verification, dan serangan siber."
+}
