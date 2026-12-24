@@ -144,8 +144,32 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 150ms;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    @keyframes key-point-marker-enter {
+      from {
+        scale: 0.55 1;
+      }
+    }
+
+    .key-point-marker {
+      transform-origin: left center;
+      animation: key-point-marker-enter auto ease-out;
+      animation-timeline: view();
+      animation-range: entry 0% cover 12%;
+    }
+  }
 }
 
 /* The toggle shows the action for the scheme it is not in; CSS picks, so it is right without script. */

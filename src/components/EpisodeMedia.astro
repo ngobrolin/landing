@@ -478,7 +478,7 @@ const total = audio ? formatClock(audio.duration) : "";
       else audio.pause();
     });
     bar.querySelector("[data-pinned-show]").addEventListener("click", () => {
-      root.scrollIntoView({ behavior: "smooth", block: "start" });
+      root.scrollIntoView({ block: "start" });
     });
     if ("IntersectionObserver" in window) {
       // Half, to match the rule the transcript uses to choose the bar.
@@ -554,7 +554,7 @@ const total = audio ? formatClock(audio.duration) : "";
       if (pinned) {
         pinned = false;
         renderBar();
-        root.scrollIntoView({ behavior: "smooth", block: "start" });
+        root.scrollIntoView({ block: "start" });
       }
     });
 
@@ -583,7 +583,7 @@ const total = audio ? formatClock(audio.duration) : "";
       play();
       const rect = audioPanel.getBoundingClientRect();
       if (rect.top < 60 || rect.bottom > window.innerHeight) {
-        audioPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        audioPanel.scrollIntoView({ block: "start" });
       }
     });
     if (!window.__ngobrolinAudioSeekAttached) {

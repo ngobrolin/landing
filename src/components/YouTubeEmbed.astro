@@ -70,7 +70,7 @@ const bgStyle = backgroundImage
       // Scroll smoothly to video if out of viewport
       const rect = embed.getBoundingClientRect();
       if (rect.top < 60 || rect.bottom > window.innerHeight) {
-        embed.scrollIntoView({ behavior: "smooth", block: "start" });
+        embed.scrollIntoView({ block: "start" });
       }
 
       const iframe = embed.querySelector("iframe");

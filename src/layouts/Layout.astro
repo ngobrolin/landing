@@ -222,21 +222,6 @@ const BrandTag = brandAsHeading ? 'h1' : 'p';
       })();
     </script>
 
-    <!-- View Transitions Custom Duration -->
-    <style is:global>
-      @keyframes astroFade {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation-duration: 150ms;
-      }
-    </style>
   </head>
   <body class="min-h-screen flex flex-col">
     <!--

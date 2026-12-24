@@ -116,6 +116,7 @@ test.describe('ScrollButtons', () => {
     const scrollToBottom = page.getByLabel('Ke bawah halaman').or(page.getByTitle('Ke bawah halaman'));
     await scrollToBottom.click();
 
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
     await expect.poll(() => page.evaluate(() => window.__lastScrollBehavior)).toBe('auto');
   });
 
