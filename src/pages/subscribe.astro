@@ -146,11 +146,16 @@ import Layout from '../layouts/Layout.astro';
     padding: 1rem;
     border-radius: 0.75rem;
     color: white;
-    transition: all 0.2s ease;
   }
-  
-  .subscribe-card:not(.cursor-not-allowed):hover {
-    transform: scale(1.05);
+
+  @media (prefers-reduced-motion: no-preference) {
+    .subscribe-card {
+      transition: transform 0.2s ease;
+    }
+
+    .subscribe-card:not(.cursor-not-allowed):hover {
+      transform: scale(1.05);
+    }
   }
 
   /* Spotify green carries white at only 2.59:1. Black on the same unchanged

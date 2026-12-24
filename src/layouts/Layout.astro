@@ -222,21 +222,6 @@ const BrandTag = brandAsHeading ? 'h1' : 'p';
       })();
     </script>
 
-    <!-- View Transitions Custom Duration -->
-    <style is:global>
-      @keyframes astroFade {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-      ::view-transition-old(root),
-      ::view-transition-new(root) {
-        animation-duration: 150ms;
-      }
-    </style>
   </head>
   <body class="min-h-screen flex flex-col">
     <!--
@@ -250,7 +235,7 @@ const BrandTag = brandAsHeading ? 'h1' : 'p';
       Lompat ke konten utama
     </a>
 
-    <header class="border-b border-surface-border">
+    <header class="site-header border-b border-surface-border">
       <nav
         class="container mx-auto px-4 py-4 flex items-center justify-between"
       >
