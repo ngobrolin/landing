@@ -189,24 +189,60 @@
       animation-range: entry 0% entry 30%;
     }
 
-    .scroll-reveal-grid > :nth-child(-n + 2),
+    .scroll-reveal-grid > :nth-child(-n + 3),
     main:has(#search-input:not(:placeholder-shown)) .scroll-reveal-grid > * {
       animation-name: none;
     }
 
-    @media (width >= 40rem) {
-      .scroll-reveal-grid > :nth-child(-n + 4) {
+    @media (900px < height <= 1440px) {
+      .scroll-reveal-grid > :nth-child(-n + 5) {
         animation-name: none;
+      }
+    }
+
+    @media (1440px < height <= 2160px) {
+      .scroll-reveal-grid > :nth-child(-n + 7) {
+        animation-name: none;
+      }
+    }
+
+    @media (width >= 40rem) {
+      .scroll-reveal-grid > :nth-child(-n + 6) {
+        animation-name: none;
+      }
+
+      @media (900px < height <= 1440px) {
+        .scroll-reveal-grid > :nth-child(-n + 10) {
+          animation-name: none;
+        }
+      }
+
+      @media (1440px < height <= 2160px) {
+        .scroll-reveal-grid > :nth-child(-n + 14) {
+          animation-name: none;
+        }
       }
     }
 
     @media (width >= 64rem) {
-      .scroll-reveal-grid > :nth-child(-n + 8) {
+      .scroll-reveal-grid > :nth-child(-n + 12) {
         animation-name: none;
+      }
+
+      @media (900px < height <= 1440px) {
+        .scroll-reveal-grid > :nth-child(-n + 20) {
+          animation-name: none;
+        }
+      }
+
+      @media (1440px < height <= 2160px) {
+        .scroll-reveal-grid > :nth-child(-n + 32) {
+          animation-name: none;
+        }
       }
     }
 
-    @media (height > 900px) {
+    @media (height > 2160px) {
       .scroll-reveal-grid {
         --scroll-reveal-animation: none;
       }
