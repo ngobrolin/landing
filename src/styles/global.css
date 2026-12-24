@@ -156,18 +156,64 @@
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
+  @supports (view-transition-name: site-header) {
+    .site-header {
+      view-transition-name: site-header;
+    }
+
+    ::view-transition-group(site-header),
+    ::view-transition-new(site-header) {
+      animation: none;
+    }
+
+    ::view-transition-group(site-header) {
+      z-index: 1;
+    }
+
+    ::view-transition-old(site-header) {
+      display: none;
+    }
+  }
+
   @supports (animation-timeline: view()) and (animation-range: entry) {
-    @keyframes key-point-marker-enter {
+    @keyframes scroll-reveal {
       from {
-        scale: 0.55 1;
+        translate: 0 0.875rem;
+        opacity: 0.96;
       }
     }
 
-    .key-point-marker {
-      transform-origin: left center;
-      animation: key-point-marker-enter auto ease-out;
+    :is(.scroll-reveal, .scroll-reveal-grid > :nth-child(n + 9)):not(:focus-within, :target, :has(:target)) {
+      animation: scroll-reveal auto ease-out;
       animation-timeline: view();
-      animation-range: entry 0% cover 12%;
+      animation-range: entry 0% entry 30%;
+    }
+
+    main:has(#search-input:not(:placeholder-shown)) .scroll-reveal-grid > * {
+      animation: none;
+    }
+  }
+
+  @supports (animation-timeline: scroll(root)) {
+    @keyframes reading-progress {
+      from {
+        scale: 0 1;
+      }
+    }
+
+    .reading-progress {
+      position: fixed;
+      inset: auto 0 0;
+      height: 2px;
+      background: var(--color-accent);
+      pointer-events: none;
+      transform-origin: left center;
+      animation: reading-progress auto linear both;
+      animation-timeline: scroll(root);
+    }
+
+    body:has(:focus-visible) .reading-progress {
+      visibility: hidden;
     }
   }
 }
