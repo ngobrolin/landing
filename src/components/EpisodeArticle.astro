@@ -49,10 +49,7 @@ const formattedDate = new Intl.DateTimeFormat("id-ID", {
       const rect = media.getBoundingClientRect();
       const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
       if (audio && visible < rect.height / 2) {
-        const before = link.getBoundingClientRect().top;
-        audio.dispatchEvent(new CustomEvent("ngobrolin:seek-pinned", { detail }));
-        const moved = link.getBoundingClientRect().top - before;
-        if (moved) window.scrollBy(0, moved);
+        audio.dispatchEvent(new CustomEvent("ngobrolin:seek-pinned", { detail: { ...detail, timecode: link } }));
       } else {
         window.dispatchEvent(new CustomEvent("ngobrolin:seek-video", { detail }));
       }

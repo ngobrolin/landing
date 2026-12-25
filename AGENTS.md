@@ -469,10 +469,10 @@ boundary pattern through `data-term-boundary` and restates `findMentions()`;
 its click returns, which is what keeps the two copies in step.
 
 A timecode clicked with less than half the player on screen plays the audio in
-the bar pinned to the bottom (`EpisodeMedia.astro`) and must not move the page or
-change the stored video/audio preference. Episodes without audio fall back to
-scrolling up to the video; the newest episodes are usually in that state until
-their mp3 is uploaded.
+the bar pinned to the bottom (`EpisodeMedia.astro`) and must not move the page,
+except to clear a timecode the bar would cover, or change the stored video/audio
+preference. Episodes without audio fall back to scrolling up to the video; the
+newest episodes are usually in that state until their mp3 is uploaded.
 
 ## Podcast audio pipeline
 

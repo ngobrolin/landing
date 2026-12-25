@@ -268,6 +268,29 @@ test.describe('Audio-only mode', () => {
     await expect.poll(async () => (await audioState(page)).paused).toBe(true);
   });
 
+  test('a timecode the pinned bar would cover moves just clear of it', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await stubAudio(page);
+    await page.goto(pathOf(withAudio!));
+
+    const stamp = await earlyStamp(page);
+    await stamp.evaluate((el) => {
+      window.scrollBy({ top: el.getBoundingClientRect().bottom + 6 - window.innerHeight, behavior: 'instant' });
+    });
+    await expect(stamp).toBeInViewport({ ratio: 1 });
+    await stamp.click();
+
+    const bar = page.getByTestId('pinned-player');
+    await expect(bar).toBeVisible();
+    const gapAboveBar = async () => {
+      const [line, cover] = await Promise.all([stamp.boundingBox(), bar.boundingBox()]);
+      return cover!.y - (line!.y + line!.height);
+    };
+    await expect.poll(gapAboveBar).toBeGreaterThanOrEqual(0);
+    expect(await gapAboveBar()).toBeLessThan(2);
+    await expect(stamp).toBeFocused();
+  });
+
   test('the pinned bar leads back to the player and then gets out of the way', async ({ page }) => {
     await stubAudio(page);
     await page.goto(pathOf(withAudio!));

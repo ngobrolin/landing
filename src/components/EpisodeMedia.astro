@@ -572,16 +572,24 @@ const total = audio ? formatClock(audio.duration) : "";
     // Sent by the transcript when the player is off screen. Audio takes over
     // for this visit only: the stored preference is the reader's, not ours.
     audioPanel.addEventListener("ngobrolin:seek-pinned", (event) => {
-      const seconds = event.detail && event.detail.seconds;
+      const { seconds, timecode } = event.detail;
       if (typeof seconds !== "number" || Number.isNaN(seconds)) return;
+      const before = timecode.getBoundingClientRect().top;
       if (root.getAttribute("data-media-mode") !== "audio") {
         say(null);
         setMode("audio", false);
       }
       seekTo(seconds);
       play();
+      const moved = timecode.getBoundingClientRect().top - before;
+      if (moved !== 0) window.scrollBy({ top: moved, behavior: "instant" });
       pinned = true;
+      const { top, bottom } = playButton.getBoundingClientRect();
+      playButtonInView = top >= 0 && bottom <= window.innerHeight;
       renderBar();
+      if (bar.hidden) return;
+      const covered = timecode.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
+      if (covered > 0) window.scrollBy({ top: Math.ceil(covered) });
     });
 
     // Transcript timecodes broadcast one window event; YouTubeEmbed ignores it
