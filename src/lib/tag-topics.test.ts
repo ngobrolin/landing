@@ -24,13 +24,13 @@ describe('getTagIntro', () => {
 describe('getTagDescription', () => {
   it('names the topic focus for a key topic', () => {
     expect(getTagDescription('css', 'CSS', 52)).toBe(
-      `52 episode Ngobrolin WEB tentang CSS: ${TOPIC_COPY.css.focus}. Ada ringkasan dan transkrip yang bisa dicari.`,
+      `52 episode Ngobrolin WEB tentang CSS: ${TOPIC_COPY.css.focus}. Ringkasan, artikel, atau transkrip.`,
     );
   });
 
   it('falls back to the topic and count for any other tag', () => {
     expect(getTagDescription('monorepo', 'Monorepo', 4)).toBe(
-      '4 episode Ngobrolin WEB tentang Monorepo, podcast web development berbahasa Indonesia. Ada ringkasan dan transkrip yang bisa dicari.',
+      '4 episode Ngobrolin WEB tentang Monorepo, podcast web development berbahasa Indonesia. Ringkasan, artikel, atau transkrip.',
     );
   });
 

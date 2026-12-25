@@ -1,0 +1,43 @@
+---
+import { getImage } from "astro:assets";
+import Layout from "../../../layouts/Layout.astro";
+import EpisodeMedia from "../../../components/EpisodeMedia.astro";
+import Transcript from "../../../components/Transcript.astro";
+import { getEpisodeArticle } from "../../../lib/episode-articles";
+import { getEpisodes, type Episode } from "../../../lib/episodes";
+import { getDisplayTitle, getTranscript } from "../../../lib/seo";
+
+export function getStaticPaths() {
+  return getEpisodes()
+    .filter(({ videoId }) => getEpisodeArticle(videoId) && getTranscript(videoId))
+    .map((episode) => ({ params: { slug: episode.slug }, props: { episode } }));
+}
+
+interface Props {
+  episode: Episode;
+}
+
+const { episode } = Astro.props;
+const displayTitle = getDisplayTitle(episode.title);
+const title = `Transkrip ${displayTitle}`;
+const thumbnail = await getImage({
+  src: episode.thumbnail,
+  width: 640,
+  height: 360,
+  format: "webp",
+});
+---
+
+<Layout title={`${title} | Ngobrolin WEB`} omitCanonical noindex image={episode.thumbnail} preloadImage={thumbnail.src}>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <div class="container mx-auto px-4 pt-8 pb-8 md:pb-12">
+    <div class="max-w-4xl mx-auto">
+      <a class="text-accent-text underline" href={`/episodes/${episode.slug}/`}>Kembali ke artikel</a>
+      <h1 class="type-page text-ink mt-4 mb-6">{title}</h1>
+      <EpisodeMedia episode={episode} displayTitle={displayTitle} thumbnail={thumbnail.src} />
+      <div class="mt-10">
+        <Transcript videoId={episode.videoId} />
+      </div>
+    </div>
+  </div>
+</Layout>

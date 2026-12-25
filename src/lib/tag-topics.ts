@@ -79,9 +79,8 @@ export const TOPIC_COPY: Record<string, TopicCopy> = {
   },
 };
 
-// Tagged episodes all have a summary, since tags are extracted from summaries.
 const ARCHIVE_NOTE =
-  'Setiap episode di sini punya ringkasan poin utama, dan transkripnya bisa dicari di halaman episode.';
+  'Buka episode untuk membaca ringkasan atau artikel dan menemukan transkrip yang tersedia.';
 
 export function getTagIntro(tag: string, label: string, count: number): string {
   const lead = TOPIC_COPY[tag]?.intro ?? `Ngobrolin WEB membahas ${label} di ${count} episode.`;
@@ -93,7 +92,7 @@ export function getTagDescription(tag: string, label: string, count: number): st
   const lead = focus
     ? `${count} episode Ngobrolin WEB tentang ${label}: ${focus}.`
     : `${count} episode Ngobrolin WEB tentang ${label}, podcast web development berbahasa Indonesia.`;
-  return `${lead} Ada ringkasan dan transkrip yang bisa dicari.`;
+  return `${lead} Ringkasan, artikel, atau transkrip.`;
 }
 
 /**

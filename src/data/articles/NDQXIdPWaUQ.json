@@ -1,0 +1,8 @@
+{
+  "heading": "Apa itu Big O dan bagaimana cara menghitungnya?",
+  "seoTitle": "Big O: Cara Menghitung Kompleksitas Kode | Ngobrolin WEB",
+  "metaDescription": "Hitung Big O dari ukuran input dan kerja yang bertambah. Lihat bedanya pada pencarian, loop bersarang, indeks database, dan batching query.",
+  "intro": "Big O memberi batas atas bagi pertumbuhan kerja atau memori saat input membesar. Untuk menghitungnya, tentukan dulu ukuran input, pilih operasi yang mau dihitung, lalu lihat berapa kali operasi itu berjalan terhadap ukuran tadi. Membaca semua n item sekali memberi O(n). Membandingkan setiap item dengan semua item lain memberi O(n²) jika tiap perbandingan punya biaya tetap.",
+  "publishedAt": "2026-12-25T02:47:55Z",
+  "updatedAt": "2026-12-25T03:14:36Z"
+}

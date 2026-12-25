@@ -1,0 +1,52 @@
+{
+  "heading": "Apa itu JWT dan kapan perlu dipakai?",
+  "seoTitle": "JWT vs Session: Kapan Pakai JWT? | Ngobrolin WEB",
+  "metaDescription": "Apa itu JWT dan kapan lebih cocok daripada session? Ngobrolin WEB membahas klaim, verifikasi token, dan cara menangani logout sebelum token kedaluwarsa.",
+  "intro": "JWT (JSON Web Token) adalah cara ringkas untuk membawa klaim, misalnya siapa pengguna dan sampai kapan tokennya berlaku. Pertimbangkan JWT bertanda tangan kalau beberapa API perlu memeriksa klaim sendiri tanpa membaca data sesi di tiap request. Kalau browser cuma berurusan dengan satu aplikasi dan logout harus langsung berlaku, session di server biasanya lebih sederhana.",
+  "publishedAt": "2026-12-25T02:22:56Z",
+  "comparison": {
+    "caption": "JWT atau session di server?",
+    "columns": [
+      "JWT bertanda tangan",
+      "Session di server"
+    ],
+    "rows": [
+      {
+        "label": "Data sesi",
+        "values": [
+          "Klaim ada di token.",
+          "Data di server, ID di cookie."
+        ]
+      },
+      {
+        "label": "Verifikasi",
+        "values": [
+          "API dengan kunci yang tepat.",
+          "Server yang bisa membaca sesi."
+        ]
+      },
+      {
+        "label": "Logout",
+        "values": [
+          "Token masih berlaku sampai kedaluwarsa atau dicabut.",
+          "Server bisa langsung mengakhiri sesi."
+        ]
+      },
+      {
+        "label": "Yang dikelola",
+        "values": [
+          "Kunci, umur token, pencabutan.",
+          "Cookie dan penyimpanan sesi."
+        ]
+      },
+      {
+        "label": "Cocok saat",
+        "values": [
+          "Beberapa API perlu cek token sendiri.",
+          "Satu aplikasi mengurus login."
+        ]
+      }
+    ]
+  },
+  "updatedAt": "2026-12-25T03:14:36Z"
+}

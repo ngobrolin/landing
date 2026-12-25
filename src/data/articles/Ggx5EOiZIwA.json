@@ -1,0 +1,8 @@
+{
+  "heading": "Apa itu local-first dan bagaimana cara sinkronisasinya?",
+  "seoTitle": "Local-First: Cara Kerja Sinkronisasi Data | Ngobrolin WEB",
+  "metaDescription": "Kenali cara kerja aplikasi local-first lewat Actual Budget dan demo Yjs. Uji edit offline, penyimpanan browser, dan konflik saat data disinkronkan.",
+  "intro": "Aplikasi local-first membaca dan menyimpan pekerjaan di perangkat pengguna dulu. Kamu bisa lanjut mengedit saat jaringan putus dan mengambil salinan data yang bisa dipakai di luar aplikasi. Kalau data perlu tersedia di perangkat lain, aplikasi menyinkronkan perubahan saat bisa terhubung lagi. Pengguna perlu tahu kapan editnya sudah tersimpan di perangkat dan kapan sudah sampai ke tujuan.",
+  "publishedAt": "2026-12-25T02:49:09Z",
+  "updatedAt": "2026-12-25T03:14:36Z"
+}

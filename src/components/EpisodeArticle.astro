@@ -1,0 +1,90 @@
+---
+import type { MarkdownInstance } from "astro";
+import type { EpisodeArticle } from "../lib/episode-articles";
+
+interface Props {
+  article: EpisodeArticle;
+  videoId: string;
+  transcriptUrl?: string;
+}
+
+const { article, videoId, transcriptUrl } = Astro.props;
+const articles = import.meta.glob<MarkdownInstance<Record<string, never>>>(
+  "../data/articles/*.md",
+  { eager: true },
+);
+const { Content } = articles[`../data/articles/${videoId}.md`];
+const date = article.updatedAt ?? article.publishedAt;
+const formattedDate = new Intl.DateTimeFormat("id-ID", {
+  dateStyle: "long",
+  timeZone: "Asia/Jakarta",
+}).format(new Date(date));
+---
+
+<div class="episode-copy type-reading text-ink-body" data-episode-article={videoId}>
+  <p class="type-meta text-ink-muted">Ngobrolin WEB · <time datetime={date}>{formattedDate}</time></p>
+  <Content />
+  {transcriptUrl && <p><a href={transcriptUrl}>Baca dan cari transkrip</a></p>}
+</div>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const copy = document.querySelector("[data-episode-article]");
+    if (!copy || copy.dataset.seekInitialized) return;
+    copy.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest("a[href]");
+      if (!link) return;
+      const url = new URL(link.href);
+      if (url.origin !== "https://www.youtube.com" || url.pathname !== "/watch") return;
+      if (url.searchParams.get("v") !== copy.dataset.episodeArticle) return;
+      const timestamp = url.searchParams.get("t");
+      if (!timestamp || !/^\d+s$/.test(timestamp)) return;
+      const media = document.querySelector("[data-episode-media][data-media-initialized]");
+      if (!media) return;
+
+      event.preventDefault();
+      const detail = { seconds: parseInt(timestamp, 10) };
+      const audio = media.querySelector("[data-audio-panel]");
+      const rect = media.getBoundingClientRect();
+      const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+      if (audio && visible < rect.height / 2) {
+        const before = link.getBoundingClientRect().top;
+        audio.dispatchEvent(new CustomEvent("ngobrolin:seek-pinned", { detail }));
+        const moved = link.getBoundingClientRect().top - before;
+        if (moved) window.scrollBy(0, moved);
+      } else {
+        window.dispatchEvent(new CustomEvent("ngobrolin:seek-video", { detail }));
+      }
+    });
+    copy.dataset.seekInitialized = "true";
+  })();
+</script>
+
+<style is:inline>
+  .episode-copy h2 {
+    margin-block: 2rem 0.65rem;
+    color: var(--color-ink);
+  }
+
+  .episode-copy p + p,
+  .episode-copy ul + p {
+    margin-block-start: 1em;
+  }
+
+  .episode-copy ul {
+    margin-block-start: 0.75em;
+    padding-inline-start: 1.25em;
+    list-style: disc;
+  }
+
+  .episode-copy li + li {
+    margin-block-start: 0.5em;
+  }
+
+  .episode-copy a {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+</style>

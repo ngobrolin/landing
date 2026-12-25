@@ -1,16 +1,16 @@
 {
   "videoId": "NDQXIdPWaUQ",
   "generatedAt": "2026-02-21T00:00:00Z",
-  "updatedAt": "2026-11-14T14:12:51Z",
-  "brief": "Episode ini membahas tentang Big O Notation, sebuah konsep fundamental dalam ilmu komputer yang digunakan untuk mengukur kompleksitas performa kode. Diskusi dimulai dengan pengalaman tim mengenai pembelajaran Big O di kampus dan relevansinya dalam coding interview. Topik utama mencakup pengenalan berbagai jenis notasi kompleksitas seperti O(1), O(n), O(log n), O(n²), hingga O(n!), serta perbedaan antara Big O (worst case scenario), Omega (best case scenario), dan Theta notation. Episode juga menampilkan studi kasus nyata dari dunia kerja, termasuk kisah menarik tentang sistem penyimpanan 15.000 kunci mobil yang menerapkan konsep indexing secara fisik, serta contoh implementasi query optimization untuk WordPress block editor.",
+  "updatedAt": "2026-12-25T03:33:24Z",
+  "brief": "Episode ini membahas tentang Big O Notation, sebuah konsep fundamental dalam ilmu komputer yang digunakan untuk mengukur kompleksitas performa kode. Diskusi dimulai dengan pengalaman tim mengenai pembelajaran Big O di kampus dan relevansinya dalam coding interview. Topik utama mencakup pengenalan berbagai jenis notasi kompleksitas seperti O(1), O(log n), O(n), dan O(n²), serta perbedaan antara Big O sebagai batas atas, Omega sebagai batas bawah, dan Theta sebagai batas ketat. Episode juga menampilkan studi kasus nyata dari dunia kerja, termasuk kisah menarik tentang sistem penyimpanan 15.000 kunci mobil yang menerapkan konsep indexing secara fisik, serta contoh implementasi query optimization untuk WordPress block editor.",
   "keyPoints": [
-    "Big O Notation adalah representasi matematis untuk mengukur kompleksitas waktu atau ruang dari suatu algoritma, dengan fokus pada worst case scenario",
-    "Terdapat tiga jenis notasi kompleksitas: Big O (worst case), Omega (best case), dan Theta (ketika keduanya sama)",
-    "Jenis-jenis kompleksitas yang dibahas: O(1) konstan, O(n) linear, O(log n) logaritmik, O(n²) kuadratik, dan O(n!) eksponensial",
+    "Big O memberi batas atas bagi pertumbuhan waktu atau ruang yang dibutuhkan algoritma ketika input bertambah",
+    "Big O adalah batas atas, Omega batas bawah, dan Theta batas ketat. Ketiganya bisa dipakai untuk fungsi biaya pada kasus yang sama",
+    "Jenis pertumbuhan yang dibahas meliputi O(1) konstan, O(n) linear, O(log n) logaritmik, dan O(n²) kuadratik",
     "Database indexing berperan penting dalam optimasi performa query, analog dengan sistem indeks pada buku atau yellow pages",
     "Studi kasus nyata: sistem penyimpanan 15.000 kunci mobil menggunakan pengelompokan berdasarkan 2 digit pertama nomor plat untuk efisiensi pencarian",
-    "Contoh implementasi nyata: optimasi query WordPress block editor dengan teknik batching query menjadi hanya 2 query per halaman, menghindari nested loop yang berpotensi menyebabkan O(n³) atau lebih",
-    "Penting untuk berhati-hati dengan ORM yang mengorbankan performa untuk developer experience, serta disarankan untuk mengecek query hasil ORM dan mengoptimalkannya dengan raw query jika diperlukan"
+    "Pada contoh WordPress block editor, batching mengurangi pengambilan post dan kategori menjadi dua query per halaman. Kerja database dan rendering masih bisa bertambah mengikuti jumlah item",
+    "Para host memakai ORM Laravel sebagai contoh alat yang mengutamakan kemudahan menulis kode. Kalau operasinya lambat, periksa SQL dan rencana query sebelum beralih ke raw query"
   ],
   "seoTitle": "Big O Notation: Kompleksitas dan Indexing | Ngobrolin WEB",
   "metaDescription": "Big O, Omega dan Theta dijelaskan lewat contoh dunia kerja: penyimpanan 15.000 kunci mobil yang diindeks, batching query WordPress block editor, dan ORM."

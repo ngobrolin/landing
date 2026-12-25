@@ -1,0 +1,8 @@
+{
+  "heading": "Kenapa setTimeout 0 jalan belakangan di JavaScript?",
+  "seoTitle": "setTimeout 0 dan Event Loop JavaScript | Ngobrolin WEB",
+  "metaDescription": "Kenapa setTimeout 0 jalan belakangan? Ngobrolin WEB menjelaskan urutan task dan microtask di browser, halaman yang macet, serta cara menunggu dua request.",
+  "intro": "Event loop menentukan kapan pekerjaan yang sudah dijadwalkan mendapat giliran di browser. Callback setTimeout dengan delay nol tetap menunggu kode sinkron selesai. Kalau ada microtask yang siap, seperti handler Promise dari contoh di bawah, browser menyelesaikannya sebelum mengambil task timer.",
+  "publishedAt": "2026-12-25T02:47:39Z",
+  "updatedAt": "2026-12-25T03:33:16Z"
+}

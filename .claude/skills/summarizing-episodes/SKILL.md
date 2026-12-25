@@ -166,12 +166,15 @@ Repeat from step 1 for the next episode. Check each one before starting another.
 
 ## Recording an edit
 
-An episode's sitemap `lastmod` is the newest of its publish date, the summary
-and transcript `generatedAt`, and the summary's `updatedAt`
-(`src/lib/episode-lastmod.ts`). Google uses it to decide when to recrawl, and
-only trusts it while it stays accurate. A new summary needs nothing: its
-`generatedAt` already moves the date. An edit to an existing one does not move
-anything until you stamp it.
+For pages without an article, sitemap `lastmod` is the newest of the episode publish date,
+the summary and transcript `generatedAt`, and the summary's `updatedAt`
+(`src/lib/episode-lastmod.ts`). A new summary moves the date with `generatedAt`.
+Stamp substantive summary edits even if the page has an article, since the exports still use the summary.
+
+An article pairs `src/data/articles/<videoId>.md` with metadata in `<videoId>.json`
+in the same directory. For that page, `lastmod` uses only the episode publish date and the
+article's `publishedAt` and `updatedAt`. The editor sets article `updatedAt` to the
+actual edit time in UTC for a substantive article edit. The summary stamp script only edits summaries.
 
 Stamp after an edit a reader or a search result would see:
 

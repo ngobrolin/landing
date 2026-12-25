@@ -38,27 +38,30 @@ export function findUpdatedAtProblems(record: Record<string, unknown>, now = Dat
   return problems;
 }
 
-// Only summaries carry `updatedAt`: a transcript is regenerated rather than edited, which moves `generatedAt`.
 // An `updatedAt` the summary validator would reject is dropped here too, so a direct build agrees with CI.
-function contentTimestamps(dataDir: string, kind: 'summaries' | 'transcripts', videoId: string, now: number): number[] {
+function contentTimestamps(dataDir: string, kind: 'summaries' | 'transcripts' | 'articles', videoId: string, now: number): number[] | undefined {
   const file = join(dataDir, kind, `${videoId}.json`);
-  if (!existsSync(file)) return [];
+  if (!existsSync(file)) return undefined;
   const record = JSON.parse(readFileSync(file, 'utf8'));
   if (typeof record !== 'object' || record === null) return [];
-  const stamps = [record.generatedAt];
-  if (kind === 'summaries' && findUpdatedAtProblems(record, now).length === 0) stamps.push(record.updatedAt);
+  const generatedAt = kind === 'articles' ? record.publishedAt : record.generatedAt;
+  const stamps = [generatedAt];
+  if (kind !== 'transcripts' && findUpdatedAtProblems({ generatedAt, updatedAt: record.updatedAt }, now).length === 0) {
+    stamps.push(record.updatedAt);
+  }
   return stamps.map(parseContentTimestamp).filter((t): t is number => t !== undefined);
 }
 
 /**
  * When the episode page last changed in substance: the newest valid, non-future stored date among
- * publication, summary, transcript and summary edit. Undefined when none is valid, so no lastmod is emitted.
+ * publication and editorial content dates. See https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap.
  */
 export function getEpisodeLastModified(episode: Episode, dataDir = DATA_DIR, now = Date.now()): Date | undefined {
-  const stamps = [
-    parseContentTimestamp(episode.publishedAt),
-    ...contentTimestamps(dataDir, 'summaries', episode.videoId, now),
-    ...contentTimestamps(dataDir, 'transcripts', episode.videoId, now),
-  ].filter((t): t is number => t !== undefined && t <= now);
+  const articleDates = contentTimestamps(dataDir, 'articles', episode.videoId, now);
+  const contentDates = articleDates ?? [
+    ...(contentTimestamps(dataDir, 'summaries', episode.videoId, now) ?? []),
+    ...(contentTimestamps(dataDir, 'transcripts', episode.videoId, now) ?? []),
+  ];
+  const stamps = [parseContentTimestamp(episode.publishedAt), ...contentDates].filter((t): t is number => t !== undefined && t <= now);
   return stamps.length > 0 ? new Date(Math.max(...stamps)) : undefined;
 }

@@ -1,4 +1,5 @@
 import type { GetStaticPaths } from 'astro';
+import { getEpisodeArticle, getEpisodeArticleText, transcriptPath } from '../../lib/episode-articles';
 import { getEpisodes, type Episode } from '../../lib/episodes';
 import { episodeUrl, getSummary, getTranscript } from '../../lib/seo';
 
@@ -19,41 +20,49 @@ function formatDate(dateStr: string): string {
 }
 
 function buildMarkdown(episode: Episode, siteUrl: string): string {
-  const summary = getSummary(episode.videoId);
-  const transcript = getTranscript(episode.videoId);
+  const article = getEpisodeArticle(episode.videoId);
   const pageUrl = episodeUrl(siteUrl, episode.slug);
   const youtubeUrl = `https://www.youtube.com/watch?v=${episode.videoId}`;
 
   const lines: string[] = [];
 
-  lines.push(`# ${episode.title}`);
+  lines.push(`# ${article?.heading ?? episode.title}`);
   lines.push('');
   lines.push(`- **Episode:** ${episode.episodeNumber}`);
   lines.push(`- **Tanggal:** ${formatDate(episode.publishedAt)}`);
   lines.push(`- **YouTube:** ${youtubeUrl}`);
   lines.push(`- **Halaman:** ${pageUrl}`);
 
-  if (summary?.brief) {
-    lines.push('');
-    lines.push('## Ringkasan');
-    lines.push('');
-    lines.push(summary.brief);
-  }
-
-  if (summary?.keyPoints && summary.keyPoints.length > 0) {
-    lines.push('');
-    lines.push('## Poin Penting');
-    lines.push('');
-    for (const point of summary.keyPoints) {
-      lines.push(`- ${point}`);
+  if (article) {
+    lines.push('', getEpisodeArticleText(episode.videoId, article));
+    if (getTranscript(episode.videoId)) {
+      lines.push('', `[Baca dan cari transkrip](${new URL(transcriptPath(episode.slug), siteUrl)})`);
     }
-  }
+  } else {
+    const summary = getSummary(episode.videoId);
+    const transcript = getTranscript(episode.videoId);
+    if (summary?.brief) {
+      lines.push('');
+      lines.push('## Ringkasan');
+      lines.push('');
+      lines.push(summary.brief);
+    }
 
-  if (transcript?.fullText) {
-    lines.push('');
-    lines.push('## Transcript');
-    lines.push('');
-    lines.push(transcript.fullText);
+    if (summary?.keyPoints && summary.keyPoints.length > 0) {
+      lines.push('');
+      lines.push('## Poin Penting');
+      lines.push('');
+      for (const point of summary.keyPoints) {
+        lines.push(`- ${point}`);
+      }
+    }
+
+    if (transcript?.fullText) {
+      lines.push('');
+      lines.push('## Transcript');
+      lines.push('');
+      lines.push(transcript.fullText);
+    }
   }
 
   lines.push('');

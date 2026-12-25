@@ -1,0 +1,8 @@
+{
+  "heading": "Apa itu dependency injection dan kapan perlu dipakai di JavaScript?",
+  "seoTitle": "Dependency Injection: Kapan Dipakai? | Ngobrolin WEB",
+  "metaDescription": "Pahami dependency injection di JavaScript lewat fungsi tiruan untuk unit test, contoh Car dan Engine, dan kapan kamu perlu memakai adapter.",
+  "intro": "Dependency injection berarti fungsi atau kelas menerima sesuatu yang ia perlukan dari luar. Kalau fungsi JavaScript kamu menerima client HTTP sebagai argumen, kode aplikasi bisa memasukkan client asli dan unit test bisa memasukkan fungsi tiruan. Mulai dari satu argumen saat kamu perlu mengganti perilaku tanpa mengutak-atik fungsi yang memakainya.",
+  "publishedAt": "2026-12-25T02:47:55Z",
+  "updatedAt": "2026-12-25T03:14:36Z"
+}

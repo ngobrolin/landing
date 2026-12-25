@@ -28,6 +28,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (url) => !/^\/episodes\/[^/]+\/transcript\/?$/.test(new URL(url).pathname),
       changefreq: 'weekly',
       priority: 0.7,
       serialize(item) {

@@ -16,6 +16,7 @@ interface Props {
   imageAlt?: string;
   preloadImage?: string;
   omitCanonical?: boolean;
+  noindex?: boolean;
   ogType?: string;
   /** The homepage has no title of its own, so the wordmark is its h1. */
   brandAsHeading?: boolean;
@@ -30,6 +31,7 @@ const {
   imageAlt,
   preloadImage,
   omitCanonical = false,
+  noindex = false,
   brandAsHeading = false,
   flushFooter = false,
   ogType = "website",
@@ -141,7 +143,7 @@ const BrandTag = brandAsHeading ? 'h1' : 'p';
     <meta name="generator" content={Astro.generator} />
 
     <!-- SEO, Open Graph and Twitter tags; src/lib/seo-head.ts decides every value. -->
-    <SEO {...seo} />
+    <SEO {...seo} noindex={noindex} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <!-- RSS -->

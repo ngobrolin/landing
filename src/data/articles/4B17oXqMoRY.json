@@ -1,0 +1,38 @@
+{
+  "heading": "Apa itu micro frontend dan kapan perlu dipakai?",
+  "seoTitle": "Micro Frontend: Kapan Perlu Dipecah? | Ngobrolin WEB",
+  "metaDescription": "Kapan frontend perlu dipecah supaya tim bisa rilis sendiri? Bandingkan pembagian per URL dan per fitur, biaya di browser, serta opsi Module Federation.",
+  "intro": "Micro frontend membagi satu frontend menjadi beberapa aplikasi atau bagian yang bisa dirilis sendiri. Pertimbangkan saat beberapa tim rutin saling menunggu untuk deploy. Kalau alurnya bisa dibatasi lewat URL, mulai dari satu bagian seperti checkout. Kalau beberapa tim harus mengisi halaman yang sama, siapkan cara menggabungkan bagian mereka dan ukur performa halaman utuh.",
+  "publishedAt": "2026-12-25T02:49:09Z",
+  "comparison": {
+    "caption": "Dua cara membagi micro frontend",
+    "columns": [
+      "Per URL (vertikal)",
+      "Di satu halaman (horizontal)"
+    ],
+    "rows": [
+      {
+        "label": "Batas",
+        "values": [
+          "Tiap aplikasi menangani sekumpulan path.",
+          "Beberapa bagian dirender dalam satu halaman."
+        ]
+      },
+      {
+        "label": "Contoh",
+        "values": [
+          "Katalog dan checkout.",
+          "Saldo dan riwayat transaksi."
+        ]
+      },
+      {
+        "label": "Yang diuji",
+        "values": [
+          "Perpindahan antar aplikasi.",
+          "Pemuatan, dependensi bersama, dan kegagalan bagian."
+        ]
+      }
+    ]
+  },
+  "updatedAt": "2026-12-25T03:33:16Z"
+}
