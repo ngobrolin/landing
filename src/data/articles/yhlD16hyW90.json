@@ -33,10 +33,10 @@
         ]
       },
       {
-        "label": "Skrip install",
+        "label": "Skrip install dependensi",
         "values": [
-          "Diblokir mulai npm 12.",
-          "Diblokir sampai kamu izinkan."
+          "npm 12 melewati skrip yang belum disetujui.",
+          "Skrip build perlu izin secara bawaan."
         ]
       },
       {
@@ -47,5 +47,6 @@
         ]
       }
     ]
-  }
+  },
+  "updatedAt": "2026-12-25T06:09:44Z"
 }
