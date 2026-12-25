@@ -1,15 +1,15 @@
 {
   "videoId": "4B17oXqMoRY",
   "generatedAt": "2026-02-20T00:00:00.000Z",
-  "updatedAt": "2026-12-25T03:07:32Z",
-  "brief": "Episode ini membahas tentang Micro Front-end, sebuah arsitektur front-end yang memecah aplikasi monolitik menjadi bagian-bagian kecil yang dapat dikelola oleh tim yang berbeda secara independen. Diskusi dipandu oleh Ivan dengan narasumber Mas Irvan Maulana dan Lihao, yang berbagi pengalaman dan perspektif mereka tentang implementasi micro front-end di industri. Topik yang dibahas meliputi definisi micro front-end, kapan dan mengapa harus menggunakannya, tantangan performa dan dependensi, perbedaan antara monorepo dan micro front-end, serta konsep horizontal dan vertical split. Diskusi juga menyentuh alat-alat seperti Module Federation Plugin dan perdebatan tentang apakah pendekatan Vercel (vertical split) dapat disebut sebagai micro front-end yang sejati.",
+  "updatedAt": "2026-12-25T03:14:37Z",
+  "brief": "Episode ini membahas tentang Micro Front-end, sebuah arsitektur front-end yang memecah aplikasi monolitik menjadi bagian-bagian kecil yang dapat dikelola oleh tim yang berbeda secara independen. Diskusi dipandu oleh Ivan dengan narasumber Irfan Maulana dan Lihao, yang berbagi pengalaman dan perspektif mereka tentang implementasi micro front-end di industri. Topik yang dibahas meliputi definisi micro front-end, kapan dan mengapa harus menggunakannya, tantangan performa dan dependensi, perbedaan antara monorepo dan micro front-end, serta konsep horizontal dan vertical split. Diskusi juga menyentuh alat-alat seperti Module Federation Plugin dan perdebatan tentang apakah pendekatan Vercel (vertical split) dapat disebut sebagai micro front-end yang sejati.",
   "keyPoints": [
     "Micro Front-end adalah ekivalen dari microservice di dunia back-end, memungkinkan tim yang berbeda untuk mengelola bagian-bagian front-end secara independen dengan deployment yang terpisah",
     "Tanda-tanda bahwa sebuah tim membutuhkan micro front-end adalah ketika ada banyak tim yang mulai bertengkar tentang deployment, delivery menjadi terlalu lambat, dan koordinasi menjadi rumit",
     "Jangan memulai dengan micro front-end dari awal - mulailah dengan monolit terlebih dahulu, baru pertimbangkan micro front-end ketika benar-benar dibutuhkan (sama seperti pendekatan microservice di back-end)",
     "Bagian front-end di main thread yang sama bisa saling menunda respons terhadap input. Ukur halaman gabungan di panel Performance",
     "Horizontal split menggabungkan beberapa bagian dalam satu halaman. Vertical split memisahkan aplikasi berdasarkan kumpulan URL, seperti Multi-Zones di Vercel",
-    "Module Federation tersedia di webpack dan Rspack. Plugin Next.js dalam mode pemeliharaan menargetkan Pages Router",
+    "Module Federation tersedia di webpack dan Rspack. Plugin Next.js untuk Pages Router sedang dihentikan",
     "Micro front-end lebih bersifat organisasi/pattern daripada teknis - tentang bagaimana memecah satu aplikasi menjadi build yang terpisah untuk tim yang berbeda, bukan sekadar menggunakan teknologi tertentu"
   ],
   "seoTitle": "Micro Front-end: Kapan Dibutuhkan Sebuah Tim | Ngobrolin WEB",

@@ -73,7 +73,7 @@ describe('getEpisodeLastModified with invalid dates', () => {
   const now = Date.parse('2026-11-18T00:00:00Z');
   const videoId = 'fixture2';
 
-  function write(kind: 'summaries' | 'transcripts', record: unknown) {
+  function write(kind: 'summaries' | 'transcripts' | 'articles', record: unknown) {
     writeFileSync(join(dataDir, kind, `${videoId}.json`), JSON.stringify(record));
   }
 
@@ -85,9 +85,17 @@ describe('getEpisodeLastModified with invalid dates', () => {
     dataDir = mkdtempSync(join(tmpdir(), 'episode-lastmod-invalid-'));
     mkdirSync(join(dataDir, 'summaries'));
     mkdirSync(join(dataDir, 'transcripts'));
+    mkdirSync(join(dataDir, 'articles'));
   });
 
   afterEach(() => rmSync(dataDir, { recursive: true, force: true }));
+
+  it('uses article dates instead of newer summary and transcript dates when an article exists', () => {
+    write('articles', { publishedAt: '2026-04-01T00:00:00Z', updatedAt: '2026-04-02T00:00:00Z' });
+    write('summaries', { generatedAt: '2026-08-26T00:00:00Z', updatedAt: '2026-11-14T00:00:00Z' });
+    write('transcripts', { generatedAt: '2026-11-15T00:00:00Z' });
+    expect(lastmod('2024-01-10T12:00:00Z')).toBe('2026-04-02T00:00:00.000Z');
+  });
 
   it('keeps legacy data unchanged: Z timestamps, no updatedAt', () => {
     write('summaries', { generatedAt: '2026-08-26T00:00:00Z' });

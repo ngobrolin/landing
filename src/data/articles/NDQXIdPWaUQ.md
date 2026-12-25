@@ -6,7 +6,7 @@ Di episode, Big O beberapa kali disebut *worst case* dan Omega disebut *best cas
 
 Ambil [pencarian linear yang dibahas di episode](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=780s). Kalau yang dicari ada di depan, satu perbandingan cukup. Kalau ada di ujung atau tidak ada sama sekali, pencarian memeriksa semua `n` item. Kasus terburuknya bisa kamu tulis Θ(n), walaupun kasus terbaiknya Θ(1).
 
-Episode lalu [membelah rentang pencarian jadi dua](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=840s). Itu ide [binary search](https://cs50.harvard.edu/x/notes/3/#binary-search): kalau data sudah terurut dan kamu bisa langsung mengakses posisi tengah, tiap langkah mengurangi kandidat kira-kira setengah. Kasus terburuknya O(log n) per pencarian. Kalau datanya belum terurut, masukkan biaya menyiapkannya saat membandingkan strategi. Untuk sekali mencari, mengurutkan dulu bisa jadi kerja tambahan yang tidak perlu.
+Setelah itu mereka [membelah rentang pencarian jadi dua](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=840s). Itu ide [binary search](https://cs50.harvard.edu/x/notes/3/#binary-search): kalau data sudah terurut dan kamu bisa langsung mengakses posisi tengah, tiap langkah mengurangi kandidat kira-kira setengah. Kasus terburuknya O(log n) per pencarian. Kalau datanya belum terurut, masukkan biaya menyiapkannya saat membandingkan strategi. Untuk sekali mencari, mengurutkan dulu bisa jadi kerja tambahan yang tidak perlu.
 
 ## Kapan dua loop jadi kuadrat?
 
@@ -26,9 +26,9 @@ Pakai cerita itu untuk mengingat gunanya indeks, tanpa menyamakan laci dengan ca
 
 ## Dua query belum tentu berarti kerja konstan
 
-Contoh [karusel di WordPress](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=3300s) awalnya terdengar seperti satu fungsi untuk tiap blok. Masalahnya, tiap tab bisa berisi banyak slide, dan tiap slide bisa menunjuk ke post atau kategori. Kalau fungsi render mengambil satu item dari database setiap kali sampai ke sebuah slide, jumlah permintaan ikut tumbuh bersama jumlah slide yang perlu diisi.
+Untuk [karusel di WordPress](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=3300s), salah satu host bilang dia akan [membuat satu fungsi per karusel](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=4343s). Masalahnya, tiap tab bisa berisi banyak slide, dan tiap slide bisa menunjuk ke post atau kategori. Kalau fungsi render mengambil satu item dari database setiap kali sampai ke sebuah slide, jumlah permintaan ikut tumbuh bersama jumlah slide yang perlu diisi.
 
-Solusi yang diceritakan di [bagian batching](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=3780s) adalah mengumpulkan ID dari seluruh halaman dulu. Dalam contoh mereka, satu query mengambil post dan satu lagi mengambil kategori. Data hasilnya disimpan berdasarkan ID untuk dipakai waktu render. WordPress memang punya [parameter `post__in`](https://developer.wordpress.org/reference/classes/wp_query/#post-page-parameters) untuk mencari sekumpulan ID post sekaligus.
+Solusi yang diceritakan di [bagian batching](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=3799s) adalah mengumpulkan ID dari seluruh halaman dulu. Dalam contoh mereka, satu query mengambil post dan satu lagi mengambil kategori. Data hasilnya disimpan berdasarkan ID untuk dipakai waktu render. Untuk mencari sekumpulan ID post sekaligus, WordPress punya [parameter `post__in`](https://developer.wordpress.org/reference/classes/wp_query/#post-page-parameters). Lewati query kalau daftar ID kosong, karena daftar kosong tidak menyaring post. Set `posts_per_page` sesuai jumlah ID dan aktifkan `ignore_sticky_posts` agar batas bawaan dan sticky post tidak mengubah hasil yang diharapkan.
 
 Angka dua itu jumlah query untuk pengambilan dua jenis entitas tadi, bukan kompleksitas waktu seluruh halaman. Kalau ID yang diminta bertambah, database masih perlu mencari dan mengembalikan lebih banyak data. Server juga menyimpan hasil sementara dan tetap harus merender setiap slide. Trade-off memorinya [dibahas setelah demo](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=4020s), dan cocok dengan contoh file besar tadi.
 

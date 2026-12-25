@@ -3,5 +3,6 @@
   "seoTitle": "Cookie Browser: Cara Kerja dan Atribut | Ngobrolin WEB",
   "metaDescription": "Pahami kapan browser mengirim cookie, cara menjaga sesi login, dan apa yang perlu diuji saat pengguna menolak pelacakan lintas situs.",
   "intro": "Cookie adalah data kecil yang browser simpan dan kirim kembali bersama request yang cocok. Kamu bisa memakainya untuk membawa ID sesi agar pengguna tetap login. Kapan cookie dikirim bergantung pada situs tujuan, atribut seperti SameSite, dan kebijakan browser. Itu juga yang menentukan kapan cookie pihak ketiga bisa bekerja.",
-  "publishedAt": "2026-12-25T02:47:55Z"
+  "publishedAt": "2026-12-25T02:47:55Z",
+  "updatedAt": "2026-12-25T03:14:36Z"
 }

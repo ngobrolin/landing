@@ -3,5 +3,6 @@
   "seoTitle": "React Server Components vs SSR | Ngobrolin WEB",
   "metaDescription": "Apa beda React Server Components dan SSR? Ngobrolin WEB membahas HTML awal, payload RSC, batas use client, dan demo counter dengan Parcel.",
   "intro": "React Server Components menentukan komponen mana yang selesai dirender di lingkungan server atau saat build. Server-side rendering (SSR) menyiapkan HTML awal supaya browser bisa menampilkan halaman sebelum kode interaksi siap. Keduanya bisa dipakai bersamaan. Di Next.js App Router, misalnya, hasil render Server Components ikut membentuk HTML awal, dan kode yang perlu interaksi diaktifkan di browser.",
-  "publishedAt": "2026-12-25T02:47:39Z"
+  "publishedAt": "2026-12-25T02:47:39Z",
+  "updatedAt": "2026-12-25T03:14:36Z"
 }

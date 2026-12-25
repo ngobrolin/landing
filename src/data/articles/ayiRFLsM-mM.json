@@ -3,5 +3,6 @@
   "seoTitle": "Cara Kerja htmx dan HTML over the Wire | Ngobrolin WEB",
   "metaDescription": "Ngobrolin WEB mencoba htmx dengan Hono. Lihat cara request mengembalikan HTML, memilih bagian yang diganti, dan mengirim data dari form.",
   "intro": "htmx membaca atribut di elemen HTML untuk mengirim request dan memasukkan respons HTML ke bagian halaman yang kamu pilih. Server bisa merender daftar hasil atau pesan setelah form disimpan, lalu htmx memperbarui bagian yang perlu berubah. Kamu tetap perlu endpoint yang mengembalikan HTML sesuai dengan tempat respons itu akan dipasang.",
-  "publishedAt": "2026-12-25T02:47:39Z"
+  "publishedAt": "2026-12-25T02:47:39Z",
+  "updatedAt": "2026-12-25T03:14:36Z"
 }
