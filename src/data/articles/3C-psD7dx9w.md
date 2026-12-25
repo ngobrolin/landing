@@ -1,20 +1,20 @@
 ## Kapan session lebih masuk akal?
 
-Di [31:06](https://www.youtube.com/watch?v=3C-psD7dx9w&t=1866s), penonton bertanya soal keamanan PHP session dibanding JWT. Obrolannya malah sampai ke pertanyaan yang lebih gampang dijawab: aplikasinya jalan di berapa mesin? Kalau satu VM merender halaman sekaligus menangani login, pilihan yang dianggap lebih simpel waktu itu adalah session.
+Pembahasan ini berangkat dari [pertanyaan penonton soal keamanan PHP session dibanding JWT](https://www.youtube.com/watch?v=3C-psD7dx9w&t=1866s). Obrolannya malah sampai ke pertanyaan yang lebih gampang dijawab: aplikasinya jalan di berapa mesin? Kalau satu VM merender halaman sekaligus menangani login, pilihan yang dianggap lebih simpel waktu itu adalah session.
 
 Dalam [session di server](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html#session-id-content-or-value), browser biasanya cuma membawa ID lewat cookie. Server pakai ID itu untuk mengambil data sesi. Saat logout, server bisa langsung mengakhiri sesi yang bersangkutan.
 
-Di [32:20](https://www.youtube.com/watch?v=3C-psD7dx9w&t=1940s), contohnya berubah jadi container yang bisa kembang-kempis. Kalau pengguna login di mesin A dan request berikutnya masuk ke B, bagaimana B membaca sesi yang cuma ada di memori A? Salah satu jawaban di episode: taruh sesi di Redis atau database yang bisa dibaca keduanya.
+Contohnya berubah saat mereka membayangkan [container yang bisa kembang-kempis](https://www.youtube.com/watch?v=3C-psD7dx9w&t=1940s). Kalau pengguna login di mesin A dan request berikutnya masuk ke B, bagaimana B membaca sesi yang cuma ada di memori A? Salah satu jawaban di episode: taruh sesi di Redis atau database yang bisa dibaca keduanya.
 
 Kalau tiap API sudah punya kunci dan konfigurasi yang tepat, ia bisa [memverifikasi JWT sendiri](https://www.rfc-editor.org/rfc/rfc9068.html#section-4). Kamu bisa menghemat satu lookup ke penyimpanan sesi di tiap request, dengan biaya mengurus kunci, masa berlaku token, dan perubahan izin.
 
-Di [34:24](https://www.youtube.com/watch?v=3C-psD7dx9w&t=2064s), frontend dan backend yang terpisah disebut sebagai tempat JWT bisa terasa praktis. Kamu masih bisa pakai sesi selama browser boleh [mengirim cookie ke API](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie). Bagian itu dibahas juga di [Ngobrolin Cookies](/episodes/KPZ-BgtX1kk-ngobrolin-cookies-ngobrolin-web-ep17/).
+JWT juga dianggap praktis kalau [frontend dan backend terpisah](https://www.youtube.com/watch?v=3C-psD7dx9w&t=2064s). Kamu masih bisa pakai sesi selama browser boleh [mengirim cookie ke API](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie). Bagian itu dibahas juga di [Ngobrolin Cookies](/episodes/KPZ-BgtX1kk-ngobrolin-cookies-ngobrolin-web-ep17/).
 
 ## Apa yang bisa dibaca dari JWT?
 
-Sebelum buka debugger, obrolannya sempat nyangkut di cara baca JWT. Di [4:30](https://www.youtube.com/watch?v=3C-psD7dx9w&t=270s), mereka menemukan bahwa [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html#section-1) menyarankan bunyi *jot*. Salah satu host bilang selama ini dia selalu mengeja hurufnya.
+Sebelum buka debugger, obrolannya sempat nyangkut di cara baca JWT. Ternyata, seperti yang mereka [temukan di bagian pengantar](https://www.youtube.com/watch?v=3C-psD7dx9w&t=270s), [RFC 7519](https://www.rfc-editor.org/rfc/rfc7519.html#section-1) menyarankan bunyi *jot*. Salah satu host bilang selama ini dia selalu mengeja hurufnya.
 
-Di [24:24](https://www.youtube.com/watch?v=3C-psD7dx9w&t=1464s), contoh di debugger menunjukkan [tiga bagian yang dipisahkan titik](https://www.rfc-editor.org/rfc/rfc7515.html#section-3.1). Header menyebut algoritme, bagian tengah memuat klaim seperti `sub`, `name`, dan `admin`, lalu bagian terakhir membawa hasil penandatanganan.
+[Contoh di debugger](https://www.youtube.com/watch?v=3C-psD7dx9w&t=1464s) menunjukkan [tiga bagian yang dipisahkan titik](https://www.rfc-editor.org/rfc/rfc7515.html#section-3.1). Header menyebut algoritme, bagian tengah memuat klaim seperti `sub`, `name`, dan `admin`, lalu bagian terakhir membawa hasil penandatanganan.
 
 Waktu isi bagian tengah muncul di layar, mereka sempat menyebutnya *decrypt*. Yang dilakukan di situ adalah *decode* [Base64url](https://www.rfc-editor.org/rfc/rfc7515.html#section-2), jadi siapa pun yang memegang token contoh itu bisa membaca klaimnya. Bawa klaim seperlunya. Kalau isinya perlu dirahasiakan, JWT punya [bentuk terenkripsi lewat JWE](https://www.rfc-editor.org/rfc/rfc7519.html#section-3).
 
@@ -22,7 +22,9 @@ Obrolan sempat menyebut private key untuk verifikasi. Pada [skema asimetris](htt
 
 ## Apa yang diperiksa API sebelum memberi akses?
 
-Di [39:40](https://www.youtube.com/watch?v=3C-psD7dx9w&t=2380s), muncul pertanyaan yang mungkin pernah kamu punya: kenapa harus tulis *Bearer* kalau tokennya sudah ada? [Bearer adalah nama skema](https://www.rfc-editor.org/rfc/rfc6750.html#section-2.1) dalam header `Authorization`. Siapa pun yang memegang bearer token bisa memakainya selama token itu masih diterima, jadi [kirim lewat TLS](https://www.rfc-editor.org/rfc/rfc6750.html#section-5.3) dan jaga seperti kredensial.
+Kenapa harus tulis *Bearer* kalau tokennya sudah ada? Salah satu host [menjawab sambil berseloroh](https://www.youtube.com/watch?v=3C-psD7dx9w&t=2402s), “Saya cuma menerima nasib aja kalau dokumentasi mengatakan pakai bearer, pakai bearer.”
+
+[Bearer adalah nama skema](https://www.rfc-editor.org/rfc/rfc6750.html#section-2.1) dalam header `Authorization`. Siapa pun yang memegang bearer token bisa memakainya selama token itu masih diterima, jadi [kirim lewat TLS](https://www.rfc-editor.org/rfc/rfc6750.html#section-5.3) dan jaga seperti kredensial.
 
 Waktu membahas verifikasi di [41:40](https://www.youtube.com/watch?v=3C-psD7dx9w&t=2500s), mereka sampai bercanda soal ijazah yang harus dilegalisir pakai stempel basah. Buat JWT, kamu bisa pakai [fungsi `verify` dari library](https://www.youtube.com/watch?v=3C-psD7dx9w&t=3514s), seperti yang disarankan di episode. Tetap tentukan apa yang harus diperiksa:
 
@@ -32,14 +34,14 @@ Waktu membahas verifikasi di [41:40](https://www.youtube.com/watch?v=3C-psD7dx9w
 
 [OAuth 2.0](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.4) mengatur pemberian akses dan bisa memakai token JWT atau opaque. Token opaque sempat disebut *legacy* di [1:01:06](https://www.youtube.com/watch?v=3C-psD7dx9w&t=3666s). Format itu masih dipakai. [Introspeksi](https://www.rfc-editor.org/rfc/rfc7662.html#section-2.2) bisa dipakai untuk mengecek apakah token masih aktif.
 
-Di [1:02:32](https://www.youtube.com/watch?v=3C-psD7dx9w&t=3752s), mereka membayangkan dashboard yang menampilkan page view dari Google Analytics. Browser masuk ke dashboard lewat sesi yang sudah ada. Backend menyimpan [access token Google](https://developers.google.com/identity/protocols/oauth2/web-server) dan memakainya untuk mengambil data dari Google Analytics. Dua jenis akses itu bisa kamu tangani dengan cara berbeda dalam satu aplikasi. Kalau mau mundur ke cara kerja login, ada [Ngobrolin Otentikasi](/episodes/H-NPmffVrcw-ngobrolin-otentikasi-ngobrolin-web-ep20/).
+Mereka juga membayangkan [dashboard yang menampilkan page view dari Google Analytics](https://www.youtube.com/watch?v=3C-psD7dx9w&t=3752s). Browser masuk ke dashboard lewat sesi yang sudah ada. Backend menyimpan [access token Google](https://developers.google.com/identity/protocols/oauth2/web-server) dan memakainya untuk mengambil data dari Google Analytics. Dua jenis akses itu bisa kamu tangani dengan cara berbeda dalam satu aplikasi. Kalau mau mundur ke cara kerja login, ada [Ngobrolin Otentikasi](/episodes/H-NPmffVrcw-ngobrolin-otentikasi-ngobrolin-web-ep20/).
 
 ## Setelah logout, kapan token berhenti berlaku?
 
-Di [1:03:54](https://www.youtube.com/watch?v=3C-psD7dx9w&t=3834s), mereka membandingkan aplikasi yang wajar minta login ulang setelah sebentar ditinggal dengan email yang bakal bikin kesal kalau sering minta login. Access token yang umurnya pendek membatasi waktu pakai token yang bocor. [Refresh token](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.5) bisa dipakai untuk minta access token baru tanpa login ulang, selama server otorisasi masih mengizinkannya.
+Untuk membahas umur token, mereka membandingkan [aplikasi yang wajar minta login ulang setelah sebentar ditinggal dengan email](https://www.youtube.com/watch?v=3C-psD7dx9w&t=3834s) yang bakal bikin kesal kalau sering minta login. Access token yang umurnya pendek membatasi waktu pakai token yang bocor. [Refresh token](https://www.rfc-editor.org/rfc/rfc6749.html#section-1.5) bisa dipakai untuk minta access token baru tanpa login ulang, selama server otorisasi masih mengizinkannya.
 
 Kalau pengguna logout, menghapus cookie di browser tidak ikut mencabut salinan token di tempat lain. Salah satu opsi di [1:08:40](https://www.youtube.com/watch?v=3C-psD7dx9w&t=4120s) adalah [denylist](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html#no-built-in-token-revocation-by-the-user) yang dicek API sampai token kedaluwarsa. Kalau perlu langsung putus aksesnya, siap-siap menyimpan state lagi di server.
 
-Di [1:10:40](https://www.youtube.com/watch?v=3C-psD7dx9w&t=4240s), ada yang khawatir semua pengguna ikut terlempar kalau signing key diganti. Token lama masih bisa lolos selama API [menerima kunci verifikasi lama](https://www.rfc-editor.org/rfc/rfc7515.html#section-6). Begitu kunci lama ditolak, dampaknya berlaku ke semua token yang bergantung padanya.
+Soal rotasi kunci, ada yang [khawatir semua pengguna ikut terlempar kalau signing key diganti](https://www.youtube.com/watch?v=3C-psD7dx9w&t=4240s). Token lama masih bisa lolos selama API [menerima kunci verifikasi lama](https://www.rfc-editor.org/rfc/rfc7515.html#section-6). Begitu kunci lama ditolak, dampaknya berlaku ke semua token yang bergantung padanya.
 
 Kalau aplikasi kamu di satu server dan logout harus langsung berlaku, mulai dari session di server. Pertimbangkan JWT bertanda tangan saat beberapa API perlu memverifikasi token sendiri. Sebelum pindah, sepakati siapa yang mengurus kunci dan bagaimana kamu mencabut akses sebelum token kedaluwarsa.
