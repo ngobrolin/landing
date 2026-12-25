@@ -1,11 +1,11 @@
 ---
-import type { EpisodeComparison } from "../lib/episode-articles";
+import { DEFAULT_ROW_HEADER, type EpisodeComparison } from "../lib/episode-articles";
 
 interface Props {
   comparison: EpisodeComparison;
 }
 
-const { caption, columns, rows } = Astro.props.comparison;
+const { caption, rowHeader = DEFAULT_ROW_HEADER, columns, rows } = Astro.props.comparison;
 ---
 
 <table class="episode-comparison type-body">
@@ -16,7 +16,7 @@ const { caption, columns, rows } = Astro.props.comparison;
   </colgroup>
   <thead>
     <tr>
-      <th scope="col">Aspek</th>
+      <th scope="col">{rowHeader}</th>
       {columns.map((column) => <th scope="col">{column}</th>)}
     </tr>
   </thead>

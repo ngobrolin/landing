@@ -1,6 +1,6 @@
 ## Error yang ketahuan sebelum sampai ke pengguna
 
-Contoh terbaik di episode datang dari [form pendaftaran](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=5354s). Awalnya semua pengguna mendaftar dengan email dan password. Lalu ada fitur baru: daftar lewat SMS. Pengguna jenis ini tidak punya email. Halaman login sudah disesuaikan, tapi halaman pengaturan akun terlupa dan masih menganggap email selalu ada.
+Contoh terbaik di episode datang dari [form pendaftaran](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=5354s). Awalnya semua pengguna mendaftar dengan email dan password. Lalu ada fitur baru: daftar lewat SMS. Pengguna jenis ini tidak punya email. Alur login bisa saja sudah disesuaikan, sementara halaman pengaturan masih menganggap semua pengguna punya email.
 
 Ini contoh tambahan dari editor untuk menggambarkan cerita itu:
 
@@ -29,7 +29,7 @@ Di episode TypeScript diibaratkan [komentar di Google Docs](https://www.youtube.
 
 Karena itu, salah satu host mengingatkan bahwa [data dari luar tetap bisa bikin error](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=781s). API menjanjikan `email`, tapi yang datang objek kosong. Kamu bisa menulis tipe untuk hasilnya, dan TypeScript akan percaya saja.
 
-Obrolan sempat menyebut TypeScript bisa [memvalidasi data dari JSON](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=1509s). Untuk data yang baru datang saat aplikasi jalan, kamu perlu pemeriksaan sendiri, misalnya [fungsi dengan type predicate](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates) seperti `isString` yang [mereka bahas](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=1974s), atau library validasi seperti [Zod](https://zod.dev/).
+Obrolan sempat menyebut TypeScript bisa [memvalidasi data dari JSON](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=1509s). Untuk JSON dari luar, nilainya harus diperiksa saat aplikasi jalan. Fungsi `isString` yang [mereka bahas](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=1974s) bisa memakai [`typeof value === "string"`](https://www.typescriptlang.org/docs/handbook/2/narrowing.html#typeof-type-guards) di dalamnya. Untuk memeriksa seluruh objek, pakai skema dari library seperti [Zod](https://zod.dev/).
 
 Contoh [angka 1 ditambah string "1" jadi "11"](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=839s) juga perlu catatan. TypeScript mengizinkan `1 + "1"` karena hasilnya string yang sah. Error baru muncul saat hasil itu dipakai sebagai angka:
 
@@ -38,7 +38,7 @@ const teks = 1 + "1"
 const total: number = 1 + "1"
 ```
 
-Baris pertama lolos. Baris kedua ditolak karena string tidak bisa masuk ke tipe `number`. Jadi, beri tipe pada nilai yang penting, termasuk nilai dari input form yang [selalu berupa string](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value).
+Baris pertama lolos. Baris kedua ditolak karena string tidak bisa masuk ke tipe `number`. Saran di episode tetap berlaku: [konversi dulu](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=887s). Baca [`input.value`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLInputElement/value) sebagai string, ubah jadi angka, lalu cek hasilnya sebelum dijumlahkan.
 
 ## Kapan TypeScript belum perlu?
 
@@ -58,13 +58,13 @@ Salah satu host pernah [mewarisi kode JavaScript dari pihak luar](https://www.yo
 
 JSDoc dianggap sebatas dokumentasi dan autocomplete. Sebenarnya, kamu bisa menambahkan [`// @ts-check`](https://www.typescriptlang.org/docs/handbook/intro-to-js-ts.html#ts-check) di baris pertama file JavaScript. TypeScript akan memeriksa tipe dari JSDoc dan menandai yang salah, tanpa mengubah file jadi `.ts`. Tipe yang rumit bisa ditulis di file TypeScript, lalu [diimpor dari JSDoc](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html#import-types), seperti [disebut di episode](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=1654s).
 
-Kepindahan [Svelte dari TypeScript ke JSDoc](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=2566s) juga sempat ditebak-tebak alasannya. Pembuatnya, Rich Harris, kemudian [menjelaskan](https://news.ycombinator.com/item?id=35892250) bahwa pemeriksaan tipe tetap dipertahankan. Mereka ingin mengubah kode Svelte dan langsung mencobanya tanpa langkah build. Pengguna Svelte masih bisa memakai TypeScript seperti biasa.
+Kepindahan [Svelte dari TypeScript ke JSDoc](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=2566s) juga sempat ditebak-tebak alasannya. Pembuatnya, Rich Harris, kemudian [menjelaskan](https://news.ycombinator.com/item?id=35892250) bahwa pemeriksaan tipe tetap dipertahankan. Mereka ingin mengubah kode Svelte dan langsung mencobanya tanpa langkah build. SvelteKit sudah lebih dulu dikerjakan dengan cara itu. Pengguna Svelte masih bisa memakai TypeScript seperti biasa.
 
 ## Yang sudah berubah sejak 2023
 
 Episode ini tayang Maret 2023. Per Desember 2026, tiga hal ini sudah berbeda:
 
-- Waktu itu [Node.js harus menunggu hasil transpilasi](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=2855s), sementara Deno dan Bun bisa langsung menjalankan TypeScript. Sekarang [Node.js juga bisa](https://nodejs.org/api/typescript.html#type-stripping), selama kodenya memakai sintaks yang cukup dihapus. Node.js tidak memeriksa tipenya, jadi tetap jalankan `tsc --noEmit`.
+- Waktu itu [Node.js perlu hasil transpilasi](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=2867s), sementara Deno dan Bun menerima file TypeScript tanpa langkah terpisah. Sekarang [Node.js juga bisa](https://nodejs.org/api/typescript.html#type-stripping), selama kodenya memakai sintaks tipe yang cukup dihapus. Di seri 22, fitur ini aktif secara bawaan sejak v22.18.0. Node.js tidak memeriksa tipenya, jadi tetap jalankan `tsc --noEmit`.
 - Keluhan soal [compiler yang lambat](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=1365s) sudah dijawab TypeScript 7. Compiler-nya ditulis ulang dengan Go, dan Microsoft mencatat build penuh [umumnya 8 sampai 12 kali lebih cepat](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/).
 - Usulan [menambahkan sintaks tipe ke JavaScript](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=1162s) masih [di Stage 1](https://github.com/tc39/proposal-type-annotations). Browser tetap butuh JavaScript hasil kompilasi.
 
@@ -72,6 +72,6 @@ Episode ini tayang Maret 2023. Per Desember 2026, tiga hal ini sudah berbeda:
 
 Kamu [tidak harus menamatkan JavaScript dulu](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=4903s). Salah satu host pernah mengajar [desainer yang langsung mulai dari TypeScript](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=448s), dan ternyata cukup berhasil. Tetap pelajari promise, callback, dan event loop sambil jalan, karena error saat aplikasi jalan adalah error JavaScript.
 
-Cara yang dianggap [paling manjur](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=3261s) adalah langsung membuat proyek kecil. Awalnya editor bakal penuh garis merah. Baca kode error-nya, cari artinya, dan bereskan satu per satu. Jangan mulai dari aplikasi kantor yang sudah dipakai orang.
+Cara yang dianggap [paling manjur](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=3261s) adalah langsung membuat proyek kecil. Awalnya editor bakal penuh garis merah. Baca kode error-nya, misalnya `TS2322`, lalu cari artinya di [katalog error](https://typescript.tv/errors/) yang [mereka buka menjelang akhir](https://www.youtube.com/watch?v=cjqz5C0eWgc&t=5013s). Bereskan satu per satu. Jangan mulai dari aplikasi kantor yang sudah dipakai orang.
 
 Kalau hari ini kamu membuat proyek baru, biarkan `strict` aktif. Kalau proyeknya sudah lama berjalan, pilih satu file yang paling sering bikin error `undefined`, tambahkan `// @ts-check`, dan lihat apa yang ketahuan. Hasilnya lebih meyakinkan buat tim daripada debat soal bahasa.

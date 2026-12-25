@@ -5,6 +5,7 @@
   "intro": "Bedanya ada di tempat dan waktu HTML dibuat. CSR membuatnya di browser. SSR membuatnya di server saat halaman diminta. SSG membuatnya sekali saat build. ISR mulai dari halaman statis, lalu memperbarui tiap halaman tanpa build ulang seluruh situs. Kamu tidak harus memilih satu untuk semuanya, karena tiap halaman bisa punya kebutuhan berbeda.",
   "publishedAt": "2026-12-25T05:57:24Z",
   "comparison": {
+    "rowHeader": "Metode",
     "caption": "Kapan HTML dibuat dan cocok untuk apa?",
     "columns": [
       "HTML dibuat",
@@ -40,5 +41,6 @@
         ]
       }
     ]
-  }
+  },
+  "updatedAt": "2026-12-25T06:09:54Z"
 }
