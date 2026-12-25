@@ -486,13 +486,12 @@ const total = audio ? formatClock(audio.duration) : "";
       root.scrollIntoView({ block: "start" });
     });
     if ("IntersectionObserver" in window) {
-      const fullyVisible = 0.99;
       new IntersectionObserver(
         (entries) => {
-          playButtonInView = entries[entries.length - 1].intersectionRatio >= fullyVisible;
+          playButtonInView = entries[entries.length - 1].intersectionRatio === 1;
           renderBar();
         },
-        { threshold: fullyVisible },
+        { threshold: 1 },
       ).observe(playButton);
     }
 
@@ -545,6 +544,7 @@ const total = audio ? formatClock(audio.duration) : "";
     audio.addEventListener("waiting", () => { if (!audio.paused) renderPlayState("loading"); });
     audio.addEventListener("pause", () => {
       renderPlayState("paused");
+      if (bar.contains(document.activeElement)) pinned = true;
       renderBar();
     });
     audio.addEventListener("ended", () => renderPlayState("paused"));
@@ -655,6 +655,20 @@ const total = audio ? formatClock(audio.duration) : "";
 </script>
 
 <style>
+    :global(:root:has([data-pinned-bar]:not([hidden]))) {
+        --pinned-bar-clearance: 4.5rem;
+        scroll-padding-block: var(--pinned-bar-clearance);
+    }
+
+    [data-episode-media] {
+        scroll-margin-top: calc(-1 * var(--pinned-bar-clearance, 0px));
+    }
+
+    :global(body:has(> a:focus-visible, > .site-header :focus-visible)) [data-pinned-bar] {
+        top: auto;
+        bottom: 0;
+    }
+
     .audio-seek {
         --progress: 0%;
         appearance: none;
