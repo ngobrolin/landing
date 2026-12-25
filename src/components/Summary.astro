@@ -19,18 +19,18 @@ try {
 
 const editUrl = `https://github.com/ngobrolin/landing/edit/main/src/data/summaries/${videoId}.json`;
 const keyPoints = summary?.keyPoints ?? [];
-const briefClass = 'max-w-[68ch] text-ink-body leading-relaxed whitespace-pre-line';
+const briefClass = 'type-reading text-ink-body whitespace-pre-line';
 ---
 
 {summary && (
   <section id="ringkasan" aria-labelledby="summary-heading">
-    <div class="flex items-baseline justify-between gap-4 mb-4">
-      <h2 id="summary-heading" class="display text-xl md:text-2xl text-ink">Poin utama</h2>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 mb-4">
+      <h2 id="summary-heading" class="type-section text-ink">Poin utama</h2>
       <a
         href={editUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 min-h-11 text-sm text-ink-muted hover:text-accent-text transition shrink-0"
+        class="inline-flex items-center gap-1.5 min-h-11 type-meta text-ink-muted hover:text-accent-text transition shrink-0"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -45,9 +45,9 @@ const briefClass = 'max-w-[68ch] text-ink-body leading-relaxed whitespace-pre-li
     -->
     {keyPoints.length > 0 ? (
       <>
-        <ul class="flex flex-col gap-3.5 max-w-[68ch]" data-testid="episode-key-points">
+        <ul class="flex flex-col gap-3.5" data-testid="episode-key-points">
           {keyPoints.map((point) => (
-            <li class="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-3.5 text-[1.0625rem] leading-relaxed text-ink-body">
+            <li class="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-3.5 type-reading text-ink-body">
               <span class="mt-[0.55em] h-2.5 w-2.5 bg-highlight" aria-hidden="true"></span>
               <span>{point}</span>
             </li>

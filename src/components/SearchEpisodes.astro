@@ -59,7 +59,7 @@ const searchKeys = SEARCH_KEYS;
         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
     </svg>
     <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-      <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-xs text-ink-subtle bg-surface border border-surface-border rounded font-mono select-none" title="Tekan '/' atau 'Cmd+K' untuk fokus pencarian">
+      <kbd class="hidden sm:inline-block px-1.5 py-0.5 type-code text-ink-subtle bg-surface border border-surface-border rounded select-none" title="Tekan '/' atau 'Cmd+K' untuk fokus pencarian">
         /
       </kbd>
       <button
@@ -86,7 +86,7 @@ const searchKeys = SEARCH_KEYS;
   </div>
   <p
     id="search-results-count"
-    class="text-ink-muted text-sm mt-2 hidden"
+    class="text-ink-muted type-meta mt-2 hidden"
     role="status"
     aria-live="polite"
   >
@@ -98,7 +98,7 @@ const searchKeys = SEARCH_KEYS;
   the h1 jumped h1 -> h3. This section heading closes the gap without putting
   an h2 on every card; it is announced but not drawn.
 -->
-<h2 class="sr-only">Daftar episode</h2>
+<h2 class="sr-only type-section">Daftar episode</h2>
 
 <div
   id="episodes-grid"
@@ -129,8 +129,8 @@ const searchKeys = SEARCH_KEYS;
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
     </svg>
   </div>
-  <p class="text-ink font-semibold text-lg">Tidak ada episode yang ditemukan.</p>
-  <p class="text-ink-muted text-sm mt-1.5 mb-6">
+  <p class="text-ink type-title">Tidak ada episode yang ditemukan.</p>
+  <p class="text-ink-muted type-meta mt-1.5 mb-6">
     Coba kata kunci lain atau telusuri topik populer di bawah:
   </p>
 
@@ -139,7 +139,7 @@ const searchKeys = SEARCH_KEYS;
       <button
         type="button"
         data-search-suggestion={term}
-        class="search-suggestion-chip px-3 py-1.5 rounded-lg bg-surface-raised border border-surface-border hover:border-accent-text text-xs text-ink-body hover:text-ink transition cursor-pointer"
+        class="search-suggestion-chip px-3 py-1.5 rounded-lg bg-surface-raised border border-surface-border hover:border-accent-text type-meta text-ink-body hover:text-ink transition cursor-pointer"
       >
         {term}
       </button>
@@ -149,7 +149,7 @@ const searchKeys = SEARCH_KEYS;
   <button
     id="reset-search-btn"
     type="button"
-    class="inline-flex items-center gap-2 bg-surface-raised hover:bg-surface-overlay text-accent-text hover:text-ink border border-surface-border px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer"
+    class="inline-flex items-center gap-2 bg-surface-raised hover:bg-surface-overlay text-accent-text hover:text-ink border border-surface-border px-4 py-2 rounded-lg type-control-small transition cursor-pointer"
   >
     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>

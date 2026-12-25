@@ -319,6 +319,12 @@ body {
   @apply bg-surface text-ink-body antialiased;
 }
 
+body,
+.type-body {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
 /*
  * One visible focus ring for the whole site, so nothing falls back to the UA
  * outline. The blue ring vanishes on the blue cover block, so anything inside
@@ -329,12 +335,109 @@ body {
   outline-offset: 2px;
 }
 
-/* The masthead voice: Archivo pushed wide and heavy. Sizes stay on the element. */
-.display {
+.type-page,
+.type-cover,
+.type-wordmark {
   font-stretch: 118%;
   font-weight: 800;
   letter-spacing: -0.02em;
-  text-wrap: balance;
+}
+
+.type-page,
+.type-cover {
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.type-page {
+  font-size: 2rem;
+}
+
+.type-cover {
+  --cover-size: 2rem;
+  font-size: calc(var(--cover-size) * var(--cover-title-scale, 1));
+}
+
+.type-wordmark {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.type-section,
+.type-figure {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.type-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.type-reading,
+.type-measure {
+  max-inline-size: 60ch;
+}
+
+.type-reading,
+.type-lead {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.type-lead {
+  max-inline-size: 38rem;
+  line-height: 1.6;
+}
+
+.type-meta,
+.type-control-small,
+.type-code {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.type-control,
+.type-control-small {
+  font-weight: 600;
+}
+
+.type-control {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.type-code {
+  font-family: var(--font-mono);
+}
+
+@media (width >= 48rem) {
+  .type-page {
+    font-size: 2.75rem;
+  }
+
+  .type-cover {
+    --cover-size: 2.75rem;
+  }
+
+  .type-section,
+  .type-figure {
+    font-size: 1.75rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .type-cover {
+    --cover-size: 3.5rem;
+  }
+
+  .type-wordmark {
+    font-size: 1.875rem;
+  }
 }
 
 .on-accent :focus-visible {

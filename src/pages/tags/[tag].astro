@@ -32,10 +32,10 @@ const relatedTags = getRelatedTags(
   <section class="py-12">
     <div class="container mx-auto px-4">
       <div class="mb-8">
-        <a href="/tags/" class="text-ink-muted hover:text-ink transition text-sm mb-4 inline-block">
+        <a href="/tags/" class="text-ink-muted hover:text-ink transition type-meta mb-4 inline-block">
           Semua Topik
         </a>
-        <h1 class="text-3xl font-bold text-ink mb-2">{tagLabel}</h1>
+        <h1 class="type-page text-ink mb-2">{tagLabel}</h1>
         <p class="text-ink-muted">
           {episodes.length} episode
         </p>
@@ -43,7 +43,7 @@ const relatedTags = getRelatedTags(
       </div>
 
       <!-- Cards render an h3; this keeps the page from jumping h1 -> h3. -->
-      <h2 class="sr-only">Episode dengan topik {tagLabel}</h2>
+      <h2 class="sr-only type-section">Episode dengan topik {tagLabel}</h2>
 
       <div class="scroll-reveal-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {episodes.map((episode, index) => (
@@ -65,7 +65,7 @@ const relatedTags = getRelatedTags(
 
       {relatedTags.length > 0 && (
         <section class="mt-12" aria-labelledby="related-topics-title" data-testid="related-topics">
-          <h2 id="related-topics-title" class="text-xl font-bold text-ink mb-3">Topik terkait</h2>
+          <h2 id="related-topics-title" class="type-section text-ink mb-3">Topik terkait</h2>
           <ul class="flex flex-wrap gap-x-5 gap-y-1">
             {relatedTags.map(({ tag: related }) => (
               <li>
