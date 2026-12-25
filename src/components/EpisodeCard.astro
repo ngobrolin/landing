@@ -73,16 +73,16 @@ const displayTitle = getDisplayTitle(title);
       format="webp"
     />
     {isNew && (
-      <span class="absolute top-3 left-3 bg-accent-strong text-on-accent text-xs font-bold px-2 py-1 rounded">
+      <span class="absolute top-3 left-3 bg-accent-strong text-on-accent type-meta font-bold px-2 py-1 rounded">
         BARU
       </span>
     )}
-    <div class="absolute bottom-3 left-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded">
+    <div class="absolute bottom-3 left-3 bg-black/70 text-white type-meta font-medium px-2 py-1 rounded">
       EP {episodeNumber}
     </div>
     {readableDuration && (
       <div
-        class="absolute bottom-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded"
+        class="absolute bottom-3 right-3 bg-black/70 text-white type-meta font-medium px-2 py-1 rounded"
         data-testid="episode-duration"
       >
         {readableDuration}
@@ -93,12 +93,12 @@ const displayTitle = getDisplayTitle(title);
     </div>
   </div>
   <div class="p-4">
-    <p class="text-ink-muted text-xs mb-2" data-testid="episode-date">{formattedDate}</p>
-    <h3 class="text-ink font-semibold mb-2 group-hover:text-accent-text transition line-clamp-2">
+    <p class="text-ink-muted type-meta mb-2" data-testid="episode-date">{formattedDate}</p>
+    <h3 class="text-ink mb-2 group-hover:text-accent-text transition line-clamp-2 type-title">
       {displayTitle}
     </h3>
     {truncatedBlurb && (
-      <p class="text-ink-muted text-sm line-clamp-2">
+      <p class="text-ink-muted line-clamp-2">
         {truncatedBlurb}
       </p>
     )}

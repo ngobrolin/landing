@@ -22,10 +22,10 @@ const aboutSchema = generateAboutPageSchema(
   <section class="py-12">
     <div class="container mx-auto px-4">
       <div class="max-w-2xl mx-auto">
-        <h1 class="text-3xl font-bold text-ink mb-8">Tentang Ngobrolin WEB</h1>
+        <h1 class="type-page text-ink mb-8">Tentang Ngobrolin WEB</h1>
         
-        <div class="prose prose-invert max-w-none">
-          <p class="text-ink-body text-lg mb-6">
+        <div class="type-reading">
+          <p class="text-ink-body mb-6">
             <strong class="text-ink">Ngobrolin WEB</strong> adalah video podcast mingguan 
             yang membahas berbagai topik seputar web development dalam Bahasa Indonesia.
           </p>
@@ -36,14 +36,14 @@ const aboutSchema = generateAboutPageSchema(
             best practices, serta pengalaman langsung dari praktisi di industri.
           </p>
 
-          <h2 class="text-xl font-bold text-ink mt-10 mb-4">Visi</h2>
+          <h2 class="type-section text-ink mt-10 mb-4">Visi</h2>
           <p class="text-ink-body mb-6">
             Menjadi platform diskusi terdepan yang menghubungkan para pengembang web di Indonesia 
             untuk tetap mengikuti perkembangan teknologi web yang pesat, dengan berbagi pengetahuan, 
             pengalaman, dan wawasan dalam suasana yang santai namun informatif.
           </p>
 
-          <h2 class="text-xl font-bold text-ink mt-10 mb-4">Tujuan</h2>
+          <h2 class="type-section text-ink mt-10 mb-4">Tujuan</h2>
           <ul class="list-disc list-inside space-y-2 text-ink-body mb-6">
             <li>Menyediakan ruang diskusi yang santai namun fokus tentang berbagai topik seputar teknologi web.</li>
             <li>Mengulas perkembangan terkini di dunia web tanpa terbatas pada framework atau browser tertentu.</li>
@@ -52,22 +52,22 @@ const aboutSchema = generateAboutPageSchema(
             <li>Melibatkan komunitas dengan mengundang masukan dari penonton.</li>
           </ul>
 
-          <h2 class="text-xl font-bold text-ink mt-10 mb-4">Topik yang Dibahas</h2>
+          <h2 class="type-section text-ink mt-10 mb-4">Topik yang Dibahas</h2>
           <div class="flex flex-wrap gap-2 mb-8">
             {[
               'JavaScript', 'TypeScript', 'React', 'Svelte', 'Astro', 
               'Deno', 'Node.js', 'HTMX', 'Elixir', 'Database', 
               'JWT', 'SEO', 'DevOps', 'AI', 'Career'
             ].map(tag => (
-              <span class="bg-surface-raised border border-surface-border text-ink-body px-3 py-1 rounded-full text-sm">
+              <span class="bg-surface-raised border border-surface-border text-ink-body px-3 py-1 rounded-full type-meta">
                 {tag}
               </span>
             ))}
           </div>
 
-          <h2 class="text-xl font-bold text-ink mt-10 mb-4">Panelis Tetap</h2>
+          <h2 class="type-section text-ink mt-10 mb-4">Panelis Tetap</h2>
           
-          <div class="scroll-reveal flex items-start gap-4 p-6 bg-surface-raised border border-surface-border rounded-xl mb-4">
+          <div class="scroll-reveal type-body flex items-start gap-4 p-6 bg-surface-raised border border-surface-border rounded-xl mb-4">
             <Image
               src={ekaPhoto}
               alt="Eka"
@@ -77,12 +77,12 @@ const aboutSchema = generateAboutPageSchema(
               class="w-20 h-20 rounded-full object-cover ring-2 ring-accent/50"
             />
             <div>
-              <h3 class="text-ink font-semibold text-lg">Eka</h3>
-              <p class="inline-flex items-center gap-1 text-sm mb-3">
-                <span class="bg-accent/20 text-accent-text px-2 py-0.5 rounded text-xs font-medium">GDE</span>
+              <h3 class="text-ink type-title">Eka</h3>
+              <p class="inline-flex items-center gap-1 type-meta mb-3">
+                <span class="bg-accent/20 text-accent-text px-2 py-0.5 rounded type-meta font-medium">GDE</span>
                 <span class="text-ink-muted">Google Developer Expert - Web</span>
               </p>
-              <p class="text-ink-body text-sm">
+              <p class="text-ink-body">
                 Pengembang web dengan latar belakang Sastra. Tertarik pada web karena aksesibilitasnya 
                 yang tinggi dan ekosistemnya yang dinamis. Saat ini bekerja di NGO Atma Connect.
               </p>
@@ -91,7 +91,7 @@ const aboutSchema = generateAboutPageSchema(
                   href="https://x.com/ekafyi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-accent-text hover:text-ink text-sm transition"
+                  class="text-accent-text hover:text-ink type-meta transition"
                 >
                   X
                 </a>
@@ -99,7 +99,7 @@ const aboutSchema = generateAboutPageSchema(
                   href="https://github.com/ekafyi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-accent-text hover:text-ink text-sm transition"
+                  class="text-accent-text hover:text-ink type-meta transition"
                 >
                   GitHub
                 </a>
@@ -107,7 +107,7 @@ const aboutSchema = generateAboutPageSchema(
             </div>
           </div>
 
-          <div class="scroll-reveal flex items-start gap-4 p-6 bg-surface-raised border border-surface-border rounded-xl mb-4">
+          <div class="scroll-reveal type-body flex items-start gap-4 p-6 bg-surface-raised border border-surface-border rounded-xl mb-4">
             <Image
               src={ivanPhoto}
               alt="Ivan"
@@ -117,12 +117,12 @@ const aboutSchema = generateAboutPageSchema(
               class="w-20 h-20 rounded-full object-cover ring-2 ring-accent/50"
             />
             <div>
-              <h3 class="text-ink font-semibold text-lg">Ivan</h3>
-              <p class="inline-flex items-center gap-1 text-sm mb-3">
-                <span class="bg-accent/20 text-accent-text px-2 py-0.5 rounded text-xs font-medium">GDE</span>
+              <h3 class="text-ink type-title">Ivan</h3>
+              <p class="inline-flex items-center gap-1 type-meta mb-3">
+                <span class="bg-accent/20 text-accent-text px-2 py-0.5 rounded type-meta font-medium">GDE</span>
                 <span class="text-ink-muted">Senior Web Engineer - Human Made</span>
               </p>
-              <p class="text-ink-body text-sm">
+              <p class="text-ink-body">
                 Fokus pada platform penerbitan konten. Aktif di komunitas Web dan Teknologi Indonesia 
                 sebagai pembicara dan penyelenggara acara. Kontributor utama beberapa plugin WordPress.
               </p>
@@ -131,7 +131,7 @@ const aboutSchema = generateAboutPageSchema(
                   href="https://x.com/ivankrisdotcom"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-accent-text hover:text-ink text-sm transition"
+                  class="text-accent-text hover:text-ink type-meta transition"
                 >
                   X
                 </a>
@@ -139,7 +139,7 @@ const aboutSchema = generateAboutPageSchema(
                   href="https://github.com/ivankristianto"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-accent-text hover:text-ink text-sm transition"
+                  class="text-accent-text hover:text-ink type-meta transition"
                 >
                   GitHub
                 </a>
@@ -147,7 +147,7 @@ const aboutSchema = generateAboutPageSchema(
             </div>
           </div>
 
-          <div class="scroll-reveal flex items-start gap-4 p-6 bg-surface-raised border border-surface-border rounded-xl mb-4">
+          <div class="scroll-reveal type-body flex items-start gap-4 p-6 bg-surface-raised border border-surface-border rounded-xl mb-4">
             <Image
               src={rizaPhoto}
               alt="Riza Fahmi"
@@ -157,12 +157,12 @@ const aboutSchema = generateAboutPageSchema(
               class="w-20 h-20 rounded-full object-cover ring-2 ring-accent/50"
             />
             <div>
-              <h3 class="text-ink font-semibold text-lg">Riza Fahmi</h3>
-              <p class="inline-flex items-center gap-1 text-sm mb-3">
-                <span class="bg-accent/20 text-accent-text px-2 py-0.5 rounded text-xs font-medium">GDE</span>
+              <h3 class="text-ink type-title">Riza Fahmi</h3>
+              <p class="inline-flex items-center gap-1 type-meta mb-3">
+                <span class="bg-accent/20 text-accent-text px-2 py-0.5 rounded type-meta font-medium">GDE</span>
                 <span class="text-ink-muted">Co-founder Hacktiv8</span>
               </p>
-              <p class="text-ink-body text-sm">
+              <p class="text-ink-body">
                 Senang mempelajari teknologi terbaru dan berbagi dengan sesama developer. 
                 Merintis Hacktiv8 untuk mengatasi kelangkaan developer berkualitas di Indonesia.
               </p>
@@ -171,7 +171,7 @@ const aboutSchema = generateAboutPageSchema(
                   href="https://x.com/search?q=%23ngobrolinweb&f=live"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-accent-text hover:text-ink text-sm transition"
+                  class="text-accent-text hover:text-ink type-meta transition"
                 >
                   X
                 </a>
@@ -179,7 +179,7 @@ const aboutSchema = generateAboutPageSchema(
                   href="https://www.youtube.com/@RizaFahmi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-accent-text hover:text-ink text-sm transition"
+                  class="text-accent-text hover:text-ink type-meta transition"
                 >
                   YouTube
                 </a>
@@ -187,7 +187,7 @@ const aboutSchema = generateAboutPageSchema(
                   href="https://github.com/rizafahmi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-accent-text hover:text-ink text-sm transition"
+                  class="text-accent-text hover:text-ink type-meta transition"
                 >
                   GitHub
                 </a>
@@ -195,14 +195,14 @@ const aboutSchema = generateAboutPageSchema(
             </div>
           </div>
 
-          <h2 class="text-xl font-bold text-ink mt-10 mb-4">Kerja Sama</h2>
+          <h2 class="type-section text-ink mt-10 mb-4">Kerja Sama</h2>
           <p class="text-ink-body mb-6">
             Perusahaan yang ingin menjangkau audiens ini bisa
             <a href="/partners/" class="text-accent-text hover:text-ink transition underline">
               sponsor episode atau pasang iklan di Ngobrolin WEB</a>.
           </p>
 
-          <h2 class="text-xl font-bold text-ink mt-10 mb-4">Langganan & Ikuti</h2>
+          <h2 class="type-section text-ink mt-10 mb-4">Langganan & Ikuti</h2>
           <div class="scroll-reveal grid grid-cols-1 sm:grid-cols-2 gap-4">
             <a 
               href="https://www.youtube.com/@RizaFahmi?sub_confirmation=1"

@@ -66,7 +66,7 @@ const total = audio ? formatClock(audio.duration) : "";
                         type="button"
                         data-mode="video"
                         aria-pressed="true"
-                        class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-md px-3 text-sm font-medium text-ink-muted transition hover:text-ink aria-pressed:bg-accent-strong aria-pressed:text-on-accent"
+                        class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-md px-3 type-control-small text-ink-muted transition hover:text-ink aria-pressed:bg-accent-strong aria-pressed:text-on-accent"
                     >
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="2" y="6" width="14" height="12" rx="2" />
@@ -78,7 +78,7 @@ const total = audio ? formatClock(audio.duration) : "";
                         type="button"
                         data-mode="audio"
                         aria-pressed="false"
-                        class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-md px-3 text-sm font-medium text-ink-muted transition hover:text-ink aria-pressed:bg-accent-strong aria-pressed:text-on-accent"
+                        class="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-md px-3 type-control-small text-ink-muted transition hover:text-ink aria-pressed:bg-accent-strong aria-pressed:text-on-accent"
                     >
                         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
@@ -104,7 +104,7 @@ const total = audio ? formatClock(audio.duration) : "";
         data-failed="Audio gagal dimuat, jadi kami kembali ke video. Coba lagi lewat tombol Audio saja."
     ></div>
     <template data-media-notice-template>
-        <p class="mb-4 flex items-start gap-2 text-sm text-ink-body">
+        <p class="mb-4 flex items-start gap-2 type-meta text-ink-body">
             <svg class="mt-0.5 size-4 shrink-0 text-highlight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
                 <rect x="3" y="14" width="5" height="7" rx="1.5" />
@@ -151,7 +151,7 @@ const total = audio ? formatClock(audio.duration) : "";
                     />
                     <div class="min-w-0">
                         <p class="font-semibold text-ink">Dengarkan versi audio</p>
-                        <p class="mt-1 text-sm text-ink-muted">
+                        <p class="mt-1 type-meta text-ink-muted">
                             MP3 {formatFileSize(audio.fileSize)}, file yang sama dengan
                             feed podcast.
                         </p>
@@ -170,7 +170,7 @@ const total = audio ? formatClock(audio.duration) : "";
                         aria-valuetext={`0:00 dari ${total}`}
                         data-audio-seek
                     />
-                    <div class="mt-1 flex justify-between font-mono text-sm tabular-nums">
+                    <div class="mt-1 flex justify-between type-code tabular-nums">
                         <span class="text-ink" data-audio-current>0:00</span>
                         <span class="text-ink-muted">{total}</span>
                     </div>
@@ -228,7 +228,7 @@ const total = audio ? formatClock(audio.duration) : "";
                     </div>
 
                     <div class="flex items-center gap-3">
-                        <span class="text-sm text-ink-muted" aria-hidden="true">
+                        <span class="type-meta text-ink-muted" aria-hidden="true">
                             Kecepatan
                         </span>
                         <div
@@ -241,7 +241,7 @@ const total = audio ? formatClock(audio.duration) : "";
                                     type="button"
                                     data-audio-rate={rate}
                                     aria-pressed={rate === 1 ? "true" : "false"}
-                                    class="min-h-11 sm:min-h-9 min-w-12 rounded-md px-2 text-sm font-medium tabular-nums text-ink-muted transition hover:text-ink aria-pressed:bg-accent-strong aria-pressed:text-on-accent"
+                                    class="min-h-11 sm:min-h-9 min-w-12 rounded-md px-2 type-control-small tabular-nums text-ink-muted transition hover:text-ink aria-pressed:bg-accent-strong aria-pressed:text-on-accent"
                                 >
                                     {rate}x
                                 </button>
@@ -280,11 +280,11 @@ const total = audio ? formatClock(audio.duration) : "";
                             <path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" />
                         </svg>
                     </button>
-                    <span class="shrink-0 font-mono text-sm tabular-nums" data-pinned-time>0:00</span>
-                    <span class="min-w-0 flex-1 truncate text-sm font-semibold">{displayTitle}</span>
+                    <span class="shrink-0 type-code tabular-nums" data-pinned-time>0:00</span>
+                    <span class="min-w-0 flex-1 truncate type-control-small">{displayTitle}</span>
                     <button
                         type="button"
-                        class="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold underline underline-offset-4 focus-visible:outline-surface"
+                        class="inline-flex min-h-11 shrink-0 items-center type-control-small underline underline-offset-4 focus-visible:outline-surface"
                         data-pinned-show
                     >
                         Ke pemutar

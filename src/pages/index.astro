@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import OfflineIndicator from '../components/OfflineIndicator.astro';
 import { getEpisodes, formatDuration, getCardBlurb, getKeyPoints } from '../lib/episodes';
-import { getDisplayTitle, getCoverTitleSize } from '../lib/episode-title';
+import { getDisplayTitle } from '../lib/episode-title';
 import { getArchiveStats, getYearsWithCounts, getTopTags, getArchivePicks } from '../lib/archive';
 import { formatTagLabel } from '../lib/tags';
 import { Image, getImage } from 'astro:assets';
@@ -43,7 +43,6 @@ const latestKeyPoints = getKeyPoints(latestEpisode.videoId).slice(0, 3);
 
 const latestDuration = formatDuration(latestEpisode.duration);
 const latestDisplayTitle = getDisplayTitle(latestEpisode.title);
-const coverTitleSize = getCoverTitleSize(latestDisplayTitle);
 const latestBlurb = getCardBlurb({ brief: latestEpisode.brief, description: latestEpisode.description });
 
 const now = new Date();
@@ -100,7 +99,7 @@ const hosts = [
   -->
   <section class="on-accent bg-accent-strong text-on-accent" aria-labelledby="home-latest-title">
     <div class="container mx-auto px-4 pt-5 pb-8 md:pt-6 md:pb-12 flex flex-col gap-5 md:gap-7">
-      <div class="flex flex-wrap justify-between gap-x-6 gap-y-0.5 text-sm text-on-accent-muted tabular-nums">
+      <div class="flex flex-wrap justify-between gap-x-6 gap-y-0.5 type-meta text-on-accent-muted tabular-nums">
         <span><strong class="font-bold text-on-accent">Edisi {latestEpisode.episodeNumber}</strong> · {formatDate(latestEpisode.publishedAt, 'long')}</span>
         {isTuesday ? (
           <span class="inline-flex items-center gap-2 font-semibold text-on-accent">
@@ -141,7 +140,7 @@ const hosts = [
                 />
               ))}
             </div>
-            <p class="text-sm text-on-accent-muted">
+            <p class="type-meta text-on-accent-muted">
               <span data-testid="home-tagline">Video podcast seputar web development dalam Bahasa Indonesia.</span>
               Bersama <strong class="text-on-accent font-bold">Riza Fahmi, Eka</strong> dan
               <strong class="text-on-accent font-bold">Ivan</strong>.
@@ -152,28 +151,27 @@ const hosts = [
         <div class="@container lg:col-span-7 lg:col-start-1 lg:row-start-1 flex flex-col gap-5">
           <h2
             id="home-latest-title"
-            class="display leading-[0.95] tracking-[-0.03em]"
-            style={`font-size: ${coverTitleSize}`}
+            class="type-cover"
           >
             <a href={`/episodes/${latestEpisode.slug}/`} class="hover:underline decoration-4 underline-offset-8" data-testid="home-latest-link">
               {latestDisplayTitle}
             </a>
           </h2>
           {latestBlurb && (
-            <p class="max-w-lg text-base md:text-xl leading-normal text-on-accent-muted line-clamp-3">
+            <p class="type-lead text-on-accent-muted line-clamp-3">
               {latestBlurb}
             </p>
           )}
           <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
             <a
               href={`/episodes/${latestEpisode.slug}/`}
-              class="grow sm:grow-0 inline-flex items-center justify-center min-h-13 px-7 bg-on-accent text-accent-strong hover:bg-on-accent-muted rounded-md font-bold transition"
+              class="grow sm:grow-0 inline-flex items-center justify-center min-h-13 px-7 bg-on-accent text-accent-strong hover:bg-on-accent-muted rounded-md type-control transition"
               data-testid="home-latest-action"
             >
               Tonton &amp; baca transkrip
             </a>
             {latestDuration && (
-              <span class="text-sm text-on-accent-muted tabular-nums">{latestDuration}</span>
+              <span class="type-meta text-on-accent-muted tabular-nums">{latestDuration}</span>
             )}
           </div>
         </div>
@@ -186,10 +184,10 @@ const hosts = [
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-12">
       {latestKeyPoints.length > 0 && (
         <div class="lg:col-span-5">
-          <h2 class="display text-xl md:text-2xl text-ink mb-5">Di episode ini</h2>
+          <h2 class="type-section text-ink mb-5">Di episode ini</h2>
           <ul class="flex flex-col gap-4" data-testid="home-key-points">
             {latestKeyPoints.map((point) => (
-              <li class="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-3.5 text-[1.0625rem] leading-relaxed text-ink-body">
+              <li class="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-3.5 type-reading text-ink-body">
                 <span class="mt-[0.55em] h-2.5 w-2.5 bg-highlight" aria-hidden="true"></span>
                 <span>{point}</span>
               </li>
@@ -199,7 +197,7 @@ const hosts = [
       )}
 
       <div class:list={latestKeyPoints.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'}>
-        <h2 class="display text-xl md:text-2xl text-ink mb-3">Episode Sebelumnya</h2>
+        <h2 class="type-section text-ink mb-3">Episode Sebelumnya</h2>
 
         <!--
           Rows, not the card grid the archive uses: the cover already spends the
@@ -215,7 +213,7 @@ const hosts = [
                 data-testid="episode-card"
                 data-episode-slug={episode.slug}
               >
-                <span class="display text-2xl sm:text-3xl text-accent-text tabular-nums">{episode.episodeNumber}</span>
+                <span class="type-figure text-accent-text tabular-nums">{episode.episodeNumber}</span>
                 <span class="relative block">
                   <Image
                     src={episode.thumbnail}
@@ -232,10 +230,10 @@ const hosts = [
                   </span>
                 </span>
                 <span class="flex flex-col gap-0.5 min-w-0">
-                  <span class="text-lg sm:text-xl font-bold leading-snug text-ink group-hover:text-accent-text transition">
+                  <span class="type-title text-ink group-hover:text-accent-text transition">
                     {getDisplayTitle(episode.title)}
                   </span>
-                  <span class="text-sm text-ink-subtle tabular-nums" data-testid="episode-date">
+                  <span class="type-meta text-ink-subtle tabular-nums" data-testid="episode-date">
                     {formatDate(episode.publishedAt, 'short')}
                     {formatDuration(episode.duration) && ` · ${formatDuration(episode.duration)}`}
                   </span>
@@ -259,7 +257,7 @@ const hosts = [
   <section class="bg-surface-raised py-12 md:py-20" aria-labelledby="home-archive-title">
     <div class="scroll-reveal container mx-auto px-4 flex flex-col gap-6">
       <div class="flex flex-col gap-3" data-testid="archive-scale">
-        <h2 id="home-archive-title" class="display text-3xl md:text-[2.75rem] leading-none text-ink">Cari di {episodeCount} episode</h2>
+        <h2 id="home-archive-title" class="type-section text-ink">Cari di {episodeCount} episode</h2>
         <p class="text-ink-body">
           {fullyTranscribed
             ? 'Semuanya dengan transkrip lengkap.'
@@ -280,7 +278,7 @@ const hosts = [
         />
         <button
           type="submit"
-          class="h-13 px-6 bg-accent-strong hover:bg-accent-hover text-on-accent rounded-md font-bold transition"
+          class="h-13 px-6 bg-accent-strong hover:bg-accent-hover text-on-accent rounded-md type-control transition"
         >
           Cari
         </button>
@@ -321,13 +319,13 @@ const hosts = [
       -->
       {archivePicks.length > 0 && (
         <div class="mt-2" data-testid="home-archive-picks">
-          <h3 class="text-sm font-bold text-ink-muted mb-1">Dari arsip</h3>
+          <h3 class="text-ink-muted mb-1 type-title">Dari arsip</h3>
           <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8">
             {archivePicks.map((episode) => (
               <li>
                 <a href={`/episodes/${episode.slug}/`} class="group flex items-baseline gap-3 py-2">
-                  <span class="text-sm text-ink-subtle tabular-nums shrink-0">{new Date(episode.publishedAt).getUTCFullYear()}</span>
-                  <span class="font-semibold text-ink group-hover:text-accent-text transition">{getDisplayTitle(episode.title)}</span>
+                  <span class="type-meta text-ink-subtle tabular-nums shrink-0">{new Date(episode.publishedAt).getUTCFullYear()}</span>
+                  <span class="type-title text-ink group-hover:text-accent-text transition">{getDisplayTitle(episode.title)}</span>
                 </a>
               </li>
             ))}
@@ -339,7 +337,7 @@ const hosts = [
 
   <section class="scroll-reveal container mx-auto px-4 py-12 md:py-20">
     <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-7">
-      <h2 class="display text-xl md:text-2xl text-ink">Panelis</h2>
+      <h2 class="type-section text-ink">Panelis</h2>
       <a href="/about/" class="inline-flex items-center min-h-11 text-accent-text hover:text-ink transition font-semibold">
         Tentang kami selengkapnya
       </a>
@@ -358,13 +356,13 @@ const hosts = [
             densities={[1, 2]}
           />
           <div class="min-w-0">
-            <h3 class="text-ink font-bold text-[1.0625rem]">
+            <h3 class="text-ink type-title">
               {host.name}
-              <span class="ml-1.5 text-xs font-bold text-accent-text">{host.expert}</span>
+              <span class="ml-1.5 type-meta font-bold text-accent-text">{host.expert}</span>
             </h3>
-            <p class="text-ink-body text-[0.9375rem]">{host.role}</p>
-            <p class="text-ink-muted text-[0.9375rem]">Fokus: {host.focus}</p>
-            <div class="flex flex-wrap items-center gap-x-1 text-[0.9375rem] font-semibold text-accent-text -ml-2">
+            <p class="text-ink-body type-meta">{host.role}</p>
+            <p class="text-ink-muted type-meta">Fokus: {host.focus}</p>
+            <div class="flex flex-wrap items-center gap-x-1 type-meta font-semibold text-accent-text -ml-2">
               {host.github && (
                 <a href={host.github} target="_blank" rel="noopener noreferrer" class="min-h-11 px-2 hover:text-ink transition inline-flex items-center">GitHub</a>
               )}
@@ -383,7 +381,7 @@ const hosts = [
 
   <section class="bg-surface-overlay py-7 md:py-9">
     <div class="scroll-reveal container mx-auto px-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
-      <h2 class="text-lg font-semibold text-ink">Punya Pertanyaan atau Topik Diskusi?</h2>
+      <h2 class="text-ink type-section">Punya Pertanyaan atau Topik Diskusi?</h2>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
         <a
           href="https://github.com/orgs/ngobrolin/discussions"
@@ -405,7 +403,7 @@ const hosts = [
         </a>
         <a
           href="/subscribe/"
-          class="inline-flex items-center min-h-11 px-5 bg-accent-strong hover:bg-accent-hover text-on-accent rounded-md font-bold transition"
+          class="inline-flex items-center min-h-11 px-5 bg-accent-strong hover:bg-accent-hover text-on-accent rounded-md type-control transition"
         >
           Langganan
         </a>

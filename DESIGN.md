@@ -22,46 +22,85 @@ colors:
   highlight-strong: "#7a4500"
   accent-subscribe: "oklch(57.7% 0.245 27.325)"
 typography:
-  display:
+  page:
     fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(2.75rem, 8.2vw, 7rem)"
+    fontSize: "2rem"
     fontWeight: 800
-    lineHeight: 0.95
-    letterSpacing: "-0.03em"
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
     fontVariation: "'wdth' 118"
-  masthead:
+  cover:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontSize: "2rem"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 118"
+  wordmark:
     fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "1.5rem"
     fontWeight: 800
-    lineHeight: 1.33
+    lineHeight: 1
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 118"
-  headline:
+  section:
     fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.875rem"
+    fontSize: "1.5rem"
+    fontWeight: 700
+    lineHeight: 1.2
+  figure:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.2
   title:
     fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "1.25rem"
+    fontSize: "1.125rem"
     fontWeight: 700
-    lineHeight: 1.375
+    lineHeight: 1.35
+  lead:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  reading:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.7
   body:
     fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
-    lineHeight: 1.5
-  label:
+    lineHeight: 1.6
+  control:
     fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 700
-    lineHeight: 1.33
-    letterSpacing: "normal"
-  timecode:
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1.45
+  control-small:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.45
+  meta:
+    fontFamily: "Archivo, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  code:
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
     fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.625
+    lineHeight: 1.45
+  page-md:
+    fontSize: "2.75rem"
+  cover-lg:
+    fontSize: "3.5rem"
+  wordmark-lg:
+    fontSize: "1.875rem"
+  section-md:
+    fontSize: "1.75rem"
 rounded:
   sm: "0.25rem"
   md: "0.375rem"
@@ -81,7 +120,7 @@ components:
     textColor: "{colors.on-accent}"
     rounded: "{rounded.lg}"
     padding: "0.75rem 1.5rem"
-    typography: "{typography.body}"
+    typography: "{typography.control}"
   button-primary-hover:
     backgroundColor: "{colors.accent-hover}"
     textColor: "{colors.on-accent}"
@@ -142,7 +181,7 @@ components:
     textColor: "{colors.on-accent}"
     rounded: "{rounded.sm}"
     padding: "0.25rem 0.5rem"
-    typography: "{typography.label}"
+    typography: "{typography.meta}"
   badge-episode-number:
     backgroundColor: "rgba(0, 0, 0, 0.7)"
     textColor: "#ffffff"
@@ -178,7 +217,7 @@ carried, is gone from the stylesheet. The Langganan button in the navigation is 
 other; YouTube red appears only where a link goes to YouTube.
 
 One typeface does everything. Archivo ships as a single self-hosted variable
-file with a width axis, and the `.display` class pushes it wide and heavy for
+file with a width axis, and the display roles pushes it wide and heavy for
 the wordmark, the cover title, the homepage section headings and the episode
 numerals. The episode page uses the same voice for its title and section
 headings. The archive, topic, about, subscribe and partners pages have not
@@ -190,7 +229,7 @@ hairlines and the episode card.
 - Cool paper ground, white cards, navy ink, hairline rules; the cover navy with lifted cards in the dark scheme
 - One blue with three steps for acting, one orange that only decorates
 - A single drenched surface: the blue cover block on the homepage
-- Archivo throughout; `.display` (118% width, weight 800) as the masthead voice
+- Archivo throughout; the display roles (118% width, weight 800) as the masthead voice
 - Full-width tonal bands and numbered rows on the homepage, the 16:9 card grid on archive pages
 - Monospace for transcript timecodes and other machine-flavoured text
 
@@ -327,58 +366,42 @@ black).
 
 ## Typography
 
-**Display Font:** Archivo at 118% width, weight 800 (the `.display` class)
-**Body Font:** Archivo at normal width, with the system UI stack as fallback
-**Label/Mono Font:** system monospace (`ui-monospace, SFMono-Regular, Menlo,
-Monaco, Consolas`)
-
-**Character:** One family doing two voices. At normal width Archivo is a plain,
-even grotesque that stays out of the way of long Indonesian prose. Pushed wide
-and heavy it becomes a newspaper nameplate. The file is
-`/fonts/archivo-latin-wdth.woff2` (Latin subset, weights 400 to 800, width 100%
-to 125%, about 59 KB), preloaded in `Layout.astro` with `font-display: swap`.
-The axes were cut to the range the CSS uses, because on PageSpeed's throttled
-mobile link the font downloads alongside the LCP image. A weight below 400 or a
-width under 100% now clamps to the nearest end, so re-cut the file from the full
-Archivo (fontTools `instancer`) before reaching for one.
+Archivo is the only webfont. Page titles, the cover headline and the wordmark
+use its 118% width axis. Other text uses the normal width. Technical labels
+and clocks use the system monospace stack. The Latin Archivo file covers
+weights 400 through 800 and widths 100% through 125%. The layout preloads it
+and the stylesheet uses `font-display: optional` to avoid swapping faces after
+layout on a slow first visit. Static artwork and the offline
+page use system fonts.
 
 ### Hierarchy
 
-- **Display** (800, 118% width, `clamp(2.75rem, 8.2vw, 7rem)`, 0.95,
-  `-0.03em`): the cover title only. The size is also capped by its column
-  through a container query unit, `100cqi` divided by the longest word's length
-  times `0.7`, so a long word never runs into the thumbnail. The episode page
-  title is the same voice in ink at `clamp(2rem, 6vw, 3.5rem)`, leading 1.
-- **Masthead** (800, 118% width, `-0.02em`, balanced): the same voice at
-  working sizes. Wordmark `1.5rem`, `1.875rem` from `lg`. Section headings on
-  the homepage and the episode page `1.25rem`, `1.5rem` from `md`. Row numerals `1.5rem`, `1.875rem`
-  from `sm`. The homepage archive heading is larger, `1.875rem` and `2.75rem`
-  from `md`, because the archive is the page's second job.
-- **Headline** (700, `1.875rem`): inner page titles, such as "Semua Episode"
-  and "Topik".
-- **Title** (700, `1.25rem`, 1.375): row titles on the homepage (`1.125rem`
-  below `sm`). Card titles are 600 at `1rem`.
-- **Body** (400, `1rem`, 1.5): running prose in `ink-body`. Long reading
-  blocks (transcript lines, key points) open to 1.625. Key points are
-  `1.0625rem` on both the homepage and the episode page. The cover deck and the
-  episode deck are `1.25rem`.
-- **Label** (700, `0.75rem`): `BARU`. The `EP 189` and duration badges are 500
-  at the same size. Uppercase by content.
-- **Timecode** (400 mono, `0.875rem`): transcript timestamps in Cover Blue with
-  a `0.5rem` right margin. Mono also sets the audio player's clock, the `/`
-  keyboard hint in the search field and one line on the 404 page.
+| Class | Phone | Desktop | Leading | Weight | Use |
+| --- | --- | --- | --- | --- | --- |
+| `type-page` | 32px | 44px | 1.1 | 800 | Page titles, including episode titles |
+| `type-cover` | 32px | 56px | 1.1 | 800 | Homepage lead episode |
+| `type-wordmark` | 24px | 30px | 1 | 800 | Site name in the header |
+| `type-section` | 24px | 28px | 1.2 | 700 | Section headings |
+| `type-figure` | 24px | 28px | 1.2 | 700 | Episode row numbers and sponsor figures |
+| `type-title` | 18px | 18px | 1.35 | 700 | Card titles and subheadings |
+| `type-lead` | 18px | 18px | 1.6 | 400 | Decks and section introductions |
+| `type-reading` | 18px | 18px | 1.7 | 400 | Summaries, transcripts and long prose |
+| `type-body` | 16px | 16px | 1.6 | 400 | Body default and prose in narrow cards |
+| `type-control` | 16px | 16px | 1.45 | 600 | Primary actions |
+| `type-control-small` | 14px | 14px | 1.45 | 600 | Compact actions and player controls |
+| `type-meta` | 14px | 14px | 1.45 | 400 | Dates, badges, attribution and captions |
+| `type-code` | 14px | 14px | 1.45 | 400 | Timecodes and keyboard hints |
+
+The page, section and figure roles step up at 768px. The cover shares the
+page size there and reaches 56px at 1024px, when the thumbnail sits beside it.
+The wordmark steps up at 1024px. Use the shared roles for type size and leading.
+Give each heading more space above its group than below it. Apply
+`type-reading` to sustained prose and lists, including article copy and
+transcript search results. The 60ch limit yields roughly 60 to 75 characters
+per full desktop line in Indonesian prose. Narrow columns and phones wrap
+within the available width.
 
 ### Named Rules
-
-**The One Family Rule.** Archivo is the only webfont and it is one file. A
-second voice comes from the width and weight axes, never from a second family.
-The exceptions are surfaces that cannot load it: `public/offline.html`,
-`public/favicon.svg` and the build-time share cards stay on the system
-`sans-serif`.
-
-**The Masthead Rule.** `.display` is for nameplates, page and section
-headings, and numerals. It sets width, weight, tracking and balance; the size stays on the
-element. Running text, labels and controls never take it.
 
 **The Ink Ladder Rule.** Every block of text picks one rung: `ink` for
 headings, `ink-body` for prose, `ink-muted` for secondary copy, `ink-subtle`
@@ -393,8 +416,8 @@ A centred container (`container mx-auto px-4`) holds every page. The single
 exception is the homepage, whose bands run edge to edge at every width with
 the container inside each one, and the episode page, which does the same for
 its transcript and subscribe bands. Reading surfaces narrow further:
-`max-w-4xl` for an episode page, `max-w-2xl` for about prose, and `68ch` for
-any block of running text inside them.
+`max-w-4xl` for an episode page, `max-w-2xl` for about prose, and `60ch` for
+long-form reading blocks.
 
 The episode page reads top to bottom: breadcrumb, title, a one-sentence deck
 (the brief's first sentence, left out when it runs past 220 characters), the
@@ -488,10 +511,10 @@ The 16:9 thumbnail recurs at three scales: framed in white on the cover,
 ### Buttons
 
 - **Primary:** Blue Fill, white label, `0.5rem` radius, `0.75rem 1.5rem`
-  padding, weight 500 to 600. Hovers to Pressed Navy. The `/partners` calls to
-  action are the same button at `1rem 2rem` and `1.125rem` type.
+  padding. Hovers to Pressed Navy. The `/partners` calls to action use
+  the same role with `1rem 2rem` padding.
 - **Cover primary:** on the cover block only. White fill, ink label, weight
-  700, `3.25rem` tall, `0.375rem` radius; hover swaps to ink fill and white
+  600, `3.25rem` tall, `0.375rem` radius; hover swaps to ink fill and white
   label. It fills the row below `sm`.
 - **Outline:** transparent, Control Outline border, ink label, `0.5rem`
   radius, `0.5rem 1rem` padding; border and label go Blue Ink on hover.
@@ -553,14 +576,12 @@ The homepage's lead. Blue Fill ground, `3.5rem` padding at `lg` (`2.5rem` at
 underlines on hover (4px, offset 8px), a deck in On Accent Muted clamped to
 three lines, then the two cover buttons and the duration. Right: the thumbnail
 in its white frame, and from `lg` three overlapping `3rem` host avatars with a
-credit line. Behind, from `lg`, the episode number in the masthead voice at
-`19rem` in Cover Blue on Blue Fill, decorative and hidden from assistive
-technology.
+credit line.
 
 ### Episode row (signature component)
 
 The homepage's back-issue list. Each row is one link on a grid: a Blue Ink
-numeral in the masthead voice, a thumbnail with a `0.375rem` radius (`6rem`, `8rem` from
+numeral in the figure role, a thumbnail with a `0.375rem` radius (`6rem`, `8rem` from
 `sm`), the title at 700, and the date and duration in `ink-subtle`, moved to a
 right-aligned column from `sm`. Rows are separated by space, not rules; on hover the row takes
 a raised fill and the title goes Blue Ink.
@@ -568,7 +589,7 @@ a raised fill and the title goes Blue Ink.
 ### Transcript (signature component)
 
 The transcript is a search first and a text second. On its raised band sit a
-Masthead heading, a paper-fill field `3.25rem` tall, a "Sering disebut" row of
+section heading, a paper-fill field `3.25rem` tall, a "Sering disebut" row of
 terms with the number of moments each returns, and a "Lompat ke" row of
 timecodes every ten minutes. Terms are names the summary uses that the
 transcript mentions at least three times; the row is hidden below three terms.
@@ -617,8 +638,7 @@ something at least as visible in its place.
   to `accent-hover`.
 - **Do** put anything that lives on the cover block inside `.on-accent` and
   use `on-accent` and `on-accent-muted` for its type.
-- **Do** use `.display` for a nameplate, a section heading or a numeral, and
-  set the size on the element.
+- **Do** use the shared typography roles in the hierarchy table.
 - **Do** carry hierarchy with the ink ladder before reaching for size.
 - **Do** reuse the `1 → 2 → 4` episode grid with a `1.5rem` gutter on archive
   pages, so archive, topic and year pages stay one product.
