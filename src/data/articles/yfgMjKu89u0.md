@@ -22,15 +22,15 @@ Pemicu episode November 2025 ini adalah [Vitest 4](https://vitest.dev/blog/vites
 
 Waktu dicoba, demonya tidak langsung mulus. Browser harus diunduh dulu, mode headless masih aktif, lalu [jendelanya muncul sebentar dan tertutup lagi](https://www.youtube.com/watch?v=yfgMjKu89u0&t=5476s) karena tidak dijalankan dalam mode watch. Kalau kamu mencobanya, siapkan tiga hal:
 
-- Pakai provider Playwright atau WebdriverIO [untuk CI](https://vitest.dev/guide/browser/#manual-installation). Provider `preview`, yang fungsinya sempat bikin mereka bingung, cuma untuk [melihat tes di browser yang terlihat](https://vitest.dev/config/browser/preview#differences-with-other-providers) dan tidak mendukung headless.
+- Pakai provider Playwright atau WebdriverIO [untuk CI](https://vitest.dev/guide/browser/#manual-installation). Provider `preview`, yang fungsinya sempat bikin mereka bingung, [menjalankan tes di browser yang terlihat](https://vitest.dev/config/browser/preview#differences-with-other-providers) dan menyimulasikan interaksi. Ia tidak mendukung headless.
 - Matikan `headless` dan jalankan mode watch saat ingin melihat komponennya.
 - Tetap simpan tes end-to-end. Browser Mode [tidak menggantikan Playwright atau Cypress](https://vitest.dev/guide/browser/why#not-a-drop-in-replacement) untuk alur dari awal sampai akhir.
 
-Sejak episode ini tayang, Vitest sudah masuk [versi 5, yang dirilis September 2026](https://vitest.dev/blog/vitest-5). Salah satu tambahannya adalah [Trace View](https://vitest.dev/blog/vitest-5#trace-view) untuk memutar ulang langkah tes yang sudah lewat. Itu menjawab keluhan mereka bahwa [tesnya terlalu cepat untuk dilihat](https://www.youtube.com/watch?v=yfgMjKu89u0&t=5558s).
+Sejak episode ini tayang, Vitest sudah masuk [versi 5, yang dirilis September 2026](https://vitest.dev/blog/vitest-5). Salah satu tambahannya adalah [Trace View](https://vitest.dev/blog/vitest-5#trace-view) untuk melihat lagi interaksi dan assertion satu per satu setelah tes selesai. Ini cocok untuk demo tadi, yang [tesnya terlalu cepat untuk dilihat](https://www.youtube.com/watch?v=yfgMjKu89u0&t=5558s). Set [`browser.traceView`](https://vitest.dev/config/browser/traceview) ke `true` supaya tes yang lolos juga direkam.
 
 ## Snapshot ada di keduanya, begitu juga masalahnya
 
-Snapshot menyimpan hasil render, lalu gagal kalau hasil berikutnya berbeda. Salah satu host akhirnya [meninggalkan cara ini](https://www.youtube.com/watch?v=yfgMjKu89u0&t=2112s). Ia mengubah tombol, rekannya mengubah input teks, dan keduanya dipakai di search bar yang sama. Snapshot mereka konflik, dan waktunya habis untuk membereskan file itu. Bahaya lain adalah [refleks menekan `u`](https://www.youtube.com/watch?v=yfgMjKu89u0&t=2048s) untuk memperbarui semuanya, termasuk perubahan yang salah.
+Snapshot HTML menyimpan hasil render, lalu gagal kalau hasil berikutnya berbeda. Salah satu host akhirnya [meninggalkan cara ini](https://www.youtube.com/watch?v=yfgMjKu89u0&t=2076s) karena terlalu sering membereskan konflik. Contoh sederhananya: kamu mengubah tombol, rekanmu mengubah input teks, lalu keduanya menyentuh snapshot search bar yang sama. Bahaya lain adalah [refleks menekan `u`](https://www.youtube.com/watch?v=yfgMjKu89u0&t=2048s) untuk memperbarui semuanya, termasuk perubahan yang salah.
 
 Saran penggantinya lebih praktis: [snapshot objek hasil fungsi](https://www.youtube.com/watch?v=yfgMjKu89u0&t=2234s), misalnya data API yang sudah diringkas jadi judul, avatar, dan ringkasan untuk sebuah card. Ukurannya kecil, jadi bisa ditulis [inline di file tes](https://vitest.dev/guide/snapshot#inline-snapshots) dan benar-benar dibaca saat review.
 
@@ -42,6 +42,8 @@ Memilih runner tidak menjawab pertanyaan ini, dan justru di sini episode paling 
 
 Contoh nyatanya adalah [toko kacamata yang menjual lensa kontak dengan promo beli 3 gratis 1](https://www.youtube.com/watch?v=yfgMjKu89u0&t=2542s). Mata kiri dan kanan bisa dibeli dengan ukuran berbeda, jadi hitungan promonya gampang salah. Logika seperti ini enak dites sebagai fungsi terpisah, tanpa membuka UI dan mengisi keranjang berkali-kali. Untuk bug, [ubah langkah reproduksinya jadi tes](https://www.youtube.com/watch?v=yfgMjKu89u0&t=2898s) supaya masalah yang sama tidak muncul lagi.
 
-Hati-hati dengan syarat coverage 100%. Di sebuah proyek bantuan warga masa lockdown, aturan itu [menahan perubahan yang harus segera tayang](https://www.youtube.com/watch?v=yfgMjKu89u0&t=3096s). Salah satu host sampai mencoba menyatukan baris yang belum dites dengan baris yang sudah dites. Tetap tidak lolos, dan akhirnya aturannya dilewati dulu.
+Hati-hati dengan syarat coverage 100%. Di sebuah proyek bantuan warga masa lockdown, aturan itu [menahan perubahan yang harus segera tayang](https://www.youtube.com/watch?v=yfgMjKu89u0&t=3096s). Salah satu host sampai mencoba menyatukan baris yang belum dites dengan baris yang sudah dites. Tetap tidak lolos. Seingatnya, aturan itu akhirnya dikesampingkan dulu supaya perubahannya bisa masuk.
+
+Saran mereka, [jangan taruh tes di akhir proyek](https://www.youtube.com/watch?v=yfgMjKu89u0&t=3664s), karena biasanya malah tidak dikerjakan. Sepakati waktunya saat mengerjakan fitur, selagi aturan bisnisnya masih segar. Tulis kasus yang berhasil dan [yang harus gagal](https://www.youtube.com/watch?v=yfgMjKu89u0&t=2478s).
 
 Jadi, untuk proyek baru pakai Vitest dan mulai dari daftar fitur penting tadi. Untuk proyek dengan Jest, tulis dulu tes yang belum ada, lalu pindah kalau percobaan kecilmu menunjukkan untungnya. Setelah itu, lengkapi alur utamanya lewat [Testing dengan Playwright](/episodes/80Cnky1uvyk-testing-dengan-playwright-ngobrolin-web/).
