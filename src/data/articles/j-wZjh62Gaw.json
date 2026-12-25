@@ -1,0 +1,37 @@
+{
+  "heading": "Monorepo vs multirepo, kapan sebaiknya satu repo?",
+  "seoTitle": "Monorepo vs Multirepo: Pilih yang Mana? | Ngobrolin WEB",
+  "metaDescription": "Pilih monorepo jika perubahan sering menyentuh beberapa proyek. Pelajari kapan workspace sudah cukup dan kapan perlu Turborepo atau repo terpisah.",
+  "intro": "Monorepo menyimpan beberapa proyek dalam satu repositori. Pilih cara ini kalau kamu sering mengubah aplikasi dan paket bersama dalam perubahan yang sama. Repo terpisah lebih cocok jika akses ke kode perlu dibatasi per proyek atau aplikasi jarang berubah bersama. Kamu tetap bisa merilis tiap aplikasi sendiri dalam monorepo.",
+  "publishedAt": "2026-12-25T02:49:09Z",
+  "comparison": {
+    "caption": "Monorepo atau multirepo?",
+    "columns": [
+      "Monorepo",
+      "Multirepo"
+    ],
+    "rows": [
+      {
+        "label": "Edit bersama",
+        "values": [
+          "Satu commit bisa mencakup beberapa proyek.",
+          "Koordinasikan perubahan dan versi paket antar repo."
+        ]
+      },
+      {
+        "label": "Akses kode",
+        "values": [
+          "Akses baca mencakup seluruh repo.",
+          "Akses bisa diatur per repo."
+        ]
+      },
+      {
+        "label": "Rilis aplikasi",
+        "values": [
+          "Bisa terpisah sesuai pipeline tiap aplikasi.",
+          "Bisa terpisah sesuai pipeline tiap repo."
+        ]
+      }
+    ]
+  }
+}
