@@ -59,11 +59,16 @@ test('article keeps its transcript on a linked, searchable page with player time
   await page.getByRole('link', { name: 'Baca dan cari transkrip' }).click();
   await expect(page).toHaveURL(`${path}transcript/`);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
-  await page.locator('#transcript-search-input').fill('session');
+  await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition');
+  const search = page.locator('#transcript-search-input');
+  await search.evaluate((input) => input.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await search.fill('session');
   const result = page.locator('[data-transcript-result]').first();
   await expect(result).toBeVisible();
   const timecode = result.locator('[data-seek-time]');
   const time = Number(await timecode.getAttribute('data-seek-time'));
+  await expect(timecode).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-episode-media]')).not.toBeInViewport({ ratio: 0.5 });
   await timecode.click();
   await expect(page.locator('[data-audio-seek]')).toHaveValue(String(Math.floor(time)));
 });
