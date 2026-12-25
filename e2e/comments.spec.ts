@@ -14,7 +14,7 @@ test.describe('Comments Section', () => {
     { colorScheme: 'dark', theme: 'github-dark' },
   ] as const) {
     test(`utterances widget is loaded with the ${colorScheme} theme`, async ({ page }) => {
-      await page.route('https://utteranc.es/**', (route) =>
+      await page.route('https://utteranc.es/client.js', (route) =>
         route.fulfill({
           contentType: 'text/javascript',
           headers: { 'Access-Control-Allow-Origin': '*' },
@@ -34,7 +34,9 @@ test.describe('Comments Section', () => {
       await expect(widget).toHaveAttribute('theme', theme);
 
       await expect(page.locator('#comments-wrapper iframe')).toBeVisible();
-      await expect(page.locator('#comments-fallback')).toBeHidden();
+      const loadingMessage = page.locator('#comments-fallback');
+      await expect(loadingMessage).toHaveCount(1);
+      await expect(loadingMessage).toBeHidden();
     });
   }
 

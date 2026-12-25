@@ -67,8 +67,10 @@ test('article keeps its transcript on a linked, searchable page with player time
   await expect(result).toBeVisible();
   const timecode = result.locator('[data-seek-time]');
   const time = Number(await timecode.getAttribute('data-seek-time'));
+  await timecode.evaluate((button) => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await expect(timecode).toBeInViewport({ ratio: 1 });
   await expect(page.locator('[data-episode-media]')).not.toBeInViewport({ ratio: 0.5 });
   await timecode.click();
   await expect(page.locator('[data-audio-seek]')).toHaveValue(String(Math.floor(time)));
+  await expect(page.getByTestId('pinned-player')).toBeVisible();
 });
