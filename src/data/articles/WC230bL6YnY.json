@@ -1,0 +1,46 @@
+{
+  "heading": "Apa bedanya CSR, SSR, SSG, dan ISR?",
+  "seoTitle": "CSR, SSR, SSG, ISR: Pilih yang Mana? | Ngobrolin WEB",
+  "metaDescription": "Bedakan CSR, SSR, SSG, dan ISR dari kapan HTML dibuat. Ada contoh untuk blog, dashboard, toko online, dan situs berita dengan banyak artikel.",
+  "intro": "Bedanya ada di tempat dan waktu HTML dibuat. CSR membuatnya di browser. SSR membuatnya di server saat halaman diminta. SSG membuatnya sekali saat build. ISR mulai dari halaman statis, lalu memperbarui tiap halaman tanpa build ulang seluruh situs. Kamu tidak harus memilih satu untuk semuanya, karena tiap halaman bisa punya kebutuhan berbeda.",
+  "publishedAt": "2026-12-25T05:57:24Z",
+  "comparison": {
+    "rowHeader": "Metode",
+    "caption": "Kapan HTML dibuat dan cocok untuk apa?",
+    "columns": [
+      "HTML dibuat",
+      "Cocok untuk"
+    ],
+    "rows": [
+      {
+        "label": "CSR",
+        "values": [
+          "Di browser, setelah JavaScript jalan.",
+          "Dashboard internal dan aplikasi interaktif."
+        ]
+      },
+      {
+        "label": "SSR",
+        "values": [
+          "Di server, saat diminta.",
+          "Toko online dan konten yang sering berubah."
+        ]
+      },
+      {
+        "label": "SSG",
+        "values": [
+          "Saat build, sebelum ada yang membuka.",
+          "Blog kecil dan halaman pemasaran."
+        ]
+      },
+      {
+        "label": "ISR",
+        "values": [
+          "Seperti SSG, lalu diperbarui per halaman.",
+          "Banyak artikel yang boleh telat sedikit."
+        ]
+      }
+    ]
+  },
+  "updatedAt": "2026-12-25T06:09:54Z"
+}

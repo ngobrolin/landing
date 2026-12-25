@@ -1,0 +1,52 @@
+{
+  "heading": "Vitest atau Jest, pilih yang mana?",
+  "seoTitle": "Vitest atau Jest: Kapan Perlu Pindah? | Ngobrolin WEB",
+  "metaDescription": "Pilih Vitest untuk proyek Vite baru, bertahan di Jest kalau tesnya sudah stabil. Lihat risiko migrasi, Browser Mode, dan masalah snapshot.",
+  "intro": "Pilih Vitest untuk proyek baru, apalagi kalau aplikasinya memakai Vite, karena tes dan build bisa berbagi konfigurasi. Tetap di Jest kalau tes yang ada sudah stabil atau kamu membuat aplikasi React Native. API keduanya mirip, jadi migrasi bisa dicoba di sebagian tes dulu. Ukur waktunya di CI sebelum memutuskan pindah penuh.",
+  "publishedAt": "2026-12-25T05:57:58Z",
+  "comparison": {
+    "caption": "Vitest atau Jest?",
+    "columns": [
+      "Vitest",
+      "Jest"
+    ],
+    "rows": [
+      {
+        "label": "Proyek Vite",
+        "values": [
+          "Memakai config yang sama.",
+          "Tidak didukung resmi."
+        ]
+      },
+      {
+        "label": "ES Modules",
+        "values": [
+          "Langsung bisa dipakai.",
+          "Masih eksperimental."
+        ]
+      },
+      {
+        "label": "Tes di browser asli",
+        "values": [
+          "Ada lewat Browser Mode.",
+          "Perlu alat lain."
+        ]
+      },
+      {
+        "label": "Tes gambar",
+        "values": [
+          "Ada di Browser Mode.",
+          "Perlu paket tambahan."
+        ]
+      },
+      {
+        "label": "Cocok saat",
+        "values": [
+          "Proyek baru atau berbasis Vite.",
+          "Tes lama stabil atau React Native."
+        ]
+      }
+    ]
+  },
+  "updatedAt": "2026-12-25T06:09:44Z"
+}

@@ -1,0 +1,52 @@
+{
+  "heading": "npm, Yarn, atau pnpm: pilih yang mana?",
+  "seoTitle": "npm, Yarn, atau pnpm: Pilih yang Mana? | Ngobrolin WEB",
+  "metaDescription": "Kapan cukup pakai npm, kapan pindah ke pnpm, dan kapan bertahan di Yarn? Bandingkan ruang disk, keamanan saat install, dan biaya pindah untuk tim.",
+  "intro": "Untuk proyek yang sudah jalan, ikuti lockfile yang ada di repo. Untuk proyek baru, npm sudah cukup kalau kamu mau semua orang bisa mulai begitu Node.js terpasang. Pilih pnpm kalau kamu punya banyak proyek di satu mesin atau mau paket yang lupa dideklarasikan cepat ketahuan. Yarn paling masuk akal kalau tim kamu memang sudah memakainya.",
+  "publishedAt": "2026-12-25T05:57:58Z",
+  "comparison": {
+    "caption": "npm atau pnpm untuk proyek baru?",
+    "columns": [
+      "npm",
+      "pnpm"
+    ],
+    "rows": [
+      {
+        "label": "Mulai",
+        "values": [
+          "Ikut terpasang bersama Node.js.",
+          "Perlu dipasang sendiri."
+        ]
+      },
+      {
+        "label": "Ruang disk",
+        "values": [
+          "Tiap proyek punya salinan paket.",
+          "File paket dibagi dari satu store."
+        ]
+      },
+      {
+        "label": "Paket yang lupa ditulis",
+        "values": [
+          "Kadang tetap bisa diimpor.",
+          "Impornya biasanya gagal."
+        ]
+      },
+      {
+        "label": "Skrip install dependensi",
+        "values": [
+          "npm 12 melewati skrip yang belum disetujui.",
+          "Skrip build perlu izin secara bawaan."
+        ]
+      },
+      {
+        "label": "Cocok saat",
+        "values": [
+          "Kelas, demo, atau tim yang mau setup minimal.",
+          "Banyak proyek atau monorepo."
+        ]
+      }
+    ]
+  },
+  "updatedAt": "2026-12-25T06:09:44Z"
+}

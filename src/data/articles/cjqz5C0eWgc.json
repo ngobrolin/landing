@@ -1,0 +1,52 @@
+{
+  "heading": "Kenapa pakai TypeScript dan kapan tidak perlu?",
+  "seoTitle": "TypeScript: Kapan Perlu, Kapan Tidak? | Ngobrolin WEB",
+  "metaDescription": "TypeScript menangkap salah tipe sebelum kode jalan. Lihat kapan layak dipakai, kapan cukup JSDoc, dan kapan proyek lama lebih baik dibiarkan dulu.",
+  "intro": "Pakai TypeScript supaya salah ketik, data yang mungkin kosong, dan perubahan bentuk data ketahuan sebelum kode sampai ke pengguna. Untuk proyek baru dengan framework modern, langsung pakai saja. Untuk codebase JavaScript lama yang sudah stabil atau demo sekali pakai, belum tentu perlu. Kamu bisa mulai dari JSDoc atau dari fitur baru saja.",
+  "publishedAt": "2026-12-25T05:57:24Z",
+  "comparison": {
+    "caption": "TypeScript atau JavaScript dengan JSDoc?",
+    "columns": [
+      "TypeScript",
+      "JavaScript + JSDoc"
+    ],
+    "rows": [
+      {
+        "label": "Bentuk",
+        "values": [
+          "Tipe jadi bagian dari kode.",
+          "Tipe ditulis di komentar."
+        ]
+      },
+      {
+        "label": "Di browser",
+        "values": [
+          "Perlu diubah jadi JavaScript.",
+          "Bisa langsung jalan."
+        ]
+      },
+      {
+        "label": "Cek tipe",
+        "values": [
+          "Lewat tsc dan editor.",
+          "Perlu diaktifkan dulu."
+        ]
+      },
+      {
+        "label": "Data rumit",
+        "values": [
+          "Lebih enak ditulis.",
+          "Komentarnya cepat rumit."
+        ]
+      },
+      {
+        "label": "Cocok saat",
+        "values": [
+          "Proyek baru atau modul baru.",
+          "Kode warisan yang perlu cepat dipahami."
+        ]
+      }
+    ]
+  },
+  "updatedAt": "2026-12-25T06:09:54Z"
+}

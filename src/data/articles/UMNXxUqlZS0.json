@@ -1,0 +1,45 @@
+{
+  "heading": "Apa bedanya otentikasi dan otorisasi?",
+  "seoTitle": "Otentikasi vs Otorisasi: Apa Bedanya? | Ngobrolin WEB",
+  "metaDescription": "Otentikasi memeriksa siapa kamu, otorisasi memeriksa kamu boleh apa. Lihat contoh RBAC, ACL, ABAC, dan ReBAC, plus cara memilih modelnya.",
+  "intro": "Otentikasi memastikan siapa kamu. Otorisasi menentukan apa yang boleh kamu lakukan setelah identitasmu diketahui. Bob bisa berhasil login, tapi tetap ditolak saat mengedit dokumen Alice karena izinnya cuma melihat. Untuk mengatur izinnya, mulai dari role kalau aturannya sama untuk satu kelompok. Pakai atribut kalau tergantung kondisi, dan relasi kalau tiap dokumen punya daftar aksesnya sendiri.",
+  "publishedAt": "2026-12-25T05:57:24Z",
+  "comparison": {
+    "caption": "Otentikasi atau otorisasi?",
+    "columns": [
+      "Otentikasi",
+      "Otorisasi"
+    ],
+    "rows": [
+      {
+        "label": "Pertanyaan",
+        "values": [
+          "Siapa kamu, dan benarkah itu kamu?",
+          "Kamu boleh melakukan apa?"
+        ]
+      },
+      {
+        "label": "Contoh",
+        "values": [
+          "Login dengan password.",
+          "Cek izin edit dokumen."
+        ]
+      },
+      {
+        "label": "Kapan",
+        "values": [
+          "Saat identitas perlu dibuktikan.",
+          "Di setiap request ke data yang dilindungi."
+        ]
+      },
+      {
+        "label": "Kalau gagal",
+        "values": [
+          "401: kredensial tidak ada atau tidak valid.",
+          "403: server menolak aksesnya."
+        ]
+      }
+    ]
+  },
+  "updatedAt": "2026-12-25T06:09:54Z"
+}
