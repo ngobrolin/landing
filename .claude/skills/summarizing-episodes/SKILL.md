@@ -171,10 +171,7 @@ the summary and transcript `generatedAt`, and the summary's `updatedAt`
 (`src/lib/episode-lastmod.ts`). A new summary moves the date with `generatedAt`.
 Stamp substantive summary edits even if the page has an article, since the exports still use the summary.
 
-An article pairs `src/data/articles/<videoId>.md` with metadata in `<videoId>.json`
-in the same directory. For that page, `lastmod` uses only the episode publish date and the
-article's `publishedAt` and `updatedAt`. The editor sets article `updatedAt` to the
-actual edit time in UTC for a substantive article edit. The summary stamp script only edits summaries.
+For the article files and their dates, see "The file pair" in the `writing-episode-articles` skill.
 
 Stamp after an edit a reader or a search result would see:
 
