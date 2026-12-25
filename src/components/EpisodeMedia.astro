@@ -356,12 +356,16 @@ const total = audio ? formatClock(audio.duration) : "";
     let duration = Number(seek.max) || 0;
     let scrubbing = false;
     let tracked = false;
-    // The bar shows only for playback it started, and only while the player itself is off screen.
     let pinned = false;
-    let playerInView = true;
+    let playButtonInView = false;
 
     function renderBar() {
-      bar.hidden = !(pinned && !playerInView);
+      const hide = playButtonInView || (!pinned && audio.paused);
+      const hadFocus = bar.contains(document.activeElement);
+      bar.hidden = hide;
+      if (!hide || !hadFocus) return;
+      const successor = audioPanel.hidden ? toggle.querySelector('[aria-pressed="true"]') : playButton;
+      successor.focus({ preventScroll: true });
     }
 
     function clock(seconds) {
@@ -474,6 +478,7 @@ const total = audio ? formatClock(audio.duration) : "";
     });
 
     barPlay.addEventListener("click", () => {
+      pinned = true;
       if (audio.paused) play();
       else audio.pause();
     });
@@ -481,14 +486,14 @@ const total = audio ? formatClock(audio.duration) : "";
       root.scrollIntoView({ block: "start" });
     });
     if ("IntersectionObserver" in window) {
-      // Half, to match the rule the transcript uses to choose the bar.
+      const fullyVisible = 0.99;
       new IntersectionObserver(
         (entries) => {
-          playerInView = entries[entries.length - 1].intersectionRatio >= 0.5;
+          playButtonInView = entries[entries.length - 1].intersectionRatio >= fullyVisible;
           renderBar();
         },
-        { threshold: [0, 0.5] },
-      ).observe(root);
+        { threshold: fullyVisible },
+      ).observe(playButton);
     }
 
     rateButtons.forEach((button) => {
@@ -526,6 +531,7 @@ const total = audio ? formatClock(audio.duration) : "";
       }
     });
     audio.addEventListener("play", () => {
+      renderBar();
       renderPlayState(audio.readyState >= 3 ? "playing" : "loading");
       if (!tracked) {
         tracked = true;
@@ -537,7 +543,10 @@ const total = audio ? formatClock(audio.duration) : "";
     });
     audio.addEventListener("playing", () => renderPlayState("playing"));
     audio.addEventListener("waiting", () => { if (!audio.paused) renderPlayState("loading"); });
-    audio.addEventListener("pause", () => renderPlayState("paused"));
+    audio.addEventListener("pause", () => {
+      renderPlayState("paused");
+      renderBar();
+    });
     audio.addEventListener("ended", () => renderPlayState("paused"));
 
     // A failed load hands the reader back to the video without touching the
@@ -551,7 +560,7 @@ const total = audio ? formatClock(audio.duration) : "";
         say("failed");
       }
       // The notice sits at the player; a reader the bar kept far below would never see it.
-      if (pinned) {
+      if (pinned || !bar.hidden) {
         pinned = false;
         renderBar();
         root.scrollIntoView({ block: "start" });
@@ -570,7 +579,6 @@ const total = audio ? formatClock(audio.duration) : "";
       seekTo(seconds);
       play();
       pinned = true;
-      playerInView = false;
       renderBar();
     });
 

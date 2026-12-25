@@ -271,6 +271,48 @@ test.describe('Audio-only mode', () => {
     await expect(bar).toBeHidden();
   });
 
+  test('a short screen always shows a pause button while a timecode plays', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await stubAudio(page);
+    await page.goto(pathOf(withAudio!));
+
+    await (await earlyStamp(page)).click();
+    await expect.poll(async () => (await audioState(page)).paused).toBe(false);
+
+    const media = page.locator('[data-episode-media]');
+    const playerPause = page.getByTestId('audio-player').getByRole('button', { name: 'Jeda audio' });
+    const bar = page.getByTestId('pinned-player');
+    await media.evaluate((el) => {
+      const { top, height } = el.getBoundingClientRect();
+      window.scrollBy({ top: top + height * 0.55 - window.innerHeight, behavior: 'instant' });
+    });
+    await expect(media).toBeInViewport({ ratio: 0.5 });
+    await expect(playerPause).not.toBeInViewport();
+    await expect(bar.getByRole('button', { name: 'Jeda audio' })).toBeInViewport({ ratio: 1 });
+
+    await bar.getByRole('button', { name: 'Ke pemutar' }).press('Enter');
+    await expect(playerPause).toBeInViewport({ ratio: 1 });
+    await expect(bar).toBeHidden();
+    await expect(playerPause).toBeFocused();
+  });
+
+  test('audio started in the player keeps a pause button after scrolling away', async ({ page }) => {
+    await stubAudio(page);
+    await page.goto(pathOf(withAudio!));
+    await modeToggle(page).getByRole('button', { name: 'Audio saja' }).click();
+    const player = page.getByTestId('audio-player');
+    await player.getByRole('button', { name: 'Putar audio' }).click();
+    await expect(player.getByRole('button', { name: 'Jeda audio' })).toBeVisible();
+
+    const bar = page.getByTestId('pinned-player');
+    await expect(bar).toBeHidden();
+    await earlyStamp(page);
+    await expect(player).not.toBeInViewport();
+    await bar.getByRole('button', { name: 'Jeda audio' }).click();
+    await expect.poll(async () => (await audioState(page)).paused).toBe(true);
+    await expect(bar.getByRole('button', { name: 'Putar audio' })).toBeVisible();
+  });
+
   test('a failed load from the pinned bar brings the reader back to the notice', async ({ page }) => {
     await stubAudio(page, 'fail');
     await page.goto(pathOf(withAudio!));
