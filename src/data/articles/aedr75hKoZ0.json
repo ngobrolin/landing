@@ -21,7 +21,7 @@
       {
         "label": "Jalur",
         "values": [
-          "Mulai dari HTTP, lalu ganti protokol.",
+          "Handshake lewat HTTP, lalu koneksi dipakai untuk bertukar pesan.",
           "Satu respons HTTP yang tetap terbuka."
         ]
       },
@@ -48,5 +48,5 @@
       }
     ]
   },
-  "updatedAt": "2026-12-25T06:13:05Z"
+  "updatedAt": "2026-12-25T06:20:36Z"
 }
