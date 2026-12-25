@@ -41,7 +41,7 @@
         ]
       },
       {
-        "label": "Formal verification",
+        "label": "Formal",
         "values": [
           "Bukti matematis bahwa aturan terpenuhi.",
           "Bagian kecil yang sangat kritis."
