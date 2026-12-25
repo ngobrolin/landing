@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { EpisodeArticle } from '../src/lib/episode-articles';
+import { stubAudio } from './helpers/audio';
 
-const episodes: { videoId: string; slug: string }[] =
+const episodes: { videoId: string; slug: string; audioDuration?: number }[] =
   JSON.parse(readFileSync('src/data/episodes.json', 'utf8'));
 const article: EpisodeArticle =
   JSON.parse(readFileSync('src/data/articles/3C-psD7dx9w.json', 'utf8'));
 
-const path = `/episodes/${episodes.find(({ videoId }) => videoId === '3C-psD7dx9w')!.slug}/`;
+const episode = episodes.find(({ videoId }) => videoId === '3C-psD7dx9w')!;
+const path = `/episodes/${episode.slug}/`;
 
 test('article keeps its transcript on a linked, searchable page with player timecodes', async ({ page, request }) => {
   const initial = await request.get(path);
@@ -43,6 +45,7 @@ test('article keeps its transcript on a linked, searchable page with player time
   expect(legacyEntry).toContain(legacySummary.brief);
   expect(legacyEntry).toContain('Key points:');
 
+  await stubAudio(page, 'ok', episode.audioDuration);
   await page.goto(path);
   await expect(page.getByRole('heading', { level: 1, name: article.heading })).toBeVisible();
   await expect(page).toHaveTitle(article.seoTitle);
