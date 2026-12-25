@@ -35,9 +35,9 @@ const slugs = new Map(episodes.map((episode) => [episode.videoId, resolveSlug(ep
 const articleIds = [...new Set(readdirSync(ARTICLES_DIR).map((file) => parse(file).name))];
 const episodeRoutes = new Set([
   '',
-  ...episodes.map(({ publishedAt }) => publishedAt.slice(0, 4)),
-  ...[...slugs.values()].flatMap((slug) => [slug, `${slug}.md`]),
-  ...articleIds.map((videoId) => `${slugs.get(videoId)}/transcript`),
+  ...episodes.map(({ publishedAt }) => `/${publishedAt.slice(0, 4)}`),
+  ...[...slugs.values()].flatMap((slug) => [`/${slug}`, `/${slug}.md`]),
+  ...articleIds.map((videoId) => `/${slugs.get(videoId)}/transcript`),
 ]);
 
 const withoutCode = (markdown: string) => markdown.replace(/^```[^]*?^```/gm, ' ');
@@ -89,11 +89,11 @@ function findTimestampProblems(videoId: string, body: string, cues: Cue[]): stri
 }
 
 function findEpisodeLinkProblems(videoId: string, body: string): string[] {
-  const routes = [...body.matchAll(/\]\((?:https:\/\/ngobrol\.in)?\/episodes(?:\/([^)\s#?]*))?/g)]
-    .map(([, route = '']) => route.replace(/(?<!\.md)\/$/, ''));
-  const otherSlugs = new Set([...slugs].filter(([id]) => id !== videoId).map(([, slug]) => slug));
+  const routes = [...body.matchAll(/\]\((?:https:\/\/ngobrol\.in)?\/episodes([^)\s#?]*)/g)]
+    .map(([, route]) => route.replace(/(?<!\.md)\/$/, ''));
+  const otherSlugs = new Set([...slugs].filter(([id]) => id !== videoId).map(([, slug]) => `/${slug}`));
   return [
-    ...routes.filter((route) => !episodeRoutes.has(route)).map((route) => `/episodes/${route} is not a page on this site`),
+    ...routes.filter((route) => !episodeRoutes.has(route)).map((route) => `/episodes${route} is not a page on this site`),
     ...(routes.some((route) => otherSlugs.has(route)) ? [] : ['links to no other episode']),
   ];
 }
@@ -111,7 +111,8 @@ function findArticleProblems(videoId: string, { metadata, body }: ArticleFiles, 
     ...findComparisonProblems(comparison),
     ...(/[\u2013\u2014]/.test(JSON.stringify(metadata) + body) ? ['contains an en or em dash'] : []),
     ...findTimestampProblems(videoId, body, cues),
-    ...findEpisodeLinkProblems(videoId, body),
+    ...findEpisodeLinkProblems(videoId, withoutCode(body)),
+    ...(/^ {0,3}\[[^\]]+\]:|\]\(\s*</m.test(withoutCode(body)) ? ['has a link not written as [text](url)'] : []),
     ...findRangeProblems('intro words', countWords(String(intro ?? '')), INTRO_WORDS),
     ...findRangeProblems('body words', countWords(body), BODY_WORDS),
     ...findRangeProblems('## headings', withoutCode(body).match(/^## /gm)?.length ?? 0, SECTIONS),
@@ -186,6 +187,14 @@ describe('article contract', () => {
     ['an unknown slug', withText('[x](/episodes/tidak-ada/)'), 'not a page'],
     ['an unknown page under a real slug', withText(`[x](/episodes/${otherSlug}/tidak-ada/)`), 'not a page'],
     ['a link only to itself', { metadata, body: body.replace(otherSlug, slug) }, 'links to no other episode'],
+    [
+      'a link to another episode only inside code',
+      { metadata, body: `${body.replace(otherSlug, slug)}\n\n\`\`\`md\n[x](/episodes/${otherSlug}/)\n\`\`\`` },
+      'links to no other episode',
+    ],
+    ['a reference-style link', withText(`[x][y]\n\n[y]: /episodes/${otherSlug}/`), 'not written as [text](url)'],
+    ['an angle-bracket link', withText(`[x](</episodes/${otherSlug}/>)`), 'not written as [text](url)'],
+    ['a path that only starts like /episodes', withText('[x](/episodes-typo/)'), '/episodes-typo is not a page'],
     ['a short intro', withMetadata({ intro: 'Pendek.' }), 'intro words: 1,'],
     ['a short body', { metadata, body: '## Satu\n\n## Dua\n\n## Tiga' }, 'body words: 3,'],
     ['two sections', { metadata, body: body.replace('## Tiga', 'Tiga') }, '## headings: 2,'],
