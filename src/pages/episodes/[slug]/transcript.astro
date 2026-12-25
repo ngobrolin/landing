@@ -33,7 +33,7 @@ const thumbnail = await getImage({
   <div class="container mx-auto px-4 pt-8 pb-8 md:pb-12">
     <div class="max-w-4xl mx-auto">
       <a class="text-accent-text underline" href={`/episodes/${episode.slug}/`}>Kembali ke artikel</a>
-      <h1 class="display text-2xl md:text-3xl text-ink mt-4 mb-6">{title}</h1>
+      <h1 class="type-page text-ink mt-4 mb-6">{title}</h1>
       <EpisodeMedia episode={episode} displayTitle={displayTitle} thumbnail={thumbnail.src} />
       <div class="mt-10">
         <Transcript videoId={episode.videoId} />

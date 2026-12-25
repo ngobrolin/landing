@@ -21,8 +21,8 @@ const formattedDate = new Intl.DateTimeFormat("id-ID", {
 }).format(new Date(date));
 ---
 
-<div class="episode-copy" data-episode-article={videoId}>
-  <p class="byline">Ngobrolin WEB · <time datetime={date}>{formattedDate}</time></p>
+<div class="episode-copy type-reading text-ink-body" data-episode-article={videoId}>
+  <p class="type-meta text-ink-muted">Ngobrolin WEB · <time datetime={date}>{formattedDate}</time></p>
   <Content />
   {transcriptUrl && <p><a href={transcriptUrl}>Baca dan cari transkrip</a></p>}
 </div>
@@ -62,24 +62,9 @@ const formattedDate = new Intl.DateTimeFormat("id-ID", {
 </script>
 
 <style is:inline>
-  .episode-copy {
-    max-width: 68ch;
-    color: var(--color-ink-body);
-    font-size: 1.0625rem;
-    line-height: 1.65;
-  }
-
-  .episode-copy .byline {
-    color: var(--color-ink-muted);
-    font-size: 0.875rem;
-  }
-
   .episode-copy h2 {
     margin-block: 2rem 0.65rem;
     color: var(--color-ink);
-    font-size: 1.5rem;
-    font-weight: 700;
-    line-height: 1.2;
   }
 
   .episode-copy p + p,

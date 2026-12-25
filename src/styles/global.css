@@ -364,6 +364,7 @@ body,
 }
 
 .type-section,
+.episode-copy h2,
 .type-figure {
   font-size: 1.5rem;
   font-weight: 700;
@@ -425,6 +426,7 @@ body,
   }
 
   .type-section,
+  .episode-copy h2,
   .type-figure {
     font-size: 1.75rem;
   }
