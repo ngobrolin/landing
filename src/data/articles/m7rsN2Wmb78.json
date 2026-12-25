@@ -1,0 +1,44 @@
+{
+  "heading": "Bagaimana cara kerja cache di web?",
+  "seoTitle": "Cara Kerja Cache Web: Browser, CDN, Redis | Ngobrolin WEB",
+  "metaDescription": "Cache menyimpan salinan di browser, CDN, dan server. Pelajari cara menentukan umurnya, membersihkannya, dan mencegah server tumbang saat cache kosong.",
+  "intro": "Cache menyimpan salinan respons atau hasil perhitungan supaya permintaan berikutnya tidak mengulang kerja yang sama. Di web, salinan itu bisa ada di browser, CDN, dan server, masing-masing dengan umur sendiri. Sebelum memasangnya, tentukan apa yang boleh disimpan, berapa lama datanya boleh basi, dan siapa yang harus memperbaruinya.",
+  "publishedAt": "2026-12-25T05:58:06Z",
+  "comparison": {
+    "caption": "Di mana cache disimpan?",
+    "columns": [
+      "Isinya",
+      "Cara memperbarui"
+    ],
+    "rows": [
+      {
+        "label": "Browser",
+        "values": [
+          "Respons untuk satu pengguna.",
+          "Tunggu umurnya habis atau ganti URL."
+        ]
+      },
+      {
+        "label": "CDN",
+        "values": [
+          "Respons yang boleh dibagi.",
+          "Atur umur atau hapus lewat CDN."
+        ]
+      },
+      {
+        "label": "Redis",
+        "values": [
+          "Hasil query atau session.",
+          "Hapus key saat data berubah."
+        ]
+      },
+      {
+        "label": "OPcache",
+        "values": [
+          "Bytecode PHP.",
+          "Cek perubahan file atau reset."
+        ]
+      }
+    ]
+  }
+}

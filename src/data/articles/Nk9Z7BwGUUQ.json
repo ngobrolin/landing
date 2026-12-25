@@ -1,0 +1,7 @@
+{
+  "heading": "Kenapa muncul error CORS dan bagaimana mengatasinya?",
+  "seoTitle": "Error CORS: Penyebab dan Cara Mengatasinya | Ngobrolin WEB",
+  "metaDescription": "Kenapa API jalan di Postman tapi kena error CORS di browser? Lihat header yang perlu dikirim server, cara menangani OPTIONS, dan kapan perlu proxy.",
+  "intro": "Error CORS muncul saat JavaScript mau membaca respons dari origin lain, tapi server tidak memberi izin yang cocok. Kalau API itu milikmu, kirim header Access-Control-Allow-Origin dari server dengan origin frontend kamu. Kalau API-nya milik orang lain, panggil dari backend. Menambahkan header itu di request browser tidak menyelesaikan masalah.",
+  "publishedAt": "2026-12-25T05:58:06Z"
+}

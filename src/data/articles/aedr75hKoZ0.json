@@ -1,0 +1,51 @@
+{
+  "heading": "Apa itu WebSocket dan kapan perlu dipakai?",
+  "seoTitle": "WebSocket vs SSE: Kapan Perlu Dipakai? | Ngobrolin WEB",
+  "metaDescription": "WebSocket cocok saat browser dan server sama-sama sering mengirim data. Lihat kapan SSE atau polling cukup, dan apa yang perlu disiapkan di server.",
+  "intro": "WebSocket membuka satu koneksi yang tetap hidup, jadi browser dan server bisa saling mengirim pesan kapan saja. Pakai untuk chat, game, atau aplikasi kolaborasi yang datanya sering mengalir dua arah. Kalau cuma server yang mengirim kabar, Server-Sent Events biasanya lebih sederhana. Untuk kabar yang boleh telat beberapa detik, polling sudah cukup.",
+  "publishedAt": "2026-12-25T05:58:06Z",
+  "comparison": {
+    "caption": "WebSocket atau Server-Sent Events?",
+    "columns": [
+      "WebSocket",
+      "SSE"
+    ],
+    "rows": [
+      {
+        "label": "Arah",
+        "values": [
+          "Dua arah.",
+          "Server ke browser."
+        ]
+      },
+      {
+        "label": "Jalur",
+        "values": [
+          "Mulai dari HTTP, lalu ganti protokol.",
+          "Satu respons HTTP yang tetap terbuka."
+        ]
+      },
+      {
+        "label": "Data",
+        "values": [
+          "Teks atau biner.",
+          "Teks UTF-8."
+        ]
+      },
+      {
+        "label": "Saat putus",
+        "values": [
+          "Kamu yang mengatur sambung ulang.",
+          "Browser mencoba lagi."
+        ]
+      },
+      {
+        "label": "Cocok saat",
+        "values": [
+          "Chat dan game.",
+          "Skor dan notifikasi."
+        ]
+      }
+    ]
+  }
+}

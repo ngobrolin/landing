@@ -1,0 +1,7 @@
+{
+  "heading": "Apa itu HTTP dan apa bedanya HTTP/1.1, HTTP/2, dan HTTP/3?",
+  "seoTitle": "HTTP/1.1, HTTP/2, HTTP/3: Apa Bedanya? | Ngobrolin WEB",
+  "metaDescription": "Apa itu HTTP, apa yang berubah di HTTP/2 dan HTTP/3, dan bagaimana mengecek versi yang dipakai situsmu? Ada juga cerita domain .dev yang memaksa HTTPS.",
+  "intro": "HTTP adalah aturan yang dipakai browser dan server untuk bertukar permintaan dan jawaban. Di HTTP/1.1, jawaban dalam satu koneksi harus datang berurutan. HTTP/2 menjalankan banyak request sekaligus lewat satu koneksi TCP. HTTP/3 melakukan hal serupa lewat QUIC di atas UDP, jadi satu paket yang hilang tidak menahan semua file. Method, header, dan status code tetap punya arti yang sama.",
+  "publishedAt": "2026-12-25T05:58:06Z"
+}
