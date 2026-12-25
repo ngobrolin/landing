@@ -20,8 +20,12 @@ test('article keeps its transcript on a linked, searchable page with player time
   await expect(page.getByTestId('episode-key-points')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Kapan session lebih masuk akal?' })).toBeVisible();
 
-  await page.getByRole('link', { name: '31:06' }).click();
-  await expect(page.locator('[data-audio-seek]')).toHaveValue('1866');
+  const table = page.getByRole('table', { name: 'JWT atau session di server?' });
+  await expect(table.getByRole('columnheader', { name: 'JWT bertanda tangan' })).toBeVisible();
+  await expect(table.getByRole('rowheader')).toHaveCount(5);
+
+  await page.getByRole('link', { name: '1:08:40' }).click();
+  await expect(page.locator('[data-audio-seek]')).toHaveValue('4120');
 
   await page.getByRole('link', { name: 'Baca dan cari transkrip' }).click();
   await expect(page).toHaveURL(`${path}transcript/`);

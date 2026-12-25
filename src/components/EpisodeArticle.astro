@@ -82,8 +82,19 @@ const formattedDate = new Intl.DateTimeFormat("id-ID", {
     line-height: 1.2;
   }
 
-  .episode-copy p + p {
+  .episode-copy p + p,
+  .episode-copy ul + p {
     margin-block-start: 1em;
+  }
+
+  .episode-copy ul {
+    margin-block-start: 0.75em;
+    padding-inline-start: 1.25em;
+    list-style: disc;
+  }
+
+  .episode-copy li + li {
+    margin-block-start: 0.5em;
   }
 
   .episode-copy a {

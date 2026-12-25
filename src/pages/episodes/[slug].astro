@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import EpisodeMedia from "../../components/EpisodeMedia.astro";
+import EpisodeComparison from "../../components/EpisodeComparison.astro";
 import EpisodeArticle from "../../components/EpisodeArticle.astro";
 import { getEpisodeArticle, transcriptPath } from "../../lib/episode-articles";
 import Transcript from "../../components/Transcript.astro";
@@ -162,7 +163,7 @@ const shortDate = (iso: string) =>
                     <p class="max-w-[44rem] text-xl leading-snug text-ink mb-6" data-testid="episode-deck">
                         {deck}
                     </p>
-                )}
+                )}{article?.comparison && <EpisodeComparison comparison={article.comparison} />}
 
                 <!-- EpisodeMedia sets the Video / Audio saja toggle on this row, so the meta line costs no extra height. -->
                 <EpisodeMedia

@@ -1,3 +1,9 @@
+export interface EpisodeComparison {
+  caption: string;
+  columns: [string, string];
+  rows: { label: string; values: [string, string] }[];
+}
+
 export interface EpisodeArticle {
   heading: string;
   seoTitle: string;
@@ -5,6 +11,7 @@ export interface EpisodeArticle {
   intro: string;
   publishedAt: string;
   updatedAt?: string;
+  comparison?: EpisodeComparison;
 }
 
 const metadata = import.meta.glob<EpisodeArticle>('../data/articles/*.json', {
