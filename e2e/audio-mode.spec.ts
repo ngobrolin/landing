@@ -17,16 +17,19 @@ interface RawEpisode {
 const EPISODES: RawEpisode[] = JSON.parse(
   readFileSync(join(process.cwd(), 'src/data/episodes.json'), 'utf-8')
 );
-const TRANSCRIPT_IDS = new Set(
-  readdirSync(join(process.cwd(), 'src/data/transcripts'))
-    .filter((f) => f.endsWith('.json'))
-    .map((f) => f.replace(/\.json$/, ''))
-);
+const jsonIds = (folder: string) =>
+  new Set(
+    readdirSync(join(process.cwd(), 'src/data', folder))
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => f.replace(/\.json$/, ''))
+  );
+const TRANSCRIPT_IDS = jsonIds('transcripts');
+const ARTICLE_IDS = jsonIds('articles');
 
 const hasAudio = (ep: RawEpisode) => !!(ep.audioUrl && ep.audioDuration && ep.audioFileSize);
 const pathOf = (ep: RawEpisode) => `/episodes/${resolveSlug(ep)}`;
 
-const withAudio = EPISODES.find((ep) => hasAudio(ep) && TRANSCRIPT_IDS.has(ep.videoId));
+const withAudio = EPISODES.find((ep) => hasAudio(ep) && TRANSCRIPT_IDS.has(ep.videoId) && !ARTICLE_IDS.has(ep.videoId));
 const withoutAudio = EPISODES.find((ep) => !hasAudio(ep));
 
 const MODE_KEY = 'ngobrolin:media-mode';
@@ -58,7 +61,7 @@ async function audioState(page: Page) {
 
 test.describe('Audio-only mode', () => {
   test.beforeAll(() => {
-    expect(withAudio, 'an episode with audio and a transcript').toBeTruthy();
+    expect(withAudio, 'an episode with audio, a transcript and no article').toBeTruthy();
   });
 
   test.beforeEach(async ({ page }) => {

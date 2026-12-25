@@ -1,0 +1,53 @@
+{
+  "heading": "Bagaimana cara menguji kode buatan AI?",
+  "seoTitle": "Cara Menguji Kode Buatan AI Sebelum Merge | Ngobrolin WEB",
+  "metaDescription": "Ribuan tes buatan AI belum tentu menangkap bug. Tulis aturannya dulu, cari kasus tak terduga, dan cek apakah tesnya bisa gagal sebelum kamu merge.",
+  "intro": "Tulis dulu aturan yang harus dipenuhi fiturnya, minta AI membuat tes dari aturan itu, lalu pastikan tesnya gagal saat kodenya salah. Jangan menilai dari jumlah tes atau coverage. Untuk logika penting seperti harga dan izin akses, tambahkan property-based testing. Sebelum merge, jalankan semua tes di CI dan baca sendiri bagian yang paling berisiko.",
+  "publishedAt": "2026-12-25T14:35:32Z",
+  "updatedAt": "2026-12-25T14:48:23Z",
+  "comparison": {
+    "rowHeader": "Jenis tes",
+    "caption": "Tes mana untuk masalah apa?",
+    "columns": [
+      "Yang diperiksa",
+      "Pakai untuk"
+    ],
+    "rows": [
+      {
+        "label": "Unit dan E2E",
+        "values": [
+          "Contoh yang kamu tentukan.",
+          "Aturan bisnis dan alur utama."
+        ]
+      },
+      {
+        "label": "Property-based",
+        "values": [
+          "Aturan yang berlaku untuk banyak input.",
+          "Harga, tanggal, dan pengurutan."
+        ]
+      },
+      {
+        "label": "Fuzz",
+        "values": [
+          "Reaksi terhadap input acak atau rusak.",
+          "Parser, upload, dan API."
+        ]
+      },
+      {
+        "label": "Mutation",
+        "values": [
+          "Apakah tes gagal saat kode dirusak.",
+          "Menilai tes buatan AI."
+        ]
+      },
+      {
+        "label": "Formal",
+        "values": [
+          "Bukti matematis bahwa aturan terpenuhi.",
+          "Bagian kecil yang sangat kritis."
+        ]
+      }
+    ]
+  }
+}
