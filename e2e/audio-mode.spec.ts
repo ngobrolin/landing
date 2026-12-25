@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { resolveSlug } from '../src/lib/slug';
@@ -241,6 +241,15 @@ test.describe('Audio-only mode', () => {
     const seconds = Number(await stamp.getAttribute('data-seek-time'));
     const top = async () => Math.round((await stamp.boundingBox())!.y);
     const before = await top();
+    await stamp.evaluate((el) => {
+      const start = el.getBoundingClientRect().top;
+      const track = () => {
+        const drift = Math.abs(el.getBoundingClientRect().top - start);
+        document.body.dataset.maxDrift = String(Math.max(drift, Number(document.body.dataset.maxDrift ?? 0)));
+        requestAnimationFrame(track);
+      };
+      track();
+    });
     await stamp.click();
 
     const bar = page.getByTestId('pinned-player');
@@ -251,6 +260,7 @@ test.describe('Audio-only mode', () => {
     // The player above changes height when audio takes over; the line the reader clicked must not move.
     await expect.poll(top).toBeGreaterThanOrEqual(before - 2);
     expect(await top()).toBeLessThanOrEqual(before + 2);
+    expect(Number(await page.locator('body').getAttribute('data-max-drift'))).toBeLessThanOrEqual(2);
     // Audio took over for this visit; the reader never chose it.
     expect(await page.evaluate((key) => window.localStorage.getItem(key), MODE_KEY)).toBeNull();
 
@@ -324,34 +334,65 @@ test.describe('Audio-only mode', () => {
     await earlyStamp(page);
     const bar = page.getByTestId('pinned-player');
     await expect(bar).toBeVisible();
-    const isClearOfBar = (target: Locator) => async () => {
-      const [link, cover] = await Promise.all([target.boundingBox(), bar.boundingBox()]);
-      return link!.y >= cover!.y + cover!.height || link!.y + link!.height <= cover!.y;
-    };
 
     const stamps = page.locator('#transcript-details .timestamp-seek-btn');
     const next = stamps.nth(6);
+    const gapAboveBar = async () => {
+      const [link, cover] = await Promise.all([next.boundingBox(), bar.boundingBox()]);
+      return cover!.y - (link!.y + link!.height);
+    };
     await next.evaluate((el) => {
-      window.scrollBy({ top: el.getBoundingClientRect().top - 6, behavior: 'instant' });
+      window.scrollBy({ top: el.getBoundingClientRect().bottom + 6 - window.innerHeight, behavior: 'instant' });
     });
-    await expect.poll(isClearOfBar(next)).toBe(false);
+    await expect.poll(gapAboveBar).toBeLessThan(0);
     await stamps.nth(5).evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
     await page.keyboard.press('Tab');
     await expect(next).toBeFocused();
-    await expect.poll(isClearOfBar(next)).toBe(true);
+    await expect.poll(gapAboveBar).toBeGreaterThanOrEqual(0);
+  });
 
+  test('the header and scroll buttons stay clickable while the pinned bar shows', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await playInPlayer(page);
+    await earlyStamp(page);
+    const bar = page.getByTestId('pinned-player');
+    await expect(bar).toBeVisible();
+
+    await page.getByRole('button', { name: 'Ke bawah halaman' }).click({ trial: true });
+    await page.getByRole('button', { name: 'Ke atas halaman' }).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(bar).toBeVisible();
+    await page.getByRole('banner').getByRole('link', { name: 'Ngobrolin WEB' }).click();
+    await expect(page).toHaveURL('/');
+  });
+
+  test('every footer control scrolls clear of the pinned bar', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await playInPlayer(page);
+    await earlyStamp(page);
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await page.getByRole('link', { name: 'Lompat ke konten utama' }).focus();
     await page.keyboard.press('Tab');
-    const home = page.getByRole('banner').getByRole('link', { name: 'Ngobrolin WEB' });
-    await expect(home).toBeFocused();
-    await expect(bar.getByRole('button', { name: 'Jeda audio' })).toBeInViewport({ ratio: 1 });
-    await expect.poll(isClearOfBar(home)).toBe(true);
+
+    const controls = page.getByRole('contentinfo').locator('a, button');
+    await expect(controls).toHaveCount(6);
+    const covered = () =>
+      controls.evaluateAll((elements) => {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        return elements
+          .filter((el) => {
+            const { left, right, top, bottom } = el.getBoundingClientRect();
+            return [top + 1, bottom - 1].some((y) => !el.contains(document.elementFromPoint((left + right) / 2, y)));
+          })
+          .map((el) => el.textContent!.trim());
+      });
+    await expect.poll(covered).toEqual([]);
+    await expect(page.getByTestId('pinned-player')).toBeVisible();
   });
 
-  test('a pause from outside the page leaves focus in the pinned bar', async ({ page }) => {
+  test('the pinned bar outlasts an outside pause only while it holds focus', async ({ page }) => {
     await playInPlayer(page);
-    await earlyStamp(page);
+    const stamp = await earlyStamp(page);
     const bar = page.getByTestId('pinned-player');
     const showPlayer = bar.getByRole('button', { name: 'Ke pemutar' });
     await showPlayer.focus();
@@ -361,6 +402,14 @@ test.describe('Audio-only mode', () => {
     await expect(showPlayer).toBeInViewport({ ratio: 1 });
     await expect(showPlayer).toBeFocused();
     await expect(bar.getByRole('button', { name: 'Putar audio' })).toBeVisible();
+
+    await page.keyboard.press('Shift+Tab');
+    await expect(bar.getByRole('button', { name: 'Putar audio' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(showPlayer).toBeFocused();
+    await stamp.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
+    await expect(bar).toBeHidden();
+    await expect(stamp).toBeFocused();
   });
 
   test('the pinned bar takes over as soon as any part of the pause button is clipped', async ({ page }) => {

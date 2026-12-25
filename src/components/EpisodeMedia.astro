@@ -261,7 +261,7 @@ const total = audio ? formatClock(audio.duration) : "";
     {
         audio && (
             <div
-                class="fixed inset-x-0 top-0 z-50 bg-ink text-surface shadow-lg"
+                class="fixed inset-x-0 bottom-0 z-50 bg-ink pb-[env(safe-area-inset-bottom)] text-surface shadow-lg"
                 data-testid="pinned-player"
                 data-pinned-bar
                 hidden
@@ -360,8 +360,8 @@ const total = audio ? formatClock(audio.duration) : "";
     let playButtonInView = false;
 
     function renderBar() {
-      const hide = playButtonInView || (!pinned && audio.paused);
       const hadFocus = bar.contains(document.activeElement);
+      const hide = playButtonInView || audioPanel.hidden || (!pinned && audio.paused && !hadFocus);
       bar.hidden = hide;
       if (!hide || !hadFocus) return;
       const successor = audioPanel.hidden ? toggle.querySelector('[aria-pressed="true"]') : playButton;
@@ -483,7 +483,10 @@ const total = audio ? formatClock(audio.duration) : "";
       else audio.pause();
     });
     bar.querySelector("[data-pinned-show]").addEventListener("click", () => {
-      root.scrollIntoView({ block: "start" });
+      audioPanel.scrollIntoView({ block: "center" });
+    });
+    bar.addEventListener("focusout", (event) => {
+      if (!bar.contains(event.relatedTarget)) renderBar();
     });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(
@@ -544,7 +547,6 @@ const total = audio ? formatClock(audio.duration) : "";
     audio.addEventListener("waiting", () => { if (!audio.paused) renderPlayState("loading"); });
     audio.addEventListener("pause", () => {
       renderPlayState("paused");
-      if (bar.contains(document.activeElement)) pinned = true;
       renderBar();
     });
     audio.addEventListener("ended", () => renderPlayState("paused"));
@@ -655,18 +657,19 @@ const total = audio ? formatClock(audio.duration) : "";
 </script>
 
 <style>
-    :global(:root:has([data-pinned-bar]:not([hidden]))) {
-        --pinned-bar-clearance: 4.5rem;
-        scroll-padding-block: var(--pinned-bar-clearance);
+    :global(:root:has([data-audio-panel] audio[src])) {
+        --pinned-bar-height: calc(3.25rem + env(safe-area-inset-bottom));
+        scroll-padding-bottom: calc(var(--pinned-bar-height) + 1.25rem);
     }
 
-    [data-episode-media] {
-        scroll-margin-top: calc(-1 * var(--pinned-bar-clearance, 0px));
+    :global(:root:has([data-audio-panel] audio[src]) body)::after {
+        content: "";
+        flex: none;
+        height: var(--pinned-bar-height);
     }
 
-    :global(body:has(> a:focus-visible, > .site-header :focus-visible)) [data-pinned-bar] {
-        top: auto;
-        bottom: 0;
+    :global(:root:has([data-pinned-bar]:not([hidden])) #scroll-buttons) {
+        bottom: calc(var(--pinned-bar-height) + 1.5rem);
     }
 
     .audio-seek {
