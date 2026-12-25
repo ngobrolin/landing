@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { resolveSlug } from '../src/lib/slug';
+import { stubAudio } from './helpers/audio';
 
 interface RawEpisode {
   videoId: string;
@@ -28,69 +29,8 @@ const pathOf = (ep: RawEpisode) => `/episodes/${resolveSlug(ep)}`;
 const withAudio = EPISODES.find((ep) => hasAudio(ep) && TRANSCRIPT_IDS.has(ep.videoId));
 const withoutAudio = EPISODES.find((ep) => !hasAudio(ep));
 
-const AUDIO_HOST = 'https://storage.googleapis.com/ngobrolinweb-podcast/**';
 const MODE_KEY = 'ngobrolin:media-mode';
 const RATE_KEY = 'ngobrolin:playback-rate';
-
-/**
- * Two minutes of 8 kHz unsigned 8-bit silence. The real mp3s are ~80 MB on
- * GCS; the suite stubs that host so it never depends on the network and so a
- * test can count exactly when the page asks for audio.
- */
-function silentWav(seconds = 120): Buffer {
-  const rate = 8000;
-  const dataLength = rate * seconds;
-  const buf = Buffer.alloc(44 + dataLength, 128);
-  buf.write('RIFF', 0);
-  buf.writeUInt32LE(36 + dataLength, 4);
-  buf.write('WAVE', 8);
-  buf.write('fmt ', 12);
-  buf.writeUInt32LE(16, 16);
-  buf.writeUInt16LE(1, 20); // PCM
-  buf.writeUInt16LE(1, 22); // mono
-  buf.writeUInt32LE(rate, 24);
-  buf.writeUInt32LE(rate, 28);
-  buf.writeUInt16LE(1, 32);
-  buf.writeUInt16LE(8, 34);
-  buf.write('data', 36);
-  buf.writeUInt32LE(dataLength, 40);
-  return buf;
-}
-
-const WAV = silentWav();
-
-/**
- * Stub the audio host and return a live list of the audio urls requested.
- * Honours Range like GCS does; without it Chrome treats the file as unseekable.
- */
-async function stubAudio(page: Page, mode: 'ok' | 'fail' = 'ok'): Promise<string[]> {
-  const requested: string[] = [];
-  await page.route(AUDIO_HOST, (route) => {
-    requested.push(route.request().url());
-    if (mode === 'fail') return route.abort('failed');
-
-    const range = /bytes=(\d+)-(\d*)/.exec(route.request().headers()['range'] ?? '');
-    if (!range) {
-      return route.fulfill({
-        status: 200,
-        headers: { 'Accept-Ranges': 'bytes', 'Content-Type': 'audio/wav' },
-        body: WAV,
-      });
-    }
-    const start = Number(range[1]);
-    const end = range[2] ? Math.min(Number(range[2]), WAV.length - 1) : WAV.length - 1;
-    return route.fulfill({
-      status: 206,
-      headers: {
-        'Accept-Ranges': 'bytes',
-        'Content-Type': 'audio/wav',
-        'Content-Range': `bytes ${start}-${end}/${WAV.length}`,
-      },
-      body: WAV.subarray(start, end + 1),
-    });
-  });
-  return requested;
-}
 
 /** Never let a test reach YouTube; an activated embed gets a blank frame. */
 async function stubYouTube(page: Page) {

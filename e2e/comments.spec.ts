@@ -9,22 +9,36 @@ test.describe('Comments Section', () => {
     await expect(page.getByRole('heading', { name: 'Komentar' })).toBeVisible();
   });
 
-  test('utterances widget is loaded', async ({ page }) => {
-    // Navigate directly to an episode page to avoid SPA transition timing issues
-    await page.goto('/episodes/ZcYNuHirHOA-agentic-ai-ngobrolin-web');
+  for (const { colorScheme, theme } of [
+    { colorScheme: 'light', theme: 'github-light' },
+    { colorScheme: 'dark', theme: 'github-dark' },
+  ] as const) {
+    test(`utterances widget is loaded with the ${colorScheme} theme`, async ({ page }) => {
+      await page.route('https://utteranc.es/client.js', (route) =>
+        route.fulfill({
+          contentType: 'text/javascript',
+          headers: { 'Access-Control-Allow-Origin': '*' },
+          body: `document.currentScript.insertAdjacentHTML('afterend', '<iframe title="Comments"></iframe>');`,
+        })
+      );
+      await page.emulateMedia({ colorScheme });
+      await page.goto('/episodes/ZcYNuHirHOA-agentic-ai-ngobrolin-web');
 
-    // Wait for the comments section to be visible
-    await expect(page.getByRole('heading', { name: 'Komentar' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Komentar' })).toBeVisible();
 
-    // Wait a bit for the inline script to execute and add the utterances script
-    // This is needed because is:inline data-astro-rerun scripts run after the page swap
-    await page.waitForTimeout(100);
+      const widget = page.locator('#comments-wrapper script[src="https://utteranc.es/client.js"]');
+      await expect(widget).toHaveCount(1);
+      await expect(widget).toHaveAttribute('repo', 'ngobrolin/landing');
+      await expect(widget).toHaveAttribute('issue-term', 'title');
+      await expect(widget).toHaveAttribute('label', 'comment');
+      await expect(widget).toHaveAttribute('theme', theme);
 
-    // Check that utterances iframe is injected
-    const utterancesFrame = page.locator('#comments-wrapper iframe');
-    await expect(utterancesFrame).toBeVisible();
-    await expect(utterancesFrame).toHaveAttribute('src', /utteranc\.es/);
-  });
+      await expect(page.locator('#comments-wrapper iframe')).toBeVisible();
+      const loadingMessage = page.locator('#comments-fallback');
+      await expect(loadingMessage).toHaveCount(1);
+      await expect(loadingMessage).toBeHidden();
+    });
+  }
 
   test('comments section appears before navigation', async ({ page }) => {
     await page.goto('/');

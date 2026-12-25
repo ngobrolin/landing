@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import type { EpisodeArticle } from '../src/lib/episode-articles';
+import { stubAudio } from './helpers/audio';
 
-const episodes: { videoId: string; slug: string }[] =
+const episodes: { videoId: string; slug: string; audioDuration?: number }[] =
   JSON.parse(readFileSync('src/data/episodes.json', 'utf8'));
 const article: EpisodeArticle =
   JSON.parse(readFileSync('src/data/articles/3C-psD7dx9w.json', 'utf8'));
 
-const path = `/episodes/${episodes.find(({ videoId }) => videoId === '3C-psD7dx9w')!.slug}/`;
+const episode = episodes.find(({ videoId }) => videoId === '3C-psD7dx9w')!;
+const path = `/episodes/${episode.slug}/`;
 
 test('article keeps its transcript on a linked, searchable page with player timecodes', async ({ page, request }) => {
   const initial = await request.get(path);
@@ -43,6 +45,7 @@ test('article keeps its transcript on a linked, searchable page with player time
   expect(legacyEntry).toContain(legacySummary.brief);
   expect(legacyEntry).toContain('Key points:');
 
+  await stubAudio(page, 'ok', episode.audioDuration);
   await page.goto(path);
   await expect(page.getByRole('heading', { level: 1, name: article.heading })).toBeVisible();
   await expect(page).toHaveTitle(article.seoTitle);
@@ -59,11 +62,18 @@ test('article keeps its transcript on a linked, searchable page with player time
   await page.getByRole('link', { name: 'Baca dan cari transkrip' }).click();
   await expect(page).toHaveURL(`${path}transcript/`);
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
-  await page.locator('#transcript-search-input').fill('session');
+  await expect(page.locator('html')).not.toHaveAttribute('data-astro-transition');
+  const search = page.locator('#transcript-search-input');
+  await search.evaluate((input) => input.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await search.fill('session');
   const result = page.locator('[data-transcript-result]').first();
   await expect(result).toBeVisible();
   const timecode = result.locator('[data-seek-time]');
   const time = Number(await timecode.getAttribute('data-seek-time'));
+  await timecode.evaluate((button) => button.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(timecode).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('[data-episode-media]')).not.toBeInViewport({ ratio: 0.5 });
   await timecode.click();
   await expect(page.locator('[data-audio-seek]')).toHaveValue(String(Math.floor(time)));
+  await expect(page.getByTestId('pinned-player')).toBeVisible();
 });
