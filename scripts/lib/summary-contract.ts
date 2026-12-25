@@ -125,7 +125,7 @@ export function findSummaryProblems(
 
 // Both fields are optional: absent is fine, present must be usable as-is,
 // because the page prints them with no fallback.
-function findSeoProblems(record: Record<string, unknown>): string[] {
+export function findSeoProblems(record: Record<string, unknown>): string[] {
   const problems: string[] = [];
   const { seoTitle, metaDescription } = record;
 
