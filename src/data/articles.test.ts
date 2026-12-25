@@ -34,9 +34,10 @@ const slugs = new Map<string, string>(
   ]),
 );
 
+const withoutCode = (markdown: string) => markdown.replace(/^```[^]*?^```/gm, ' ');
+
 function countWords(markdown: string): number {
-  return markdown
-    .replace(/^```[^]*?^```/gm, ' ')
+  return withoutCode(markdown)
     .replace(/\]\([^)]*\)|https?:\/\/\S+/g, ' ')
     .split(/\s+/)
     .filter((token) => /[\p{L}\p{N}]/u.test(token)).length;
@@ -105,7 +106,7 @@ function findArticleProblems(videoId: string, { metadata, body }: ArticleFiles, 
     ...findEpisodeLinkProblems(body),
     ...findRangeProblems('intro words', countWords(String(intro ?? '')), INTRO_WORDS),
     ...findRangeProblems('body words', countWords(body), BODY_WORDS),
-    ...findRangeProblems('## headings', body.match(/^## /gm)?.length ?? 0, SECTIONS),
+    ...findRangeProblems('## headings', withoutCode(body).match(/^## /gm)?.length ?? 0, SECTIONS),
   ];
 }
 
@@ -182,6 +183,11 @@ describe('article contract', () => {
     ['two sections', { metadata, body: body.replace('## Tiga', 'Tiga') }, '## headings: 2,'],
   ])('rejects %s', (_, files, problem) => {
     expect(findArticleProblems(videoId, files, cues).join('\n')).toContain(problem);
+  });
+
+  it('does not count a heading inside a code sample as a section', () => {
+    const sample = '```md\n## Empat\n## Lima\n## Enam\n## Tujuh\n```';
+    expect(findArticleProblems(videoId, withText(sample), cues)).toEqual([]);
   });
 
   it('counts link labels but not URLs or code as words', () => {
