@@ -1,10 +1,10 @@
 ## Koneksinya tidak selesai setelah server menjawab
 
-Di HTTP biasa, browser meminta, server menjawab, lalu urusannya selesai. Salah satu host mengaku [butuh mengubah cara berpikir](https://www.youtube.com/watch?v=aedr75hKoZ0&t=465s) waktu pertama belajar WebSocket: datanya sudah sampai, kok koneksinya masih terbuka?
+Di HTTP biasa, browser meminta, server menjawab, lalu server diam sampai ada request berikutnya. Salah satu host mengaku [butuh mengubah cara berpikir](https://www.youtube.com/watch?v=aedr75hKoZ0&t=465s) waktu pertama belajar WebSocket: datanya sudah sampai, kok koneksinya masih terbuka?
 
 Contoh yang membantu adalah [tugas kuliah membuat aplikasi chat dengan C#](https://www.youtube.com/watch?v=aedr75hKoZ0&t=507s). Komputer 1 dan 2 tersambung ke server yang sama, jadi masing-masing tahu siapa yang online. Saat komputer 1 menulis "hello", server meneruskannya ke komputer 2 atau ke semua yang tersambung. Itu socket di aplikasi desktop. WebSocket membawa pola serupa ke browser.
 
-Awalnya tetap lewat HTTP. Browser [mengirim permintaan upgrade](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1040s), server menjawab status 101, lalu [keduanya bertukar pesan di koneksi TCP itu](https://www.rfc-editor.org/rfc/rfc6455.html#section-1.2). Pakai alamat `wss://` di produksi supaya koneksinya terenkripsi, seperti HTTPS.
+Awalnya tetap lewat HTTP. Di HTTP/1.1, browser [mengirim permintaan upgrade](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1040s), server menjawab status 101, lalu [keduanya bertukar pesan di koneksi TCP itu](https://www.rfc-editor.org/rfc/rfc6455.html#section-1.2). Pakai alamat `wss://` di produksi supaya koneksinya terenkripsi, seperti HTTPS.
 
 ## Kapan polling atau SSE lebih pas?
 
@@ -19,9 +19,9 @@ Ada dua jebakan SSE. Lewat HTTP/1.1, browser membatasi [enam koneksi per domain 
 
 ## Apa yang harus kamu urus sendiri?
 
-**Sambung ulang.** Di episode, WebSocket disebut [otomatis menyambung lagi kalau putus](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1565s). Kemampuan itu ada di `EventSource` milik SSE dan di [Socket.IO](https://socket.io/docs/v4/#automatic-reconnection). Objek `WebSocket` bawaan browser cuma memberi [event `close`](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/close_event). Setelah tersambung lagi, ambil juga pesan yang terlewat.
+**Sambung ulang.** Di episode, WebSocket disebut [otomatis menyambung lagi kalau putus](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1565s). Yang bisa begitu adalah `EventSource` milik SSE dan [Socket.IO](https://socket.io/docs/v4/#automatic-reconnection). Kalau memakai `WebSocket` bawaan browser, tangkap [event `close`](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket/close_event) lalu buat koneksi baru, dengan [jeda yang makin panjang](https://www.rfc-editor.org/rfc/rfc6455.html#section-7.2.3) setiap kali gagal. Kalau pesan yang terlewat penting, siapkan cara mengambilnya dari server.
 
-**Koneksi mati.** Server bisa [mengirim ping dan menutup koneksi yang tidak membalas](https://www.youtube.com/watch?v=aedr75hKoZ0&t=4404s). Ini penting di belakang Nginx, karena secara bawaan [koneksi yang diam 60 detik akan ditutup](https://nginx.org/en/docs/http/websocket.html).
+**Koneksi mati.** Server bisa [mengirim ping dan menutup koneksi yang tidak membalas](https://www.youtube.com/watch?v=aedr75hKoZ0&t=4404s). Ping dari server juga berguna di belakang Nginx, yang secara bawaan [menutup koneksi kalau server tidak mengirim apa-apa selama 60 detik](https://nginx.org/en/docs/http/websocket.html).
 
 **Jumlah koneksi.** Sejuta pengguna online berarti [sejuta koneksi yang harus dijaga](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1100s). Begitu servernya lebih dari satu, pesan dari pengguna di server A harus sampai ke pengguna di server B. Socket.IO memakai [adapter, misalnya Redis](https://socket.io/docs/v4/using-multiple-nodes/), untuk urusan ini.
 
@@ -33,7 +33,7 @@ Di browser, API bawaannya sudah cukup untuk mulai. Untuk server Node.js, salah s
 
 Pilih Socket.IO kalau kamu mau sambung ulang otomatis dan [cadangan long polling](https://www.youtube.com/watch?v=aedr75hKoZ0&t=2101s). Ingat, [Socket.IO bukan WebSocket polos](https://socket.io/docs/v4/#what-socketio-is-not), jadi klien dan servernya harus sama-sama Socket.IO. Salah satu host belajar dari library ini dulu dan [lama tidak sadar ada WebSocket di bawahnya](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1441s). Coba API polosnya sekali supaya kamu tahu bagian mana yang dikerjakan library.
 
-Pengguna Laravel juga perlu tahu bahwa Livewire tidak otomatis memakai WebSocket, walaupun [disebut begitu di episode](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1200s). Interaksi biasanya dikirim lewat [request AJAX](https://livewire.laravel.com/docs/4.x/hydration).
+Untuk Laravel, [Reverb yang disebut di episode](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1381s) adalah [server WebSocket-nya](https://github.com/laravel/reverb). Jangan tertukar dengan Livewire. Di awal obrolan Livewire [digambarkan mengirim perubahan lewat WebSocket](https://www.youtube.com/watch?v=aedr75hKoZ0&t=1200s), padahal biasanya ia memakai [request AJAX](https://livewire.laravel.com/docs/4.x/hydration).
 
 ## WebTransport sudah layak dilirik?
 

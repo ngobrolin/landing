@@ -10,10 +10,10 @@ Redis juga disarankan untuk session kalau [web server kamu lebih dari satu](http
 
 ## Berapa lama boleh disimpan?
 
-Browser dan CDN mengikuti header `Cache-Control`. Episode memberi contoh [HTML selama tiga menit di CDN dan file statis setahun](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=808s). Dua umur itu masuk akal karena cara memperbaruinya berbeda:
+Browser mengikuti header `Cache-Control`, begitu juga CDN kalau tidak kamu beri aturan sendiri. Episode memberi contoh [HTML selama tiga menit di CDN dan file statis setahun](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=808s). Dua umur itu masuk akal karena cara memperbaruinya berbeda:
 
 - **CSS, JavaScript, gambar:** beri [hash atau versi di URL](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#cache_busting), lalu simpan setahun. Isi berubah, URL ikut berubah.
-- **HTML:** URL-nya tetap, jadi pakai `no-cache` supaya [browser mengecek dulu ke server](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#force_revalidation). Kalau CDN boleh menyimpannya tiga menit, pakai `max-age=0, s-maxage=180`. [`s-maxage`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#s-maxage) hanya berlaku untuk cache bersama.
+- **HTML:** URL-nya tetap, jadi pakai `no-cache` supaya [browser mengecek dulu ke server](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#force_revalidation). Dengan `ETag` atau `Last-Modified`, HTML yang belum berubah tidak perlu dikirim ulang. Kalau CDN boleh menyimpannya tiga menit, pakai `max-age=0, s-maxage=180`. [`s-maxage`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control#s-maxage) hanya berlaku untuk cache bersama.
 - **Halaman berisi data pengguna:** pakai [`private`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching#private_caches) supaya CDN tidak membagikannya ke orang lain.
 
 Untuk data yang boleh telat sebentar, ada `stale-while-revalidate`. Host mengibaratkannya dengan [roti yang mulai keras](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=3226s): kurang segar, tapi masih aman dimakan. Pengunjung sekarang dapat versi lama, sementara cache mengambil versi baru untuk berikutnya. Dengan [`max-age=1, stale-while-revalidate=59`](https://web.dev/articles/stale-while-revalidate), versi lama boleh dipakai sampai detik ke-60.
@@ -33,8 +33,8 @@ Contoh hitungannya [enak diikuti](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=
 Pilihan yang dibahas mengikuti besar trafik:
 
 - **Rendah:** [biarkan saja](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=3582s). Pola cek lalu isi sudah cukup.
-- **Sedang:** izinkan [satu proses memperbarui](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=3606s), yang lain menerima versi lama. Di Nginx, [`proxy_cache_use_stale updating`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_use_stale) memberi versi lama selama pembaruan. Kalau cache masih kosong, [`proxy_cache_lock`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_lock) menahan request lain sampai hasil pertama jadi.
-- **Tinggi:** perbarui [lewat endpoint internal atau cron](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=3732s) sebelum kedaluwarsa, jadi pengunjung tidak pernah ikut mengisi cache.
+- **Sedang:** izinkan [satu proses memperbarui](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=3606s), yang lain menerima versi lama. Di Nginx, [`proxy_cache_use_stale updating`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_use_stale) memberi versi lama selama pembaruan. Kalau cache masih kosong, [`proxy_cache_lock`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_lock) membiarkan satu request mengisinya sementara yang lain menunggu. [Batas tunggunya 5 detik](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_cache_lock_timeout), jadi naikkan kalau prosesmu butuh 10 detik seperti contoh tadi.
+- **Tinggi:** perbarui [lewat endpoint internal atau cron](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=3732s) sebelum kedaluwarsa, supaya pengunjung jarang kena cache kosong. Endpoint itu jangan dibuka untuk publik.
 
 Mereka juga punya cerita soal proyek yang [cache-nya tidak boleh dihapus sekaligus](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=3882s). Begitu dikosongkan, server melonjak dan pengunjung mendapat 504, termasuk kalau dilakukan tengah malam di akhir pekan. Sarannya: hapus data yang berubah saja.
 
@@ -44,6 +44,6 @@ Mereka juga punya cerita soal proyek yang [cache-nya tidak boleh dihapus sekalig
 
 [`useMemo` di React](https://react.dev/reference/react/useMemo) juga mengingat hasil, tapi hanya antar-render di satu komponen. Contoh pencarian di episode [terdengar seperti hasilnya dipakai pengguna lain](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=2281s). Untuk itu kamu butuh cache di server.
 
-Kekhawatiran soal [lisensi Redis](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=1805s) juga perlu diperbarui. Sejak Redis 8, [AGPLv3 tersedia sebagai pilihan](https://redis.io/legal/licenses/). Ada juga [Valkey](https://valkey.io/) yang berlisensi BSD.
+Episode ini direkam saat [lisensi Redis baru berubah](https://www.youtube.com/watch?v=m7rsN2Wmb78&t=1805s). Seperti kata mereka, versi lama tidak ikut berubah: [Redis sampai 7.2 tetap BSD](https://redis.io/legal/licenses/). Mulai 7.4 lisensinya RSALv2 atau SSPLv1, lalu Redis 8 menambahkan pilihan AGPLv3. Kalau mau tetap BSD, ada [Valkey](https://valkey.io/).
 
 Mulai dari satu query atau halaman yang paling sering diminta. Catat berapa lama datanya boleh basi, siapa yang menghapus cache-nya, dan apa yang terjadi kalau cache kosong saat ramai. Untuk memahami request dan header yang dipakai browser, lanjut ke [Ngobrolin HTTP](/episodes/MZ4dViTkIZ0-ngobrolin-http-ngobrolin-web/).

@@ -14,9 +14,9 @@ Pilih sesuai siapa yang boleh membaca datanya:
 - **Satu frontend:** isi dengan origin lengkap, misalnya `https://app.example.com`.
 - **Beberapa frontend:** cocokkan header `Origin` dengan daftar yang kamu izinkan, lalu kirim balik satu origin yang cocok bersama [`Vary: Origin`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin).
 
-Soal beberapa origin, obrolannya sempat menebak bisa dipisah spasi atau koma. Tebakan itu [dikoreksi saat mereka membaca contoh PHP](https://www.youtube.com/watch?v=Nk9Z7BwGUUQ&t=2626s): satu respons cuma boleh memuat satu origin. Di Express, mereka menyarankan [pakai library `cors`](https://www.youtube.com/watch?v=Nk9Z7BwGUUQ&t=2681s) daripada menulis pengecekannya sendiri. Library itu bisa [menerima fungsi untuk memeriksa origin](https://expressjs.com/en/resources/middleware/cors/).
+Soal beberapa origin, obrolannya sempat menebak bisa dipisah spasi atau koma. [Contoh PHP yang mereka buka](https://www.youtube.com/watch?v=Nk9Z7BwGUUQ&t=2626s) menunjukkan cara yang benar: cek daftarnya di server, lalu kirim satu origin yang cocok. Mengirim header yang sama berkali-kali juga tidak bisa. Di Express, mereka menyarankan [pakai library `cors`](https://www.youtube.com/watch?v=Nk9Z7BwGUUQ&t=2681s) daripada menulis pengecekannya sendiri. Library itu bisa [menerima fungsi untuk memeriksa origin](https://expressjs.com/en/resources/middleware/cors/).
 
-Kalau request membawa cookie, tanda bintang ditolak. Server harus menyebut [origin yang persis dan mengirim `Access-Control-Allow-Credentials: true`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#requests_with_credentials). Di sisi `fetch`, pakai `credentials: 'include'`.
+Kalau API lintas origin butuh cookie, pakai `credentials: 'include'` di `fetch`. Untuk request seperti ini tanda bintang ditolak, jadi server harus menyebut [origin yang persis dan mengirim `Access-Control-Allow-Credentials: true`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#requests_with_credentials). Cookie-nya tetap ikut aturan browser, termasuk `SameSite`.
 
 ## Kenapa muncul request OPTIONS?
 
@@ -38,7 +38,9 @@ Untuk kerja lokal, dev server seperti Vite punya [opsi proxy](https://vite.dev/c
 
 ## CORS tidak menggantikan keamanan API
 
-Bagian ini perlu dibaca hati-hati. Di episode, CORS digambarkan bisa mencegah [script jahat dari kolom komentar mengirim cookie ke server penyerang](https://www.youtube.com/watch?v=Nk9Z7BwGUUQ&t=2247s). Padahal server penyerang bisa mengizinkan origin mana pun, dan sebagian request [tetap terkirim walaupun responsnya tidak boleh dibaca](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#simple_requests). Kasus komentar itu XSS, jadi cegah dengan [output encoding](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding).
+Bagian ini perlu dibaca hati-hati. Di episode, CORS digambarkan bisa mencegah [script jahat dari kolom komentar mengirim cookie ke server penyerang](https://www.youtube.com/watch?v=Nk9Z7BwGUUQ&t=2247s). Padahal server penyerang bisa mengizinkan origin mana pun, dan sebagian request [tetap terkirim walaupun responsnya tidak boleh dibaca](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#simple_requests). Kasus komentar itu XSS. [Escape teks komentar](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding) sebelum menampilkannya, atau sanitasi dulu kalau komentar boleh berisi HTML.
+
+Menjelang akhir, mereka membaca bahwa [form HTML bisa mengirim request ke origin mana pun](https://www.youtube.com/watch?v=Nk9Z7BwGUUQ&t=3573s). Jadi endpoint yang mengubah data tetap butuh [perlindungan CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html). Banyak framework sudah menyediakannya.
 
 CORS juga tidak membatasi jumlah request atau memeriksa siapa yang login. Orang masih bisa memanggil API lewat curl, jadi tetap pasang autentikasi, izin, dan rate limit.
 
