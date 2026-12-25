@@ -1,14 +1,14 @@
 {
   "videoId": "j-wZjh62Gaw",
   "generatedAt": "2026-02-08T15:45:00Z",
-  "updatedAt": "2026-12-25T03:07:32Z",
+  "updatedAt": "2026-12-25T03:33:24Z",
   "brief": "Episode ini membahas konsep Monorepo dalam pengembangan software, sebuah strategi di mana kode dari banyak proyek disimpan dalam satu repository. Host membahas definisi Monorepo, perbedaannya dengan monolitik dan multirepo, serta kelebihan dan kekurangannya.\n\nDiskusi mencakup berbagai tools yang mendukung Monorepo seperti Lerna, NX, Turborepo, dan workspace features dari NPM, Yarn, PNPM, dan Bun. Episode juga menampilkan contoh implementasi Monorepo dari perusahaan besar seperti Google dan proyek open source populer seperti React, Next.js, dan Bun.",
   "keyPoints": [
     "Monorepo adalah strategi pengembangan software di mana kode dari banyak proyek disimpan dalam satu repository, berbeda dengan multirepo yang memisahkan setiap proyek",
     "Monorepo memudahkan berbagi resource dan business logic serta meninjau perubahan lintas proyek dalam satu commit. Tiap paket masih bisa punya versi dependensi berbeda",
     "Monorepo bisa tumbuh besar dan menyulitkan pembatasan akses kode per proyek. Build dan deploy tetap bisa diatur terpisah",
     "Tools populer untuk Monorepo: Lerna (sekarang diakuisisi oleh NX), NX, Turborepo (ekosistem Vercel), dan workspace features dari package manager modern",
-    "Google memakai monorepo dengan miliaran baris kode dan sistem build internal seperti Blaze",
+    "Para host membahas monorepo Google dengan miliaran baris kode, serta Bazel, yang mereka kaitkan dengan Google",
     "Contoh implementasi Monorepo di proyek open source: React repository menggunakan NX, Next.js dan Bun juga menggunakan struktur Monorepo",
     "Workspace NPM, Yarn, PNPM, dan Bun membantu menautkan paket lokal. PNPM juga memakai penyimpanan berbasis isi dan tautan untuk memakai ulang file paket",
     "Episode disponsori oleh Hektivate yang menawarkan bootcamp dengan diskon Rp 10 juta untuk full-time dan Rp 4 juta untuk night bootcamp selama Ramadhan",

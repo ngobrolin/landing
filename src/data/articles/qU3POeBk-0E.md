@@ -35,7 +35,7 @@ Kalau memakai pola itu, pasang listener sebelum mengecek status. [`dispatchEvent
 
 ## Apa yang sebenarnya ditunggu oleh await?
 
-[`await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#description) menunda lanjutan fungsi async sampai Promise-nya selesai. Obrolan sempat menyebut bahwa [rendering berhenti sambil menunggu API](https://www.youtube.com/watch?v=qU3POeBk-0E&t=3664s). Browser masih bisa merender bagian yang sudah siap. Yang tertunda adalah bagian yang baru kamu tampilkan setelah `await`.
+[`await`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await#description) menunda lanjutan fungsi async sampai Promise-nya selesai. Tampilan lain tidak perlu ikut menunggu. [Saran di episode](https://www.youtube.com/watch?v=qU3POeBk-0E&t=3643s): tampilkan skeleton dulu, lalu ganti begitu datanya datang. Yang tertunda cuma bagian yang kamu taruh setelah `await`.
 
 [Contoh user dan postingan terbaru](https://www.youtube.com/watch?v=qU3POeBk-0E&t=3557s) cocok buat membedakan dua jenis penantian. Kalau kamu perlu ID dari respons user untuk membentuk URL berikutnya, tunggu ID itu dulu. Kalau postingan terbaru sama untuk semua pengunjung, mulai request keduanya sebelum menunggu hasil. [`Promise.all`](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise.all) bisa dipakai saat tampilanmu perlu kedua hasil sekaligus.
 

@@ -1,6 +1,6 @@
 ## Kapan satu frontend mulai menghambat rilis?
 
-Di episode bersama [Irfan Maulana](https://www.youtube.com/watch?v=4B17oXqMoRY&t=97s) dan [Lihao](https://www.youtube.com/watch?v=4B17oXqMoRY&t=692s), [tim saldo dan tim riwayat transaksi](https://www.youtube.com/watch?v=4B17oXqMoRY&t=1279s) dalam contoh mereka bekerja di halaman yang sama, tapi punya jadwal sendiri. Seberapa sering perbaikan tampilan saldo tertunda karena harus menunggu perubahan tim riwayat? Pertanyaan itu lebih berguna daripada menghitung berapa banyak komponen di repo.
+Di episode bersama [Irfan Maulana](https://www.youtube.com/watch?v=4B17oXqMoRY&t=97s) dan [Tan Li Hau](https://www.youtube.com/watch?v=4B17oXqMoRY&t=692s), [tim saldo dan tim riwayat transaksi](https://www.youtube.com/watch?v=4B17oXqMoRY&t=1279s) dalam contoh mereka bekerja di halaman yang sama, tapi punya jadwal sendiri. Seberapa sering perbaikan tampilan saldo tertunda karena harus menunggu perubahan tim riwayat? Pertanyaan itu lebih berguna daripada menghitung berapa banyak komponen di repo.
 
 Obrolannya sampai bercanda soal [tim yang mulai berantem setiap mau deploy](https://www.youtube.com/watch?v=4B17oXqMoRY&t=3003s). Tanda konkretnya muncul sesudah lelucon itu: rilis yang tadinya tinggal jalan harus masuk antrean dan menunggu tim lain. [Rilis independen](https://martinfowler.com/articles/micro-frontends.html) masuk akal kalau tiap tim punya bagian produk yang jelas dan bisa mempertahankan kontrak dengan bagian lain.
 

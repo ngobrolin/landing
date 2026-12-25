@@ -68,4 +68,20 @@ const { caption, columns, rows } = Astro.props.comparison;
   .episode-comparison thead {
     background: var(--color-surface-overlay);
   }
+
+  @media (320px <= width < 390px) {
+    .episode-comparison {
+      table-layout: auto;
+    }
+
+    .episode-comparison .comparison-label {
+      width: auto;
+    }
+
+    .episode-comparison th,
+    .episode-comparison td {
+      padding-inline: 0.25rem;
+      overflow-wrap: normal;
+    }
+  }
 </style>
