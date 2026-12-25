@@ -1,0 +1,37 @@
+{
+  "heading": "Apa itu Core Web Vitals dan bagaimana memperbaikinya?",
+  "seoTitle": "Core Web Vitals: Perbaiki LCP, CLS, dan INP | Ngobrolin WEB",
+  "metaDescription": "Cara membaca Core Web Vitals dari data pengunjung, lalu memperbaiki LCP, CLS, dan INP. Termasuk soal FID yang sudah digantikan INP sejak Maret 2024.",
+  "intro": "Core Web Vitals adalah tiga metrik dari Google tentang pengalaman pengunjung: LCP untuk kecepatan konten utama tampil, INP untuk respons saat halaman dipakai, dan CLS untuk kestabilan tata letak. Untuk memperbaikinya, cek data pengunjung di Search Console atau PageSpeed Insights, pilih metrik yang gagal, lalu cari elemen atau interaksi yang jadi penyebabnya.",
+  "publishedAt": "2026-12-25T05:57:58Z",
+  "comparison": {
+    "caption": "Target tiap metrik dan yang dicek dulu",
+    "columns": [
+      "Nilai baik",
+      "Cek dulu"
+    ],
+    "rows": [
+      {
+        "label": "LCP",
+        "values": [
+          "Paling lama 2,5 detik.",
+          "Elemen terbesar dan kapan mulai diunduh."
+        ]
+      },
+      {
+        "label": "INP",
+        "values": [
+          "Paling lama 200 milidetik.",
+          "Klik, tap, atau ketikan yang lambat."
+        ]
+      },
+      {
+        "label": "CLS",
+        "values": [
+          "Paling tinggi 0,1.",
+          "Gambar, iklan, dan embed tanpa ukuran."
+        ]
+      }
+    ]
+  }
+}
