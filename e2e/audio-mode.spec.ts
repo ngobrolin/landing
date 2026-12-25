@@ -241,6 +241,15 @@ test.describe('Audio-only mode', () => {
     const seconds = Number(await stamp.getAttribute('data-seek-time'));
     const top = async () => Math.round((await stamp.boundingBox())!.y);
     const before = await top();
+    await stamp.evaluate((el) => {
+      const start = el.getBoundingClientRect().top;
+      const track = () => {
+        const drift = Math.abs(el.getBoundingClientRect().top - start);
+        document.body.dataset.maxDrift = String(Math.max(drift, Number(document.body.dataset.maxDrift ?? 0)));
+        requestAnimationFrame(track);
+      };
+      track();
+    });
     await stamp.click();
 
     const bar = page.getByTestId('pinned-player');
@@ -251,11 +260,35 @@ test.describe('Audio-only mode', () => {
     // The player above changes height when audio takes over; the line the reader clicked must not move.
     await expect.poll(top).toBeGreaterThanOrEqual(before - 2);
     expect(await top()).toBeLessThanOrEqual(before + 2);
+    expect(Number(await page.locator('body').getAttribute('data-max-drift'))).toBeLessThanOrEqual(2);
     // Audio took over for this visit; the reader never chose it.
     expect(await page.evaluate((key) => window.localStorage.getItem(key), MODE_KEY)).toBeNull();
 
     await bar.getByRole('button', { name: 'Jeda audio' }).click();
     await expect.poll(async () => (await audioState(page)).paused).toBe(true);
+  });
+
+  test('a timecode the pinned bar would cover moves just clear of it', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await stubAudio(page);
+    await page.goto(pathOf(withAudio!));
+
+    const stamp = await earlyStamp(page);
+    await stamp.evaluate((el) => {
+      window.scrollBy({ top: el.getBoundingClientRect().bottom + 6 - window.innerHeight, behavior: 'instant' });
+    });
+    await expect(stamp).toBeInViewport({ ratio: 1 });
+    await stamp.click();
+
+    const bar = page.getByTestId('pinned-player');
+    await expect(bar).toBeVisible();
+    const gapAboveBar = async () => {
+      const [line, cover] = await Promise.all([stamp.boundingBox(), bar.boundingBox()]);
+      return cover!.y - (line!.y + line!.height);
+    };
+    await expect.poll(gapAboveBar).toBeGreaterThanOrEqual(0);
+    expect(await gapAboveBar()).toBeLessThan(2);
+    await expect(stamp).toBeFocused();
   });
 
   test('the pinned bar leads back to the player and then gets out of the way', async ({ page }) => {
@@ -269,6 +302,166 @@ test.describe('Audio-only mode', () => {
     await bar.getByRole('button', { name: 'Ke pemutar' }).click();
     await expect(page.getByTestId('audio-player')).toBeInViewport();
     await expect(bar).toBeHidden();
+  });
+
+  test('a short screen always shows a pause button while a timecode plays', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await stubAudio(page);
+    await page.goto(pathOf(withAudio!));
+
+    await (await earlyStamp(page)).click();
+    await expect.poll(async () => (await audioState(page)).paused).toBe(false);
+
+    const media = page.locator('[data-episode-media]');
+    const playerPause = page.getByTestId('audio-player').getByRole('button', { name: 'Jeda audio' });
+    const bar = page.getByTestId('pinned-player');
+    await media.evaluate((el) => {
+      const { top, height } = el.getBoundingClientRect();
+      window.scrollBy({ top: top + height * 0.55 - window.innerHeight, behavior: 'instant' });
+    });
+    await expect(media).toBeInViewport({ ratio: 0.5 });
+    await expect(playerPause).not.toBeInViewport();
+    await expect(bar.getByRole('button', { name: 'Jeda audio' })).toBeInViewport({ ratio: 1 });
+
+    await bar.getByRole('button', { name: 'Ke pemutar' }).press('Enter');
+    await expect(playerPause).toBeInViewport({ ratio: 1 });
+    await expect(bar).toBeHidden();
+    await expect(playerPause).toBeFocused();
+  });
+
+  async function playInPlayer(page: Page) {
+    await stubAudio(page);
+    await page.goto(pathOf(withAudio!));
+    await modeToggle(page).getByRole('button', { name: 'Audio saja' }).click();
+    const player = page.getByTestId('audio-player');
+    await player.getByRole('button', { name: 'Putar audio' }).click();
+    await expect(player.getByRole('button', { name: 'Jeda audio' })).toBeVisible();
+    return player;
+  }
+
+  test('audio started in the player keeps a pause button after scrolling away', async ({ page }) => {
+    const player = await playInPlayer(page);
+
+    const bar = page.getByTestId('pinned-player');
+    await expect(bar).toBeHidden();
+    await earlyStamp(page);
+    await expect(player).not.toBeInViewport();
+    await bar.getByRole('button', { name: 'Jeda audio' }).click();
+    await expect.poll(async () => (await audioState(page)).paused).toBe(true);
+    await expect(bar.getByRole('button', { name: 'Putar audio' })).toBeVisible();
+  });
+
+  test('the pinned bar never covers the link that takes keyboard focus', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await playInPlayer(page);
+    await earlyStamp(page);
+    const bar = page.getByTestId('pinned-player');
+    await expect(bar).toBeVisible();
+
+    const stamps = page.locator('#transcript-details .timestamp-seek-btn');
+    const next = stamps.nth(6);
+    const gapAboveBar = async () => {
+      const [link, cover] = await Promise.all([next.boundingBox(), bar.boundingBox()]);
+      return cover!.y - (link!.y + link!.height);
+    };
+    await next.evaluate((el) => {
+      window.scrollBy({ top: el.getBoundingClientRect().bottom + 6 - window.innerHeight, behavior: 'instant' });
+    });
+    await expect.poll(gapAboveBar).toBeLessThan(0);
+    await stamps.nth(5).evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
+    await page.keyboard.press('Tab');
+    await expect(next).toBeFocused();
+    await expect.poll(gapAboveBar).toBeGreaterThanOrEqual(0);
+  });
+
+  test('the header and scroll buttons stay clickable while the pinned bar shows', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await playInPlayer(page);
+    await earlyStamp(page);
+    const bar = page.getByTestId('pinned-player');
+    await expect(bar).toBeVisible();
+
+    await page.getByRole('button', { name: 'Ke bawah halaman' }).click({ trial: true });
+    await page.getByRole('button', { name: 'Ke atas halaman' }).click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(bar).toBeVisible();
+    await page.getByRole('banner').getByRole('link', { name: 'Ngobrolin WEB' }).click();
+    await expect(page).toHaveURL('/');
+  });
+
+  test('every footer control scrolls clear of the pinned bar', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await playInPlayer(page);
+    await earlyStamp(page);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.getByRole('link', { name: 'Lompat ke konten utama' }).focus();
+    await page.keyboard.press('Tab');
+
+    const controls = page.getByRole('contentinfo').locator('a, button');
+    await expect(controls).toHaveCount(6);
+    const covered = () =>
+      controls.evaluateAll((elements) => {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+        return elements
+          .filter((el) => {
+            const { left, right, top, bottom } = el.getBoundingClientRect();
+            return [top + 1, bottom - 1].some((y) => !el.contains(document.elementFromPoint((left + right) / 2, y)));
+          })
+          .map((el) => el.textContent!.trim());
+      });
+    await expect.poll(covered).toEqual([]);
+    await expect(page.getByTestId('pinned-player')).toBeVisible();
+  });
+
+  test('the pinned bar outlasts an outside pause only while it holds focus', async ({ page }) => {
+    await playInPlayer(page);
+    const stamp = await earlyStamp(page);
+    const bar = page.getByTestId('pinned-player');
+    const showPlayer = bar.getByRole('button', { name: 'Ke pemutar' });
+    await showPlayer.focus();
+    await page.getByTestId('episode-audio').evaluate((el) => (el as HTMLAudioElement).pause());
+
+    await expect(page.getByTestId('audio-player').locator('[data-audio-play]')).toHaveAttribute('aria-label', 'Putar audio');
+    await expect(showPlayer).toBeInViewport({ ratio: 1 });
+    await expect(showPlayer).toBeFocused();
+    await expect(bar.getByRole('button', { name: 'Putar audio' })).toBeVisible();
+
+    await page.keyboard.press('Shift+Tab');
+    await expect(bar.getByRole('button', { name: 'Putar audio' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(showPlayer).toBeFocused();
+    await stamp.evaluate((el: HTMLElement) => el.focus({ preventScroll: true }));
+    await expect(bar).toBeHidden();
+    await expect(stamp).toBeFocused();
+  });
+
+  test('the pinned bar takes over as soon as any part of the pause button is clipped', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    const player = await playInPlayer(page);
+    const pause = player.getByRole('button', { name: 'Jeda audio' });
+    const bar = page.getByTestId('pinned-player');
+    const align = (edge: 'top' | 'bottom', offset: number) =>
+      pause.evaluate((button, target) => {
+        const media = button.closest<HTMLElement>('[data-episode-media]')!;
+        const distance = () => {
+          const rect = button.getBoundingClientRect();
+          return target.edge === 'top' ? rect.top : rect.bottom - window.innerHeight;
+        };
+        document.documentElement.style.overflowAnchor = 'none';
+        media.style.paddingTop = '0px';
+        window.scrollBy({ top: Math.ceil(distance()) + 1, behavior: 'instant' });
+        media.style.paddingTop = `${target.offset - distance()}px`;
+        return distance();
+      }, { edge, offset });
+
+    for (const [edge, clipped] of [['bottom', 0.25], ['top', -0.25]] as const) {
+      expect(await align(edge, 0)).toBe(0);
+      await expect(bar).toBeHidden();
+      expect(await align(edge, clipped)).toBe(clipped);
+      await expect(bar).toBeVisible();
+      expect(await align(edge, 0)).toBe(0);
+      await expect(bar).toBeHidden();
+    }
   });
 
   test('a failed load from the pinned bar brings the reader back to the notice', async ({ page }) => {

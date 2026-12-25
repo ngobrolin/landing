@@ -604,10 +604,12 @@ whose summary is Blue Ink, grouped into one paragraph per minute. An
 transcripts.
 
 **The Keep-Your-Place Rule.** A timecode clicked while less than half the
-player is on screen never scrolls the page. The episode's audio plays in a bar
-pinned to the top: ink fill, paper type, a play button, the clock, the title and
-"Ke pemutar". The bar leaves when the player is back on screen. Episodes
-without audio fall back to scrolling up to the video.
+player is on screen never scrolls the page, except by the little it takes to
+clear a timecode the bar would cover. The episode's audio plays in a bar pinned
+to the bottom: ink fill, paper type, a play button, the clock, the title and
+"Ke pemutar". The bar shows while audio plays and leaves when the player's play
+button is fully back on screen. Episodes without audio fall back to scrolling up
+to the video.
 
 ### Share cards and off-stylesheet surfaces
 

@@ -261,7 +261,7 @@ const total = audio ? formatClock(audio.duration) : "";
     {
         audio && (
             <div
-                class="fixed inset-x-0 top-0 z-50 bg-ink text-surface shadow-lg"
+                class="fixed inset-x-0 bottom-0 z-50 bg-ink pb-[env(safe-area-inset-bottom)] text-surface shadow-lg"
                 data-testid="pinned-player"
                 data-pinned-bar
                 hidden
@@ -356,12 +356,16 @@ const total = audio ? formatClock(audio.duration) : "";
     let duration = Number(seek.max) || 0;
     let scrubbing = false;
     let tracked = false;
-    // The bar shows only for playback it started, and only while the player itself is off screen.
     let pinned = false;
-    let playerInView = true;
+    let playButtonInView = false;
 
     function renderBar() {
-      bar.hidden = !(pinned && !playerInView);
+      const hadFocus = bar.contains(document.activeElement);
+      const hide = playButtonInView || audioPanel.hidden || (!pinned && audio.paused && !hadFocus);
+      bar.hidden = hide;
+      if (!hide || !hadFocus) return;
+      const successor = audioPanel.hidden ? toggle.querySelector('[aria-pressed="true"]') : playButton;
+      successor.focus({ preventScroll: true });
     }
 
     function clock(seconds) {
@@ -474,21 +478,24 @@ const total = audio ? formatClock(audio.duration) : "";
     });
 
     barPlay.addEventListener("click", () => {
+      pinned = true;
       if (audio.paused) play();
       else audio.pause();
     });
     bar.querySelector("[data-pinned-show]").addEventListener("click", () => {
-      root.scrollIntoView({ block: "start" });
+      audioPanel.scrollIntoView({ block: "center" });
+    });
+    bar.addEventListener("focusout", (event) => {
+      if (!bar.contains(event.relatedTarget)) renderBar();
     });
     if ("IntersectionObserver" in window) {
-      // Half, to match the rule the transcript uses to choose the bar.
       new IntersectionObserver(
         (entries) => {
-          playerInView = entries[entries.length - 1].intersectionRatio >= 0.5;
+          playButtonInView = entries[entries.length - 1].intersectionRatio === 1;
           renderBar();
         },
-        { threshold: [0, 0.5] },
-      ).observe(root);
+        { threshold: 1 },
+      ).observe(playButton);
     }
 
     rateButtons.forEach((button) => {
@@ -526,6 +533,7 @@ const total = audio ? formatClock(audio.duration) : "";
       }
     });
     audio.addEventListener("play", () => {
+      renderBar();
       renderPlayState(audio.readyState >= 3 ? "playing" : "loading");
       if (!tracked) {
         tracked = true;
@@ -537,7 +545,10 @@ const total = audio ? formatClock(audio.duration) : "";
     });
     audio.addEventListener("playing", () => renderPlayState("playing"));
     audio.addEventListener("waiting", () => { if (!audio.paused) renderPlayState("loading"); });
-    audio.addEventListener("pause", () => renderPlayState("paused"));
+    audio.addEventListener("pause", () => {
+      renderPlayState("paused");
+      renderBar();
+    });
     audio.addEventListener("ended", () => renderPlayState("paused"));
 
     // A failed load hands the reader back to the video without touching the
@@ -551,7 +562,7 @@ const total = audio ? formatClock(audio.duration) : "";
         say("failed");
       }
       // The notice sits at the player; a reader the bar kept far below would never see it.
-      if (pinned) {
+      if (pinned || !bar.hidden) {
         pinned = false;
         renderBar();
         root.scrollIntoView({ block: "start" });
@@ -561,17 +572,24 @@ const total = audio ? formatClock(audio.duration) : "";
     // Sent by the transcript when the player is off screen. Audio takes over
     // for this visit only: the stored preference is the reader's, not ours.
     audioPanel.addEventListener("ngobrolin:seek-pinned", (event) => {
-      const seconds = event.detail && event.detail.seconds;
+      const { seconds, timecode } = event.detail;
       if (typeof seconds !== "number" || Number.isNaN(seconds)) return;
+      const before = timecode.getBoundingClientRect().top;
       if (root.getAttribute("data-media-mode") !== "audio") {
         say(null);
         setMode("audio", false);
       }
       seekTo(seconds);
       play();
+      const moved = timecode.getBoundingClientRect().top - before;
+      if (moved !== 0) window.scrollBy({ top: moved, behavior: "instant" });
       pinned = true;
-      playerInView = false;
+      const { top, bottom } = playButton.getBoundingClientRect();
+      playButtonInView = top >= 0 && bottom <= window.innerHeight;
       renderBar();
+      if (bar.hidden) return;
+      const covered = timecode.getBoundingClientRect().bottom - bar.getBoundingClientRect().top;
+      if (covered > 0) window.scrollBy({ top: Math.ceil(covered) });
     });
 
     // Transcript timecodes broadcast one window event; YouTubeEmbed ignores it
@@ -647,6 +665,21 @@ const total = audio ? formatClock(audio.duration) : "";
 </script>
 
 <style>
+    :global(:root:has([data-audio-panel] audio[src])) {
+        --pinned-bar-height: calc(3.25rem + env(safe-area-inset-bottom));
+        scroll-padding-bottom: calc(var(--pinned-bar-height) + 1.25rem);
+    }
+
+    :global(:root:has([data-audio-panel] audio[src]) body)::after {
+        content: "";
+        flex: none;
+        height: var(--pinned-bar-height);
+    }
+
+    :global(:root:has([data-pinned-bar]:not([hidden])) #scroll-buttons) {
+        bottom: calc(var(--pinned-bar-height) + 1.5rem);
+    }
+
     .audio-seek {
         --progress: 0%;
         appearance: none;
