@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import OfflineIndicator from '../components/OfflineIndicator.astro';
 import { getEpisodes, formatDuration, getCardBlurb, getKeyPoints } from '../lib/episodes';
-import { getDisplayTitle } from '../lib/episode-title';
+import { getCoverTitleScale, getDisplayTitle } from '../lib/episode-title';
 import { getArchiveStats, getYearsWithCounts, getTopTags, getArchivePicks } from '../lib/archive';
 import { formatTagLabel } from '../lib/tags';
 import { Image, getImage } from 'astro:assets';
@@ -148,10 +148,11 @@ const hosts = [
           </div>
         </div>
 
-        <div class="@container lg:col-span-7 lg:col-start-1 lg:row-start-1 flex flex-col gap-5">
+        <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 flex flex-col gap-5">
           <h2
             id="home-latest-title"
             class="type-cover"
+            style={`--cover-title-scale: ${getCoverTitleScale(latestDisplayTitle)}`}
           >
             <a href={`/episodes/${latestEpisode.slug}/`} class="hover:underline decoration-4 underline-offset-8" data-testid="home-latest-link">
               {latestDisplayTitle}

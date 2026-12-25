@@ -8,7 +8,7 @@
 @font-face {
   font-family: "Archivo";
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
   /* The file is instanced to these ranges; widen them only after re-cutting it from the full Archivo. */
   font-weight: 400 800;
   font-stretch: 100% 125%;
@@ -345,9 +345,17 @@ body,
 
 .type-page,
 .type-cover {
-  font-size: 2rem;
   line-height: 1.1;
   overflow-wrap: anywhere;
+}
+
+.type-page {
+  font-size: 2rem;
+}
+
+.type-cover {
+  --cover-size: 2rem;
+  font-size: calc(var(--cover-size) * var(--cover-title-scale, 1));
 }
 
 .type-wordmark {
@@ -370,14 +378,19 @@ body,
 }
 
 .type-reading,
-.type-lead {
+.type-measure {
   max-inline-size: 60ch;
+}
+
+.type-reading,
+.type-lead {
   font-size: 1.125rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
 .type-lead {
+  max-inline-size: 38rem;
   line-height: 1.6;
 }
 
@@ -403,9 +416,12 @@ body,
 }
 
 @media (width >= 48rem) {
-  .type-page,
-  .type-cover {
+  .type-page {
     font-size: 2.75rem;
+  }
+
+  .type-cover {
+    --cover-size: 2.75rem;
   }
 
   .type-section,
@@ -416,7 +432,7 @@ body,
 
 @media (width >= 64rem) {
   .type-cover {
-    font-size: 3.5rem;
+    --cover-size: 3.5rem;
   }
 
   .type-wordmark {

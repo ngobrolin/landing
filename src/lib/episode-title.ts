@@ -56,3 +56,8 @@ export function buildEpisodePageTitle(episodeTitle: string): string {
   const title = episodeTitle.trim();
   return SHOW_NAME.test(title) ? title : `${title} - ${SITE_NAME}`;
 }
+
+export function getCoverTitleScale(displayTitle: string): number {
+  const length = displayTitle.trim().length;
+  return Math.max(0.75, Math.sqrt(49 / Math.max(49, length)));
+}

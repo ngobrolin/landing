@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { getCoverTitleScale } from '../src/lib/episode-title';
 
 test.describe('Homepage', () => {
   test('homepage loads successfully', async ({ page }) => {
@@ -40,6 +41,19 @@ test.describe('Homepage', () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await expect(page.getByTestId('home-latest-link')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId('home-latest-action')).toBeInViewport({ ratio: 1 });
+
+    const title = 'Rahasia Dibalik Konfigurasi File: INI, XML, JSON, YAML, TOML - Mana yang Terbaik?';
+    const headline = page.locator('#home-latest-title');
+    const link = page.getByTestId('home-latest-link');
+    const currentTitle = await link.innerText();
+    await expect(headline).toHaveAttribute('style', `--cover-title-scale: ${getCoverTitleScale(currentTitle)}`);
+    await link.evaluate((element, { title, scale }) => {
+      element.textContent = title;
+      element.closest('h2')?.style.setProperty('--cover-title-scale', String(scale));
+    }, { title, scale: getCoverTitleScale(title) });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(link).toBeInViewport({ ratio: 1 });
     await expect(page.getByTestId('home-latest-action')).toBeInViewport({ ratio: 1 });
   });
 

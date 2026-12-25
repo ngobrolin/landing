@@ -399,8 +399,8 @@ each pairing was chosen to clear, run in both schemes) and `src/styles/palette-l
 source file writes a literal from the retired pre-cover palette).
 
 The site ships one font file, `public/fonts/archivo-latin-wdth.woff2`, declared
-in `global.css` and preloaded by `Layout.astro`. The `.display` class is the
-wide, heavy masthead voice; use it for page-level headings, not body copy.
+in `global.css` and preloaded by `Layout.astro`. Use `type-page` for page titles, `type-cover` for the homepage headline and
+`type-wordmark` for the site name. The shared roles in `DESIGN.md` set other type.
 
 Four surfaces cannot read that stylesheet and therefore restate the tokens by
 hand: `public/offline.html` (served by the service worker without the Astro

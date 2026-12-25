@@ -217,12 +217,10 @@ carried, is gone from the stylesheet. The Langganan button in the navigation is 
 other; YouTube red appears only where a link goes to YouTube.
 
 One typeface does everything. Archivo ships as a single self-hosted variable
-file with a width axis, and the display roles pushes it wide and heavy for
-the wordmark, the cover title, the homepage section headings and the episode
-numerals. The episode page uses the same voice for its title and section
-headings. The archive, topic, about, subscribe and partners pages have not
-taken it yet: their titles are plain 700. All of them share the palette, the
-hairlines and the episode card.
+file with a width axis, and the display roles use its wide, heavy settings for
+the wordmark, the cover headline and page titles. Section and card headings
+stay at the normal width. The palette, hairlines and episode card carry across
+pages.
 
 **Key Characteristics:**
 
@@ -370,8 +368,8 @@ Archivo is the only webfont. Page titles, the cover headline and the wordmark
 use its 118% width axis. Other text uses the normal width. Technical labels
 and clocks use the system monospace stack. The Latin Archivo file covers
 weights 400 through 800 and widths 100% through 125%. The layout preloads it
-and the stylesheet uses `font-display: optional` to avoid swapping faces after
-layout on a slow first visit. Static artwork and the offline
+and the stylesheet uses `font-display: swap` so Archivo replaces the fallback
+when the download completes. Static artwork and the offline
 page use system fonts.
 
 ### Hierarchy
@@ -379,7 +377,7 @@ page use system fonts.
 | Class | Phone | Desktop | Leading | Weight | Use |
 | --- | --- | --- | --- | --- | --- |
 | `type-page` | 32px | 44px | 1.1 | 800 | Page titles, including episode titles |
-| `type-cover` | 32px | 56px | 1.1 | 800 | Homepage lead episode |
+| `type-cover` | 32px | 56px | 1.1 | 800 | Homepage lead episode and 404 numeral |
 | `type-wordmark` | 24px | 30px | 1 | 800 | Site name in the header |
 | `type-section` | 24px | 28px | 1.2 | 700 | Section headings |
 | `type-figure` | 24px | 28px | 1.2 | 700 | Episode row numbers and sponsor figures |
@@ -394,12 +392,17 @@ page use system fonts.
 
 The page, section and figure roles step up at 768px. The cover shares the
 page size there and reaches 56px at 1024px, when the thumbnail sits beside it.
-The wordmark steps up at 1024px. Use the shared roles for type size and leading.
+The homepage applies a size factor to that role for titles over 49 characters,
+using the square root of 49 divided by the title length, with a 0.75 floor. The
+404 numeral uses the full size. The wordmark steps up at 1024px. Use the shared
+roles for type size and leading.
 Give each heading more space above its group than below it. Apply
 `type-reading` to sustained prose and lists, including article copy and
 transcript search results. The 60ch limit yields roughly 60 to 75 characters
-per full desktop line in Indonesian prose. Narrow columns and phones wrap
-within the available width.
+per full desktop line in Indonesian prose. Use `type-measure` for standalone
+metadata at the same measure. Lead paragraphs cap at 38rem so the measure
+stays steady when Archivo replaces the fallback. Card titles wrap in full. Text stays within the
+available width on narrow columns and phones.
 
 ### Named Rules
 
@@ -416,8 +419,7 @@ A centred container (`container mx-auto px-4`) holds every page. The single
 exception is the homepage, whose bands run edge to edge at every width with
 the container inside each one, and the episode page, which does the same for
 its transcript and subscribe bands. Reading surfaces narrow further:
-`max-w-4xl` for an episode page, `max-w-2xl` for about prose, and `60ch` for
-long-form reading blocks.
+`max-w-4xl` for an episode page and `max-w-2xl` for about prose.
 
 The episode page reads top to bottom: breadcrumb, title, a one-sentence deck
 (the brief's first sentence, left out when it runs past 220 characters), the
@@ -560,7 +562,7 @@ The 16:9 thumbnail recurs at three scales: framed in white on the cover,
 
 - **Desktop (`md` and up):** one row over a hairline. The wordmark sits left
   in the masthead voice and is the `h1` on the homepage. Text links are
-  `ink-body`, going `ink` on hover; the red Langganan button closes the row.
+  `ink-body`, going `ink` on hover; the compact blue Langganan button closes the row.
   `aria-current` marks the page or its section.
 - **Mobile:** a hamburger toggles a full-width overlay-tint panel with a top
   hairline. Links stack with `1rem` gaps and the subscribe button goes
@@ -574,7 +576,7 @@ The 16:9 thumbnail recurs at three scales: framed in white on the cover,
 The homepage's lead. Blue Fill ground, `3.5rem` padding at `lg` (`2.5rem` at
 `md`, `1.5rem 1rem` below). Left: the title in Display as a link that
 underlines on hover (4px, offset 8px), a deck in On Accent Muted clamped to
-three lines, then the two cover buttons and the duration. Right: the thumbnail
+three lines, then the cover button and the duration. Right: the thumbnail
 in its white frame, and from `lg` three overlapping `3rem` host avatars with a
 credit line.
 

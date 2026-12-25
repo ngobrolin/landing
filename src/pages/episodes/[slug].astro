@@ -279,7 +279,7 @@ const shortDate = (iso: string) =>
                             </div>
                             <a
                                 href="/subscribe/"
-                                class="bg-accent-strong hover:bg-accent-hover text-on-accent px-6 py-3 rounded-lg font-medium transition whitespace-nowrap text-center"
+                                class="bg-accent-strong hover:bg-accent-hover text-on-accent px-6 py-3 rounded-lg type-control transition whitespace-nowrap text-center"
                                 data-analytics-event="cta_click"
                                 data-analytics-props={JSON.stringify({
                                     cta: "subscribe",
@@ -293,12 +293,6 @@ const shortDate = (iso: string) =>
                     </div>
 
                     <!--
-                        Two quiet lines under the subscribe card, for the two
-                        audiences that are NOT the listener the card just spoke
-                        to. Both stay at text-sm/ink-muted on purpose: the
-                        subscribe CTA is the page's one loud ask and a second
-                        filled button beside it would weaken both.
-
                         The second line is the only path from an episode to
                         /partners. Every episode page previously linked it
                         zero times, which both starved the sponsor page of
