@@ -1,6 +1,6 @@
 ## Kapan satu frontend mulai menghambat rilis?
 
-Contoh di episode ini dimulai dari [tim saldo dan tim riwayat transaksi](https://www.youtube.com/watch?v=4B17oXqMoRY&t=544s). Mereka bekerja di halaman yang sama, tapi punya jadwal sendiri. Kalau perbaikan tampilan saldo harus menunggu perubahan tim riwayat selesai, seberapa sering penundaan itu terjadi? Pertanyaan itu lebih berguna daripada menghitung berapa banyak komponen di repo.
+Dalam contoh episode, [tim saldo dan tim riwayat transaksi](https://www.youtube.com/watch?v=4B17oXqMoRY&t=544s) bekerja di halaman yang sama, tapi punya jadwal sendiri. Kalau perbaikan tampilan saldo harus menunggu perubahan tim riwayat selesai, seberapa sering penundaan itu terjadi? Pertanyaan itu lebih berguna daripada menghitung berapa banyak komponen di repo.
 
 Obrolannya sampai bercanda soal [tim yang mulai berantem setiap mau deploy](https://www.youtube.com/watch?v=4B17oXqMoRY&t=3003s). Tanda konkretnya muncul sesudah lelucon itu: rilis yang tadinya tinggal jalan harus masuk antrean dan menunggu tim lain. [Rilis independen](https://martinfowler.com/articles/micro-frontends.html) masuk akal kalau tiap tim punya bagian produk yang jelas dan bisa mempertahankan kontrak dengan bagian lain.
 

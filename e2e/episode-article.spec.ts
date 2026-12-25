@@ -14,6 +14,35 @@ test('article keeps its transcript on a linked, searchable page with player time
   expect(initial.ok()).toBe(true);
   expect(await initial.text()).not.toContain('data-transcript-container');
 
+  const [markdown, index] = await Promise.all([
+    request.get(`${path.slice(0, -1)}.md`),
+    request.get('/llms-full.txt'),
+  ]);
+  expect(markdown.ok()).toBe(true);
+  expect(index.ok()).toBe(true);
+  const episodeText = await markdown.text();
+  const indexText = await index.text();
+  const jwtEntry = indexText.split('\n## EP ').find((entry) => entry.includes(path))!;
+  for (const text of [episodeText, jwtEntry]) {
+    expect(text).toContain(article.heading);
+    expect(text).toContain(article.intro);
+    expect(text).toContain('| Aspek | JWT bertanda tangan | Session di server |');
+    expect(text).toContain('Kapan session lebih masuk akal?');
+    expect(text).toContain(`${path}transcript/`);
+    expect(text).not.toContain('## Ringkasan');
+    expect(text).not.toContain('## Poin Penting');
+    expect(text).not.toContain('Key points:');
+  }
+
+  const legacy = episodes.find(({ videoId }) => videoId === 'k-4ZMXMGISA')!;
+  const legacySummary = JSON.parse(readFileSync(`src/data/summaries/${legacy.videoId}.json`, 'utf8'));
+  const legacyExport = await request.get(`/episodes/${legacy.slug}.md`);
+  expect(legacyExport.ok()).toBe(true);
+  expect(await legacyExport.text()).toContain(`## Ringkasan\n\n${legacySummary.brief}`);
+  const legacyEntry = indexText.split('\n## EP ').find((entry) => entry.includes(`/episodes/${legacy.slug}/`))!;
+  expect(legacyEntry).toContain(legacySummary.brief);
+  expect(legacyEntry).toContain('Key points:');
+
   await page.goto(path);
   await expect(page.getByRole('heading', { level: 1, name: article.heading })).toBeVisible();
   await expect(page).toHaveTitle(article.seoTitle);

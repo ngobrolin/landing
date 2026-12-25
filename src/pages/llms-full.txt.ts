@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
 import { getEpisodes } from '../lib/episodes';
-import { episodeUrl, getSummary } from '../lib/seo';
+import { episodeUrl, getSummary, getTranscript } from '../lib/seo';
+import { getEpisodeArticle, getEpisodeArticleText, transcriptPath } from '../lib/episode-articles';
 
 export async function GET(context: APIContext) {
   const episodes = getEpisodes();
@@ -20,11 +21,24 @@ export async function GET(context: APIContext) {
   lines.push('');
 
   for (const episode of episodes) {
-    lines.push(`## EP ${episode.episodeNumber}: ${episode.title}`);
+    const article = getEpisodeArticle(episode.videoId);
+    lines.push(`## EP ${episode.episodeNumber}: ${article?.heading ?? episode.title}`);
     lines.push('');
     lines.push(`- Published: ${new Date(episode.publishedAt).toISOString().split('T')[0]}`);
     lines.push(`- URL: ${episodeUrl(siteUrl, episode.slug)}`);
     lines.push(`- YouTube: https://www.youtube.com/watch?v=${episode.videoId}`);
+
+    if (article) {
+      const text = getEpisodeArticleText(episode.videoId, article);
+      const nested = text.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$|^#{2,5}(?= )/gm,
+        (match, fence) => fence ? match : `#${match}`);
+      lines.push('', nested);
+      if (getTranscript(episode.videoId)) {
+        lines.push('', `[Baca dan cari transkrip](${new URL(transcriptPath(episode.slug), siteUrl)})`);
+      }
+      lines.push('');
+      continue;
+    }
 
     const summary = getSummary(episode.videoId);
 

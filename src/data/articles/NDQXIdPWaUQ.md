@@ -1,4 +1,4 @@
-## Mulai dari ukuran input, bukan dari jumlah loop
+## Ukuran input menentukan cara menghitung
 
 Contoh [soal palindrom waktu interview](https://www.youtube.com/watch?v=NDQXIdPWaUQ&t=542s) punya pertanyaan lanjutan: setelah solusinya jalan, seberapa banyak kerja tambahannya kalau teks makin panjang? Tentukan dulu apa yang kamu ukur. Untuk palindrom, `n` bisa berarti jumlah karakter yang diperiksa dan kerja yang dihitung bisa berupa jumlah perbandingan.
 

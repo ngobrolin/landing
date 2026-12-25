@@ -26,3 +26,26 @@ export function getEpisodeArticle(videoId: string) {
 export function transcriptPath(slug: string) {
   return `/episodes/${slug}/transcript/`;
 }
+
+const markdown = import.meta.glob<string>('../data/articles/*.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+
+export function getEpisodeArticleText(videoId: string, article: EpisodeArticle): string {
+  const body = markdown[`../data/articles/${videoId}.md`].trim();
+  if (!article.comparison) return [article.intro, body].join('\n\n');
+
+  const { caption, columns, rows } = article.comparison;
+  const row = (cells: string[]) =>
+    `| ${cells.map((cell) => cell.replaceAll('|', '\\|')).join(' | ')} |`;
+  const table = [
+    `**${caption}**`,
+    '',
+    row(['Aspek', ...columns]),
+    row(['---', '---', '---']),
+    ...rows.map(({ label, values }) => row([label, ...values])),
+  ].join('\n');
+  return [article.intro, table, body].join('\n\n');
+}

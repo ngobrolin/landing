@@ -2,7 +2,7 @@
 
 Waktu [menulis unit test sambil live coding](https://www.youtube.com/watch?v=Viq69Sv_MrI&t=790s), salah satu host ingin mengganti pemanggilan HTTP dengan fungsi tiruan buatan sendiri. Solusinya kecil: jadikan pemanggil HTTP sebagai argumen. Kode aplikasi tetap bisa memakai client asli, sementara test mengirim penggantinya. Baru setelah itu dia bertanya apakah yang barusan dilakukan termasuk dependency injection.
 
-Waktu [kode yang mengirim request ke Gemini dibuka](https://www.youtube.com/watch?v=Viq69Sv_MrI&t=2418s), alasan praktisnya kelihatan. Test tidak perlu menghubungi API sungguhan dan ikut kena rate limit. Host memakai client tiruan dengan metode `post` dan tetap menyediakan client asli sebagai default untuk pemanggilan biasa.
+Alasan praktisnya kelihatan saat mereka membuka [kode yang mengirim request ke Gemini](https://www.youtube.com/watch?v=Viq69Sv_MrI&t=2418s). Test tidak perlu menghubungi API sungguhan dan ikut kena rate limit. Host memakai client tiruan dengan metode `post` dan tetap menyediakan client asli sebagai default untuk pemanggilan biasa.
 
 Default itu berguna kalau kamu sedang merapikan kode yang sudah punya banyak pemanggil. Kamu bisa membuka jalan bagi test tanpa harus mengubah semua pemanggilan di hari yang sama. Kalau keputusan memakai client tertentu perlu dipindah sepenuhnya keluar dari modul, jadikan argumen itu wajib dan pilih implementasinya saat aplikasi dirangkai. Memisahkan [pemilihan implementasi dari pemakaiannya](https://martinfowler.com/articles/injection.html#SeparatingConfigurationFromUse) adalah bagian yang paling terasa di sini.
 
