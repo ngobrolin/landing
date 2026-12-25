@@ -21,7 +21,7 @@ const uniqueTags = tags.length;
   <section class="py-12">
     <div class="container mx-auto px-4">
       <div class="mb-8">
-        <h1 class="text-3xl font-bold text-ink mb-2">Topik</h1>
+        <h1 class="type-page text-ink mb-2">Topik</h1>
         <p class="text-ink-muted">
           {uniqueTags} topik · {taggedEpisodes} dari {totalEpisodes} episode sudah diberi topik
         </p>
@@ -31,12 +31,12 @@ const uniqueTags = tags.length;
         {tags.map(({ tag, count }) => (
           <a
             href={`/tags/${tag}/`}
-            class="block p-4 bg-surface-raised border border-surface-border rounded-lg hover:border-accent/50 transition group"
+            class="block min-w-0 wrap-anywhere p-4 bg-surface-raised border border-surface-border rounded-lg hover:border-accent/50 transition group"
           >
             <div class="text-ink font-medium group-hover:text-accent-text transition mb-1">
               {formatTagLabel(tag)}
             </div>
-            <div class="text-sm text-ink-subtle">
+            <div class="type-meta text-ink-subtle">
               {count} episode
             </div>
           </a>

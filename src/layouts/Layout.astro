@@ -241,7 +241,7 @@ const BrandTag = brandAsHeading ? 'h1' : 'p';
       <nav
         class="container mx-auto px-4 py-4 flex items-center justify-between"
       >
-        <BrandTag class="display text-2xl lg:text-3xl leading-none whitespace-nowrap">
+        <BrandTag class="type-wordmark whitespace-nowrap">
           <a
             href="/"
             class="text-ink hover:text-accent-text transition"
@@ -290,7 +290,7 @@ const BrandTag = brandAsHeading ? 'h1' : 'p';
           >
           <a
             href="/subscribe/"
-            class="bg-accent-strong hover:bg-accent-hover text-on-accent px-4 py-2 rounded-lg text-sm font-medium transition"
+            class="bg-accent-strong hover:bg-accent-hover text-on-accent px-4 py-2 rounded-lg type-control-small transition"
             aria-current={currentMarker("/subscribe")}
             data-analytics-event="cta_click"
             data-analytics-props={JSON.stringify({
@@ -377,7 +377,7 @@ const BrandTag = brandAsHeading ? 'h1' : 'p';
           >
           <a
             href="/subscribe/"
-            class="bg-accent-strong hover:bg-accent-hover text-on-accent px-4 py-3 rounded-lg text-sm font-medium transition text-center mt-2"
+            class="bg-accent-strong hover:bg-accent-hover text-on-accent px-4 py-3 rounded-lg type-control-small transition text-center mt-2"
             aria-current={currentMarker("/subscribe")}
             data-analytics-event="cta_click"
             data-analytics-props={JSON.stringify({
@@ -402,12 +402,12 @@ const BrandTag = brandAsHeading ? 'h1' : 'p';
       <slot />
     </main>
 
-    <footer class:list={['border-t border-surface-border', !flushFooter && 'mt-16']}>
+    <footer class:list={['type-meta border-t border-surface-border', !flushFooter && 'mt-16']}>
       <div class="container mx-auto px-4 py-8">
         <div
           class="flex flex-col md:flex-row justify-between items-center gap-4"
         >
-          <p class="text-ink-muted text-sm">
+          <p class="text-ink-muted">
             © {new Date().getFullYear()} Ngobrolin WEB. Hadir setiap Selasa 20:00
             WIB.
           </p>

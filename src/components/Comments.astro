@@ -6,20 +6,20 @@ interface Props {}
 
 <section class="mt-12 pt-8 border-t border-surface-border">
   <div class="flex items-center justify-between mb-6">
-    <h2 class="text-xl font-bold text-ink">Komentar</h2>
+    <h2 class="type-section text-ink">Komentar</h2>
     <a
       href="https://github.com/ngobrolin/landing/discussions"
       target="_blank"
       rel="noopener noreferrer"
-      class="text-xs sm:text-sm text-ink-muted hover:text-accent-text transition flex items-center gap-1"
+      class="type-meta text-ink-muted hover:text-accent-text transition flex items-center gap-1"
     >
       Buka di GitHub Discussions
     </a>
   </div>
   <div id="comments-wrapper" class="min-h-[100px] relative">
-    <div id="comments-fallback" class="p-4 bg-surface-raised border border-surface-border rounded-lg text-center text-sm text-ink-muted">
+    <div id="comments-fallback" class="p-4 bg-surface-raised border border-surface-border rounded-lg text-center type-meta text-ink-muted">
       <p class="text-ink font-medium">Memuat komentar dari GitHub Discussions...</p>
-      <p class="text-xs text-ink-subtle mt-1">
+      <p class="type-meta text-ink-subtle mt-1">
         Jika komentar tidak muncul karena ekstensi privasi / adblocker, kamu bisa
         <a
           href="https://github.com/ngobrolin/landing/discussions"
@@ -98,7 +98,7 @@ interface Props {}
           fallback.style.display = "block";
           fallback.innerHTML = `
             <p class="text-ink font-medium">Komentar tidak dapat dimuat otomatis.</p>
-            <p class="text-xs text-ink-subtle mt-1">Ekstensi privasi atau adblocker mungkin memblokir widget ini. Silakan <a href="https://github.com/ngobrolin/landing/discussions" target="_blank" rel="noopener noreferrer" class="text-accent-text hover:underline">buka langsung di GitHub Discussions</a>.</p>
+            <p class="type-meta text-ink-subtle mt-1">Ekstensi privasi atau adblocker mungkin memblokir widget ini. Silakan <a href="https://github.com/ngobrolin/landing/discussions" target="_blank" rel="noopener noreferrer" class="text-accent-text hover:underline">buka langsung di GitHub Discussions</a>.</p>
           `;
         }
       };

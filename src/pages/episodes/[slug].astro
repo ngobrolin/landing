@@ -138,7 +138,7 @@ const shortDate = (iso: string) =>
         <div class="container mx-auto px-4">
             <div class="max-w-4xl mx-auto">
                 <nav aria-label="Breadcrumb" class="mb-5">
-                    <ol class="flex items-center gap-2 text-sm text-ink-muted">
+                    <ol class="flex items-center gap-2 type-meta text-ink-muted">
                         <li>
                             <a href="/" class="hover:text-ink transition">Beranda</a>
                         </li>
@@ -156,11 +156,11 @@ const shortDate = (iso: string) =>
                     for a topic, not for the show, so the first thing they read
                     confirms they landed on the right page.
                 -->
-                <h1 class:list={["display text-[clamp(2rem,6vw,3.5rem)] leading-none text-ink", deck ? "mb-4" : "mb-6"]}>
+                <h1 class:list={["type-page text-ink", deck ? "mb-4" : "mb-6"]}>
                     {heading}
-                </h1>{article && <p class="text-sm text-ink-muted mb-3">{displayTitle}</p>}
+                </h1>{article && <p class="type-meta text-ink-muted mb-3">{displayTitle}</p>}
                 {deck && (
-                    <p class="max-w-[44rem] text-xl leading-snug text-ink mb-6" data-testid="episode-deck">
+                    <p class="type-lead text-ink mb-6" data-testid="episode-deck">
                         {deck}
                     </p>
                 )}{article?.comparison && <EpisodeComparison comparison={article.comparison} />}
@@ -172,7 +172,7 @@ const shortDate = (iso: string) =>
                     thumbnail={optimizedThumbnail.src}
                     transitionName={`episode-thumbnail-${episode.slug}`}
                 >
-                    <p slot="lead" class="text-sm text-ink-muted tabular-nums">
+                    <p slot="lead" class="type-meta text-ink-muted tabular-nums">
                         <span class="font-bold text-ink" data-testid="episode-number-badge">EP {episode.episodeNumber}</span>
                         <span aria-hidden="true"> · </span>
                         <time datetime={episode.publishedAt}>{formattedDate}</time>
@@ -208,12 +208,12 @@ const shortDate = (iso: string) =>
 
                     <details class="mt-2">
                         <summary
-                            class="inline-flex items-center min-h-11 cursor-pointer text-ink-muted hover:text-ink transition text-sm font-medium"
+                            class="inline-flex items-center min-h-11 cursor-pointer text-ink-muted hover:text-ink transition type-meta font-medium"
                         >
                             Deskripsi asli dari YouTube
                         </summary>
                         <p
-                            class="max-w-[68ch] text-ink-body leading-relaxed whitespace-pre-line mt-2"
+                            class="type-reading text-ink-body whitespace-pre-line mt-2"
                         >
                             {episode.description}
                         </p>
@@ -231,7 +231,7 @@ const shortDate = (iso: string) =>
                 {
                     relatedEpisodes.length > 0 && (
                         <section class="pt-12 md:pt-16" data-testid="related-episodes">
-                            <h2 class="display text-xl md:text-2xl text-ink mb-3">
+                            <h2 class="type-section text-ink mb-3">
                                 Episode Terkait
                             </h2>
                             <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
@@ -242,12 +242,12 @@ const shortDate = (iso: string) =>
                                             class="group grid grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-x-3.5 py-2.5"
                                             data-testid="related-episode"
                                         >
-                                            <span class="display text-xl text-accent-text tabular-nums">{ep.episodeNumber}</span>
+                                            <span class="type-figure text-accent-text tabular-nums">{ep.episodeNumber}</span>
                                             <span class="flex flex-col gap-0.5 min-w-0">
-                                                <span class="text-lg font-bold leading-snug text-ink group-hover:text-accent-text transition">
+                                                <span class="type-title text-ink group-hover:text-accent-text transition">
                                                     {getDisplayTitle(ep.title)}
                                                 </span>
-                                                <span class="text-sm text-ink-subtle tabular-nums">
+                                                <span class="type-meta text-ink-subtle tabular-nums">
                                                     {shortDate(ep.publishedAt)}
                                                     {formatDuration(ep.duration) && ` · ${formatDuration(ep.duration)}`}
                                                 </span>
@@ -291,11 +291,11 @@ const shortDate = (iso: string) =>
                             <div>
                                 <h2
                                     id="episode-subscribe-heading"
-                                    class="text-ink font-semibold text-lg mb-1"
+                                    class="text-ink mb-1 type-section"
                                 >
                                     Suka episode ini?
                                 </h2>
-                                <p class="text-ink-muted text-sm">
+                                <p class="text-ink-muted type-meta">
                                     Episode baru setiap Selasa malam. Dengarkan
                                     lewat <span class="text-ink-body">YouTube</span>,
                                     <span class="text-ink-body">Spotify</span>, atau
@@ -305,7 +305,7 @@ const shortDate = (iso: string) =>
                             </div>
                             <a
                                 href="/subscribe/"
-                                class="bg-accent-strong hover:bg-accent-hover text-on-accent px-6 py-3 rounded-lg font-medium transition whitespace-nowrap text-center"
+                                class="bg-accent-strong hover:bg-accent-hover text-on-accent px-6 py-3 rounded-lg type-control transition whitespace-nowrap text-center"
                                 data-analytics-event="cta_click"
                                 data-analytics-props={JSON.stringify({
                                     cta: "subscribe",
@@ -319,12 +319,6 @@ const shortDate = (iso: string) =>
                     </div>
 
                     <!--
-                        Two quiet lines under the subscribe card, for the two
-                        audiences that are NOT the listener the card just spoke
-                        to. Both stay at text-sm/ink-muted on purpose: the
-                        subscribe CTA is the page's one loud ask and a second
-                        filled button beside it would weaken both.
-
                         The second line is the only path from an episode to
                         /partners. Every episode page previously linked it
                         zero times, which both starved the sponsor page of
@@ -335,7 +329,7 @@ const shortDate = (iso: string) =>
                         echoes the /partners H1 so the click has scent.
                     -->
                     <div
-                        class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm"
+                        class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 type-meta"
                     >
                         <a
                             href="https://github.com/orgs/ngobrolin/discussions"
@@ -416,7 +410,7 @@ const shortDate = (iso: string) =>
                                     href={`/episodes/${prevEpisode.slug}/`}
                                     class="p-4 bg-surface-raised border border-surface-border rounded-lg hover:border-accent/50 transition group"
                                 >
-                                    <span class="text-ink-muted text-sm">Episode Sebelumnya</span>
+                                    <span class="text-ink-muted type-meta">Episode Sebelumnya</span>
                                     <p class="text-ink font-medium mt-1 group-hover:text-accent-text transition line-clamp-1">
                                         {getDisplayTitle(prevEpisode.title)}
                                     </p>
@@ -432,7 +426,7 @@ const shortDate = (iso: string) =>
                                     href={`/episodes/${nextEpisode.slug}/`}
                                     class="p-4 bg-surface-raised border border-surface-border rounded-lg hover:border-accent/50 transition group sm:text-right"
                                 >
-                                    <span class="text-ink-muted text-sm">Episode Selanjutnya</span>
+                                    <span class="text-ink-muted type-meta">Episode Selanjutnya</span>
                                     <p class="text-ink font-medium mt-1 group-hover:text-accent-text transition line-clamp-1">
                                         {getDisplayTitle(nextEpisode.title)}
                                     </p>
