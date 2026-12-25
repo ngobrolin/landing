@@ -11,7 +11,10 @@ const REQUIRED_FIELDS = ['heading', 'seoTitle', 'metaDescription', 'intro', 'pub
 const INTRO_WORDS = [40, 60] as const;
 const BODY_WORDS = [600, 950] as const;
 const SECTIONS = [3, 6] as const;
-const LIVE_LINKS_BETWEEN_CAPTIONS = new Set(['https://www.youtube.com/watch?v=KPZ-BgtX1kk&t=1800s']);
+const LIVE_EXCEPTIONS: Record<string, string> = {
+  'KPZ-BgtX1kk': 'https://www.youtube.com/watch?v=KPZ-BgtX1kk&t=1800s has no caption at that second',
+  cjqz5C0eWgc: 'links to no other episode',
+};
 
 interface Cue {
   start: number;
@@ -27,12 +30,15 @@ const readData = (path: string) => readFileSync(join(DATA_DIR, path), 'utf8');
 const readJson = (path: string) => JSON.parse(readData(path));
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim() !== '';
 
-const slugs = new Map<string, string>(
-  readJson('episodes.json').map((episode: { videoId: string; title: string; slug?: string }) => [
-    episode.videoId,
-    resolveSlug(episode),
-  ]),
-);
+const episodes: { videoId: string; title: string; slug?: string; publishedAt: string }[] = readJson('episodes.json');
+const slugs = new Map(episodes.map((episode) => [episode.videoId, resolveSlug(episode)]));
+const articleIds = [...new Set(readdirSync(ARTICLES_DIR).map((file) => parse(file).name))];
+const episodeRoutes = new Set([
+  '',
+  ...episodes.map(({ publishedAt }) => publishedAt.slice(0, 4)),
+  ...[...slugs.values()].flatMap((slug) => [slug, `${slug}.md`]),
+  ...articleIds.map((videoId) => `${slugs.get(videoId)}/transcript`),
+]);
 
 const withoutCode = (markdown: string) => markdown.replace(/^```[^]*?^```/gm, ' ');
 
@@ -82,12 +88,14 @@ function findTimestampProblems(videoId: string, body: string, cues: Cue[]): stri
   return problems;
 }
 
-function findEpisodeLinkProblems(body: string): string[] {
-  const known = new Set(slugs.values());
-  return [...body.matchAll(/\]\((?:https:\/\/ngobrol\.in)?\/episodes\/([^)\s/#?]+)/g)]
-    .map((match) => match[1].replace(/\.md$/, ''))
-    .filter((slug) => !known.has(slug))
-    .map((slug) => `/episodes/${slug} is not a stored slug`);
+function findEpisodeLinkProblems(videoId: string, body: string): string[] {
+  const routes = [...body.matchAll(/\]\((?:https:\/\/ngobrol\.in)?\/episodes(?:\/([^)\s#?]*))?/g)]
+    .map(([, route = '']) => route.replace(/(?<!\.md)\/$/, ''));
+  const otherSlugs = new Set([...slugs].filter(([id]) => id !== videoId).map(([, slug]) => slug));
+  return [
+    ...routes.filter((route) => !episodeRoutes.has(route)).map((route) => `/episodes/${route} is not a page on this site`),
+    ...(routes.some((route) => otherSlugs.has(route)) ? [] : ['links to no other episode']),
+  ];
 }
 
 function findArticleProblems(videoId: string, { metadata, body }: ArticleFiles, cues: Cue[]): string[] {
@@ -103,7 +111,7 @@ function findArticleProblems(videoId: string, { metadata, body }: ArticleFiles, 
     ...findComparisonProblems(comparison),
     ...(/[\u2013\u2014]/.test(JSON.stringify(metadata) + body) ? ['contains an en or em dash'] : []),
     ...findTimestampProblems(videoId, body, cues),
-    ...findEpisodeLinkProblems(body),
+    ...findEpisodeLinkProblems(videoId, body),
     ...findRangeProblems('intro words', countWords(String(intro ?? '')), INTRO_WORDS),
     ...findRangeProblems('body words', countWords(body), BODY_WORDS),
     ...findRangeProblems('## headings', withoutCode(body).match(/^## /gm)?.length ?? 0, SECTIONS),
@@ -119,17 +127,15 @@ function loadArticle(videoId: string): ArticleFiles {
 }
 
 describe('article files', () => {
-  const videoIds = [...new Set(readdirSync(ARTICLES_DIR).map((file) => parse(file).name))];
-
-  it.each(videoIds)('%s follows the article contract', (videoId) => {
+  it.each(articleIds)('%s follows the article contract', (videoId) => {
     const { segments } = readJson(`transcripts/${videoId}.json`);
     const problems = findArticleProblems(videoId, loadArticle(videoId), segments);
-    expect(problems.filter((problem) => !LIVE_LINKS_BETWEEN_CAPTIONS.has(problem.split(' ')[0]))).toEqual([]);
+    expect(problems.filter((problem) => problem !== LIVE_EXCEPTIONS[videoId])).toEqual([]);
   });
 });
 
 describe('article contract', () => {
-  const [[videoId, slug]] = slugs;
+  const [[videoId, slug], [, otherSlug]] = slugs;
   const cues = [{ start: 10, end: 14 }];
   const metadata = {
     heading: 'Kapan perlu dipakai?',
@@ -140,7 +146,7 @@ describe('article contract', () => {
     comparison: { caption: 'Pilih mana?', columns: ['A', 'B'], rows: [{ label: 'Biaya', values: ['1', '2'] }] },
   };
   const body = [
-    `[kutipan](https://www.youtube.com/watch?v=${videoId}&t=12s) dan [terkait](/episodes/${slug}/)`,
+    `[kutipan](https://www.youtube.com/watch?v=${videoId}&t=12s) dan [terkait](/episodes/${otherSlug}/)`,
     ...['Satu', 'Dua', 'Tiga'].map((title) => `## ${title}\n\n${'kata '.repeat(230)}`),
   ].join('\n\n');
   const withMetadata = (change: object) => ({ metadata: { ...metadata, ...change }, body });
@@ -177,12 +183,20 @@ describe('article contract', () => {
     ['an episode link without a time', withText(`[x](https://www.youtube.com/watch?v=${videoId})`), 'is not https'],
     ['a short episode link', withText(`[x](https://youtu.be/${videoId}?t=12s)`), 'is not https'],
     ['a time with no caption', withText(`[x](https://www.youtube.com/watch?v=${videoId}&t=14s)`), 'no caption'],
-    ['an unknown slug', withText('[x](/episodes/tidak-ada/)'), 'not a stored slug'],
+    ['an unknown slug', withText('[x](/episodes/tidak-ada/)'), 'not a page'],
+    ['an unknown page under a real slug', withText(`[x](/episodes/${otherSlug}/tidak-ada/)`), 'not a page'],
+    ['a link only to itself', { metadata, body: body.replace(otherSlug, slug) }, 'links to no other episode'],
     ['a short intro', withMetadata({ intro: 'Pendek.' }), 'intro words: 1,'],
     ['a short body', { metadata, body: '## Satu\n\n## Dua\n\n## Tiga' }, 'body words: 3,'],
     ['two sections', { metadata, body: body.replace('## Tiga', 'Tiga') }, '## headings: 2,'],
   ])('rejects %s', (_, files, problem) => {
     expect(findArticleProblems(videoId, files, cues).join('\n')).toContain(problem);
+  });
+
+  it('accepts every kind of episode page', () => {
+    const paths = ['', `${slug}/`, `${slug}.md`, `${slugs.get(articleIds[0])}/transcript/`, `${episodes[0].publishedAt.slice(0, 4)}/`];
+    const links = paths.map((path) => `[x](/episodes/${path})`).join(' ');
+    expect(findArticleProblems(videoId, withText(links), cues)).toEqual([]);
   });
 
   it('does not count a heading inside a code sample as a section', () => {
