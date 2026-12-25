@@ -5,6 +5,7 @@
   "intro": "Cache menyimpan salinan respons atau hasil perhitungan supaya permintaan berikutnya tidak mengulang kerja yang sama. Di web, salinan itu bisa ada di browser, CDN, dan server, masing-masing dengan umur sendiri. Sebelum memasangnya, tentukan apa yang boleh disimpan, berapa lama datanya boleh basi, dan siapa yang harus memperbaruinya.",
   "publishedAt": "2026-12-25T05:58:06Z",
   "comparison": {
+    "rowHeader": "Lokasi",
     "caption": "Di mana cache disimpan?",
     "columns": [
       "Isinya",

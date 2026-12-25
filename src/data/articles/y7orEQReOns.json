@@ -5,6 +5,7 @@
   "intro": "Core Web Vitals adalah tiga metrik dari Google tentang pengalaman pengunjung: LCP untuk kecepatan konten utama tampil, INP untuk respons saat halaman dipakai, dan CLS untuk kestabilan tata letak. Untuk memperbaikinya, cek data pengunjung di Search Console atau PageSpeed Insights, pilih metrik yang gagal, lalu cari elemen atau interaksi yang jadi penyebabnya.",
   "publishedAt": "2026-12-25T05:57:58Z",
   "comparison": {
+    "rowHeader": "Metrik",
     "caption": "Target tiap metrik dan yang dicek dulu",
     "columns": [
       "Nilai baik",
