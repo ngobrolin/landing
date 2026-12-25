@@ -1,11 +1,15 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync, readdirSync } from 'fs';
+import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { resolveSlug } from '../src/lib/slug';
 import { dropRepeatedCues, getDeck, offeredTerms, termCandidates } from '../src/lib/transcript-view';
 
 const TRANSCRIPTS_DIR = join(process.cwd(), 'src/data/transcripts');
 const EPISODES_FILE = join(process.cwd(), 'src/data/episodes.json');
+
+function hasArticle(videoId: string): boolean {
+  return existsSync(join(process.cwd(), 'src/data/articles', `${videoId}.json`));
+}
 
 /** Find the page path of an episode that has a transcript. */
 function episodePathWithTranscript(): string {
@@ -20,7 +24,7 @@ function episodePathWithTranscript(): string {
     );
 
     const episode = episodes.find((ep) => ep.videoId === transcript.videoId);
-    if (episode) {
+    if (episode && !hasArticle(episode.videoId)) {
       return `/episodes/${resolveSlug(episode)}`;
     }
   }
@@ -34,6 +38,7 @@ function episodeWithTerms(): { path: string; term: string; count: number } {
     JSON.parse(readFileSync(EPISODES_FILE, 'utf-8'));
 
   for (const episode of episodes) {
+    if (hasArticle(episode.videoId)) continue;
     const read = (dir: string) => {
       try {
         return JSON.parse(readFileSync(join(process.cwd(), 'src/data', dir, `${episode.videoId}.json`), 'utf-8'));
@@ -63,6 +68,7 @@ function episodeWithDeck(): { path: string; deck: string } {
     JSON.parse(readFileSync(EPISODES_FILE, 'utf-8'));
 
   for (const episode of episodes) {
+    if (hasArticle(episode.videoId)) continue;
     try {
       const summary = JSON.parse(
         readFileSync(join(process.cwd(), 'src/data/summaries', `${episode.videoId}.json`), 'utf-8'),
