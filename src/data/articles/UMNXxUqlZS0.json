@@ -35,10 +35,11 @@
       {
         "label": "Kalau gagal",
         "values": [
-          "401: minta login.",
-          "403: akses ditolak."
+          "401: kredensial tidak ada atau tidak valid.",
+          "403: server menolak aksesnya."
         ]
       }
     ]
-  }
+  },
+  "updatedAt": "2026-12-25T06:09:54Z"
 }

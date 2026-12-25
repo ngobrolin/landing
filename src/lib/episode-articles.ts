@@ -1,5 +1,8 @@
+export const DEFAULT_ROW_HEADER = 'Aspek';
+
 export interface EpisodeComparison {
   caption: string;
+  rowHeader?: string;
   columns: [string, string];
   rows: { label: string; values: [string, string] }[];
 }
@@ -37,13 +40,13 @@ export function getEpisodeArticleText(videoId: string, article: EpisodeArticle):
   const body = markdown[`../data/articles/${videoId}.md`].trim();
   if (!article.comparison) return [article.intro, body].join('\n\n');
 
-  const { caption, columns, rows } = article.comparison;
+  const { caption, rowHeader = DEFAULT_ROW_HEADER, columns, rows } = article.comparison;
   const row = (cells: string[]) =>
     `| ${cells.map((cell) => cell.replaceAll('|', '\\|')).join(' | ')} |`;
   const table = [
     `**${caption}**`,
     '',
-    row(['Aspek', ...columns]),
+    row([rowHeader, ...columns]),
     row(['---', '---', '---']),
     ...rows.map(({ label, values }) => row([label, ...values])),
   ].join('\n');
