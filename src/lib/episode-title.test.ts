@@ -62,11 +62,15 @@ describe('getDisplayTitle', () => {
   it('falls back to the original when the title is only the suffix', () => {
     expect(getDisplayTitle('Ngobrolin WEB')).toBe('Ngobrolin WEB');
     expect(getDisplayTitle('- Ngobrolin WEB')).toBe('- Ngobrolin WEB');
+    expect(getDisplayTitle('| Ngobrolin WEB')).toBe('| Ngobrolin WEB');
     expect(getDisplayTitle('  ')).toBe('');
   });
 
-  it('handles an en dash separator', () => {
-    expect(getDisplayTitle('Deno – Ngobrolin WEB')).toBe('Deno');
+  it('handles an en dash or pipe separator', () => {
+    expect(getDisplayTitle('Deno \u2013 Ngobrolin WEB')).toBe('Deno');
+    expect(getDisplayTitle('33 Fitur CSS 2026 Pengganti JavaScript | Ngobrolin WEB')).toBe(
+      '33 Fitur CSS 2026 Pengganti JavaScript'
+    );
   });
 
   it('never returns an empty string for a real episode', () => {
@@ -87,7 +91,7 @@ describe('getDisplayTitle', () => {
     for (const ep of getEpisodes()) {
       const shown = getDisplayTitle(ep.title);
       expect(
-        /[-–]\s*ng(?:ob|bo)r(?:o)?lin\s+web\s*(?:ep\.?\s*\d+)?$/i.test(shown),
+        /[-\u2013\u2014|]\s*ng(?:ob|bo)r(?:o)?lin\s+web\s*(?:ep\.?\s*\d+)?$/i.test(shown),
         `still suffixed: ${shown}`
       ).toBe(false);
     }

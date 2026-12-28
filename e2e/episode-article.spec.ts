@@ -79,3 +79,48 @@ test('article keeps its transcript on a linked, searchable page with player time
   await expect(page.locator('[data-audio-seek]')).toHaveValue(String(Math.floor(time)));
   await expect(page.getByTestId('pinned-player')).toBeVisible();
 });
+
+test('article code blocks are padded and aligned to the episode column without overflowing on phones', async ({ page }) => {
+  const codeEpisode = episodes.find(({ videoId }) => videoId === 'M9vL50TBopE')!;
+  const codePath = `/episodes/${codeEpisode.slug}/`;
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(codePath);
+
+  const metrics = await page.evaluate(() => {
+    const rect = (sel: string) => {
+      const r = document.querySelector(sel)!.getBoundingClientRect();
+      return { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom) };
+    };
+    const pre = document.querySelector('[data-episode-article] pre')!;
+    const cs = getComputedStyle(pre);
+    const prevBottom = pre.previousElementSibling!.getBoundingClientRect().bottom;
+    const nextTop = pre.nextElementSibling!.getBoundingClientRect().top;
+    const preRect = pre.getBoundingClientRect();
+    return {
+      deck: rect('[data-testid="episode-deck"]'),
+      media: rect('[data-episode-media]'),
+      table: rect('.episode-comparison'),
+      copy: rect('[data-episode-article]'),
+      pre: { left: Math.round(preRect.left), right: Math.round(preRect.right) },
+      paddingTop: parseFloat(cs.paddingTop),
+      paddingLeft: parseFloat(cs.paddingLeft),
+      gapAbove: Math.round(preRect.top - prevBottom),
+      gapBelow: Math.round(nextTop - preRect.bottom),
+    };
+  });
+
+  // Every block shares the episode reading column, with the player before the comparison table.
+  expect(metrics.media.top).toBeLessThan(metrics.table.top);
+  for (const box of [metrics.deck, metrics.table, metrics.copy, metrics.pre]) {
+    expect(box).toEqual({ ...box, left: metrics.media.left, right: metrics.media.right });
+  }
+  expect(metrics.paddingTop).toBeGreaterThanOrEqual(12);
+  expect(metrics.paddingLeft).toBeGreaterThanOrEqual(12);
+  expect(metrics.gapAbove).toBeGreaterThanOrEqual(16);
+  expect(metrics.gapBelow).toBeGreaterThanOrEqual(16);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBe(0);
+});

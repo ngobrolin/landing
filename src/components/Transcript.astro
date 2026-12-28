@@ -165,7 +165,7 @@ const linkClass = "font-semibold text-accent-text hover:text-ink transition curs
                 </summary>
                 <div class="mt-3 flex flex-col gap-4">
                     {minutes.map((minute) => (
-                        <p class="type-reading text-ink-body">
+                        <p class="type-reading max-w-none text-ink-body">
                             <button
                                 type="button"
                                 class:list={[stampClass, "mr-2.5"]}
@@ -262,7 +262,7 @@ const linkClass = "font-semibold text-accent-text hover:text-ink transition curs
 
     function resultRow(index, query) {
       const row = document.createElement("p");
-      row.className = "type-reading text-ink-body";
+      row.className = "type-reading max-w-none text-ink-body";
       row.setAttribute("data-transcript-result", "");
 
       const stamp = document.createElement("button");

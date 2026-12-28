@@ -418,8 +418,8 @@ durations, counts, the issue line, the audio clock) take `tabular-nums`.
 A centred container (`container mx-auto px-4`) holds every page. The single
 exception is the homepage, whose bands run edge to edge at every width with
 the container inside each one, and the episode page, which does the same for
-its transcript and subscribe bands. Reading surfaces narrow further:
-`max-w-4xl` for an episode page and `max-w-2xl` for about prose.
+its transcript and subscribe bands. Reading surfaces narrow further to
+`max-w-2xl` on episode and about pages.
 
 The episode page reads top to bottom: breadcrumb, title, a one-sentence deck
 (the brief's first sentence, left out when it runs past 220 characters), the
