@@ -378,9 +378,15 @@ body,
   overflow-wrap: anywhere;
 }
 
-.type-reading,
-.type-measure {
-  max-inline-size: 60ch;
+@layer components {
+  .type-reading,
+  .type-measure {
+    max-width: 60ch;
+  }
+
+  .type-lead {
+    max-width: 38rem;
+  }
 }
 
 .type-reading,
@@ -391,7 +397,6 @@ body,
 }
 
 .type-lead {
-  max-inline-size: 38rem;
   line-height: 1.6;
 }
 

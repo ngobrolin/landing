@@ -31,7 +31,7 @@ const thumbnail = await getImage({
 <Layout title={`${title} | Ngobrolin WEB`} omitCanonical noindex image={episode.thumbnail} preloadImage={thumbnail.src}>
   <div class="reading-progress" aria-hidden="true"></div>
   <div class="container mx-auto px-4 pt-8 pb-8 md:pb-12">
-    <div class="max-w-4xl mx-auto">
+    <div class="max-w-2xl mx-auto">
       <a class="text-accent-text underline" href={`/episodes/${episode.slug}/`}>Kembali ke artikel</a>
       <h1 class="type-page text-ink mt-4 mb-6">{title}</h1>
       <EpisodeMedia episode={episode} displayTitle={displayTitle} thumbnail={thumbnail.src} />

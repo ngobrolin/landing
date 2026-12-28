@@ -1,7 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import EpisodeMedia from "../../components/EpisodeMedia.astro";
-import EpisodeComparison from "../../components/EpisodeComparison.astro";
 import EpisodeArticle from "../../components/EpisodeArticle.astro";
 import { getEpisodeArticle, transcriptPath } from "../../lib/episode-articles";
 import Transcript from "../../components/Transcript.astro";
@@ -134,9 +133,9 @@ const shortDate = (iso: string) =>
         {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
     </Fragment>
     <div class="reading-progress" aria-hidden="true"></div>
-    <article class="pt-8 md:pt-12">
+    <article class="pt-6 md:pt-8">
         <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-2xl mx-auto">
                 <nav aria-label="Breadcrumb" class="mb-5">
                     <ol class="flex items-center gap-2 type-meta text-ink-muted">
                         <li>
@@ -160,10 +159,10 @@ const shortDate = (iso: string) =>
                     {heading}
                 </h1>{article && <p class="type-meta text-ink-muted mb-3">{displayTitle}</p>}
                 {deck && (
-                    <p class="type-lead text-ink mb-6" data-testid="episode-deck">
+                    <p class="type-lead max-w-none text-ink mb-6" data-testid="episode-deck">
                         {deck}
                     </p>
-                )}{article?.comparison && <EpisodeComparison comparison={article.comparison} />}
+                )}
 
                 <!-- EpisodeMedia sets the Video / Audio saja toggle on this row, so the meta line costs no extra height. -->
                 <EpisodeMedia
@@ -203,7 +202,7 @@ const shortDate = (iso: string) =>
         <!-- The transcript as a tool, on its own raised band like the homepage archive. -->
         {!article && <div class:list={["mt-10 md:mt-14", transcript && "bg-surface-raised py-12 md:py-16"]}>
             <div class="container mx-auto px-4">
-                <div class="max-w-4xl mx-auto">
+                <div class="max-w-2xl mx-auto">
                     <Transcript videoId={episode.videoId} />
 
                     <details class="mt-2">
@@ -213,7 +212,7 @@ const shortDate = (iso: string) =>
                             Deskripsi asli dari YouTube
                         </summary>
                         <p
-                            class="type-reading text-ink-body whitespace-pre-line mt-2"
+                            class="type-reading max-w-none text-ink-body whitespace-pre-line mt-2"
                         >
                             {episode.description}
                         </p>
@@ -223,7 +222,7 @@ const shortDate = (iso: string) =>
         </div>}
 
         <div class="container mx-auto px-4">
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-2xl mx-auto">
                 <!--
                     Rows, not cards: six thumbnails took a quarter of a
                     phone's page for links a reader scans by title.
@@ -234,7 +233,7 @@ const shortDate = (iso: string) =>
                             <h2 class="type-section text-ink mb-3">
                                 Episode Terkait
                             </h2>
-                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
                                 {relatedEpisodes.map((ep) => (
                                     <li>
                                         <a
@@ -283,7 +282,7 @@ const shortDate = (iso: string) =>
             aria-labelledby="episode-subscribe-heading"
         >
             <div class="container mx-auto px-4">
-                <div class="max-w-4xl mx-auto">
+                <div class="max-w-2xl mx-auto">
                     <div data-testid="episode-subscribe">
                         <div
                             class="flex flex-col md:flex-row md:items-center justify-between gap-5"
@@ -393,60 +392,55 @@ const shortDate = (iso: string) =>
         </section>
 
         <div class="container mx-auto px-4 pb-8 md:pb-12">
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-2xl mx-auto">
 
                 <!-- Comments -->
                 <Comments />
 
                 <!-- Navigation -->
-                <nav
-                    class="mt-12"
-                    aria-label="Episode sebelumnya dan selanjutnya"
-                >
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {
-                            prevEpisode ? (
-                                <a
-                                    href={`/episodes/${prevEpisode.slug}/`}
-                                    class="p-4 bg-surface-raised border border-surface-border rounded-lg hover:border-accent/50 transition group"
-                                >
-                                    <span class="text-ink-muted type-meta">Episode Sebelumnya</span>
-                                    <p class="text-ink font-medium mt-1 group-hover:text-accent-text transition line-clamp-1">
-                                        {getDisplayTitle(prevEpisode.title)}
-                                    </p>
-                                </a>
-                            ) : (
-                                <div class="hidden sm:block" />
-                            )
-                        }
+                {
+                    (prevEpisode || nextEpisode) && (
+                        <nav
+                            class="mt-12"
+                            aria-label="Episode sebelumnya dan selanjutnya"
+                        >
+                            <div
+                                class:list={[
+                                    "grid grid-cols-1 gap-4",
+                                    prevEpisode && nextEpisode && "sm:grid-cols-2",
+                                ]}
+                            >
+                                {prevEpisode && (
+                                    <a
+                                        href={`/episodes/${prevEpisode.slug}/`}
+                                        class="p-4 bg-surface-raised border border-surface-border rounded-lg hover:border-accent/50 transition group"
+                                    >
+                                        <span class="text-ink-muted type-meta">Episode Sebelumnya</span>
+                                        <p class="text-ink font-medium mt-1 group-hover:text-accent-text transition">
+                                            {getDisplayTitle(prevEpisode.title)}
+                                        </p>
+                                    </a>
+                                )}
 
-                        {
-                            nextEpisode ? (
-                                <a
-                                    href={`/episodes/${nextEpisode.slug}/`}
-                                    class="p-4 bg-surface-raised border border-surface-border rounded-lg hover:border-accent/50 transition group sm:text-right"
-                                >
-                                    <span class="text-ink-muted type-meta">Episode Selanjutnya</span>
-                                    <p class="text-ink font-medium mt-1 group-hover:text-accent-text transition line-clamp-1">
-                                        {getDisplayTitle(nextEpisode.title)}
-                                    </p>
-                                </a>
-                            ) : (
-                                <div class="hidden sm:block" />
-                            )
-                        }
-                    </div>
-                </nav>
+                                {nextEpisode && (
+                                    <a
+                                        href={`/episodes/${nextEpisode.slug}/`}
+                                        class:list={[
+                                            "p-4 bg-surface-raised border border-surface-border rounded-lg hover:border-accent/50 transition group",
+                                            prevEpisode && "sm:text-right",
+                                        ]}
+                                    >
+                                        <span class="text-ink-muted type-meta">Episode Selanjutnya</span>
+                                        <p class="text-ink font-medium mt-1 group-hover:text-accent-text transition">
+                                            {getDisplayTitle(nextEpisode.title)}
+                                        </p>
+                                    </a>
+                                )}
+                            </div>
+                        </nav>
+                    )
+                }
             </div>
         </div>
     </article>
 </Layout>
-
-<style>
-    .line-clamp-1 {
-        display: -webkit-box;
-        -webkit-line-clamp: 1;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
-    }
-</style>

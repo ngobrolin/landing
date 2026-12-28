@@ -19,7 +19,7 @@ try {
 
 const editUrl = `https://github.com/ngobrolin/landing/edit/main/src/data/summaries/${videoId}.json`;
 const keyPoints = summary?.keyPoints ?? [];
-const briefClass = 'type-reading text-ink-body whitespace-pre-line';
+const briefClass = 'type-reading max-w-none text-ink-body whitespace-pre-line';
 ---
 
 {summary && (
@@ -47,7 +47,7 @@ const briefClass = 'type-reading text-ink-body whitespace-pre-line';
       <>
         <ul class="flex flex-col gap-3.5" data-testid="episode-key-points">
           {keyPoints.map((point) => (
-            <li class="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-3.5 type-reading text-ink-body">
+            <li class="grid grid-cols-[0.625rem_minmax(0,1fr)] gap-x-3.5 type-reading max-w-none text-ink-body">
               <span class="mt-[0.55em] h-2.5 w-2.5 bg-highlight" aria-hidden="true"></span>
               <span>{point}</span>
             </li>

@@ -1,6 +1,7 @@
 ---
 import type { MarkdownInstance } from "astro";
 import type { EpisodeArticle } from "../lib/episode-articles";
+import EpisodeComparison from "./EpisodeComparison.astro";
 
 interface Props {
   article: EpisodeArticle;
@@ -21,8 +22,9 @@ const formattedDate = new Intl.DateTimeFormat("id-ID", {
 }).format(new Date(date));
 ---
 
-<div class="episode-copy type-reading text-ink-body" data-episode-article={videoId}>
+<div class="episode-copy type-reading max-w-none text-ink-body" data-episode-article={videoId}>
   <p class="type-meta text-ink-muted">Ngobrolin WEB · <time datetime={date}>{formattedDate}</time></p>
+  {article.comparison && <EpisodeComparison comparison={article.comparison} />}
   <Content />
   {transcriptUrl && <p><a href={transcriptUrl}>Baca dan cari transkrip</a></p>}
 </div>
@@ -64,8 +66,11 @@ const formattedDate = new Intl.DateTimeFormat("id-ID", {
     color: var(--color-ink);
   }
 
-  .episode-copy p + p,
-  .episode-copy ul + p {
+  .episode-copy .episode-comparison {
+    margin-block: 1.25rem 1.75rem;
+  }
+
+  .episode-copy :is(p, ul) + p {
     margin-block-start: 1em;
   }
 
@@ -79,9 +84,53 @@ const formattedDate = new Intl.DateTimeFormat("id-ID", {
     margin-block-start: 0.5em;
   }
 
+  .episode-copy pre {
+    margin-block: 1.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-surface-border);
+    border-radius: 0.5rem;
+    background: var(--color-surface-raised);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    overflow-x: auto;
+  }
+
+  .episode-copy .astro-code,
+  .episode-copy .astro-code span {
+    color: var(--shiki-light);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .episode-copy .astro-code,
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .episode-copy .astro-code span {
+      color: var(--shiki-dark);
+    }
+  }
+
+  @supports (color: light-dark(white, black)) {
+    .episode-copy .astro-code,
+    .episode-copy .astro-code span {
+      color: light-dark(var(--shiki-light), var(--shiki-dark));
+    }
+  }
+
+  .episode-copy :not(pre) > code {
+    padding: 0.125rem 0.35rem;
+    border-radius: 0.25rem;
+    background: var(--color-surface-overlay);
+    color: var(--color-ink);
+    font-size: 0.875em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
   .episode-copy a {
     color: var(--color-accent-text);
     text-decoration: underline;
     text-underline-offset: 0.18em;
+  }
+
+  .episode-copy a > code {
+    color: inherit;
   }
 </style>

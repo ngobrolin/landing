@@ -20,13 +20,13 @@ const SHOW_NAME = /ng(?:ob|bo)r(?:o)?lin\s+web/i;
 
 /**
  * Matches the show name only where it appears as a trailing credit: preceded by
- * a dash separator, optionally followed by an episode number.
+ * a dash or pipe separator, optionally followed by an episode number.
  *
  * Anchoring on the separator is what protects the four real titles that use the
  * show name as their SUBJECT - "Ngobrolin WebSocket - Ngobrolin WEB" must lose
  * the credit and keep the topic.
  */
-const TRAILING_CREDIT = /\s*[-–—]\s*ng(?:ob|bo)r(?:o)?lin\s+web(?:\s*ep\.?\s*\d+)?/i;
+const TRAILING_CREDIT = /\s*[-\u2013\u2014|]\s*ng(?:ob|bo)r(?:o)?lin\s+web(?:\s*ep\.?\s*\d+)?/i;
 
 /**
  * The title as a reader should see it, on a card or as a heading.
