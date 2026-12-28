@@ -44,6 +44,7 @@ function contentTimestamps(dataDir: string, kind: 'summaries' | 'transcripts' | 
   if (!existsSync(file)) return undefined;
   const record = JSON.parse(readFileSync(file, 'utf8'));
   if (typeof record !== 'object' || record === null) return [];
+  if (kind === 'articles' && record.companion === true) return undefined;
   const generatedAt = kind === 'articles' ? record.publishedAt : record.generatedAt;
   const stamps = [generatedAt];
   if (kind !== 'transcripts' && findUpdatedAtProblems({ generatedAt, updatedAt: record.updatedAt }, now).length === 0) {

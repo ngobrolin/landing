@@ -14,6 +14,7 @@ export interface EpisodeArticle {
   intro: string;
   publishedAt: string;
   updatedAt?: string;
+  companion?: boolean;
   comparison?: EpisodeComparison;
 }
 
@@ -28,6 +29,23 @@ export function getEpisodeArticle(videoId: string) {
 
 export function transcriptPath(slug: string) {
   return `/episodes/${slug}/transcript/`;
+}
+
+export function companionPath(slug: string) {
+  return `/episodes/${slug}/panduan/`;
+}
+
+interface SummaryNoteFrontmatter {
+  deck?: string;
+}
+
+const summaryNotes = import.meta.glob<{ frontmatter: SummaryNoteFrontmatter }>(
+  '../data/episode-notes/*.md',
+  { eager: true },
+);
+
+export function getEpisodeSummaryNoteDeck(videoId: string): string | undefined {
+  return summaryNotes[`../data/episode-notes/${videoId}.md`]?.frontmatter?.deck;
 }
 
 const markdown = import.meta.glob<string>('../data/articles/*.md', {
