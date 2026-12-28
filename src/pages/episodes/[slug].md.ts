@@ -1,5 +1,10 @@
 import type { GetStaticPaths } from 'astro';
-import { getEpisodeArticle, getEpisodeArticleText, transcriptPath } from '../../lib/episode-articles';
+import {
+  companionPath,
+  getEpisodeArticle,
+  getEpisodeArticleText,
+  transcriptPath,
+} from '../../lib/episode-articles';
 import { getEpisodes, type Episode } from '../../lib/episodes';
 import { episodeUrl, getSummary, getTranscript } from '../../lib/seo';
 
@@ -21,20 +26,22 @@ function formatDate(dateStr: string): string {
 
 function buildMarkdown(episode: Episode, siteUrl: string): string {
   const article = getEpisodeArticle(episode.videoId);
+  const primaryArticle = article && !article.companion ? article : undefined;
+  const companionArticle = article?.companion ? article : undefined;
   const pageUrl = episodeUrl(siteUrl, episode.slug);
   const youtubeUrl = `https://www.youtube.com/watch?v=${episode.videoId}`;
 
   const lines: string[] = [];
 
-  lines.push(`# ${article?.heading ?? episode.title}`);
+  lines.push(`# ${primaryArticle?.heading ?? episode.title}`);
   lines.push('');
   lines.push(`- **Episode:** ${episode.episodeNumber}`);
   lines.push(`- **Tanggal:** ${formatDate(episode.publishedAt)}`);
   lines.push(`- **YouTube:** ${youtubeUrl}`);
   lines.push(`- **Halaman:** ${pageUrl}`);
 
-  if (article) {
-    lines.push('', getEpisodeArticleText(episode.videoId, article));
+  if (primaryArticle) {
+    lines.push('', getEpisodeArticleText(episode.videoId, primaryArticle));
     if (getTranscript(episode.videoId)) {
       lines.push('', `[Baca dan cari transkrip](${new URL(transcriptPath(episode.slug), siteUrl)})`);
     }
@@ -55,6 +62,13 @@ function buildMarkdown(episode: Episode, siteUrl: string): string {
       for (const point of summary.keyPoints) {
         lines.push(`- ${point}`);
       }
+    }
+
+    if (companionArticle) {
+      lines.push('');
+      lines.push('## Artikel Pendamping');
+      lines.push('');
+      lines.push(`[${companionArticle.heading}](${new URL(companionPath(episode.slug), siteUrl)})`);
     }
 
     if (transcript?.fullText) {

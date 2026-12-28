@@ -1,0 +1,97 @@
+---
+import type { MarkdownInstance } from "astro";
+
+interface Props {
+  videoId: string;
+}
+
+const { videoId } = Astro.props;
+const notes = import.meta.glob<MarkdownInstance<{ deck?: string }>>(
+  "../data/episode-notes/*.md",
+  { eager: true },
+);
+const { Content } = notes[`../data/episode-notes/${videoId}.md`];
+---
+
+<section
+  id="ringkasan"
+  class="episode-copy episode-summary-note type-reading text-ink-body"
+  data-episode-article={videoId}
+  data-testid="episode-summary-note"
+>
+  <Content />
+</section>
+
+<script is:inline data-astro-rerun>
+  (() => {
+    const copy = document.querySelector("[data-episode-article]");
+    if (!copy || copy.dataset.seekInitialized) return;
+    copy.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest("a[href]");
+      if (!link) return;
+      const url = new URL(link.href);
+      if (url.origin !== "https://www.youtube.com" || url.pathname !== "/watch") return;
+      if (url.searchParams.get("v") !== copy.dataset.episodeArticle) return;
+      const timestamp = url.searchParams.get("t");
+      if (!timestamp || !/^\d+s$/.test(timestamp)) return;
+      const media = document.querySelector("[data-episode-media][data-media-initialized]");
+      if (!media) return;
+
+      event.preventDefault();
+      const detail = { seconds: parseInt(timestamp, 10) };
+      const audio = media.querySelector("[data-audio-panel]");
+      const rect = media.getBoundingClientRect();
+      const visible = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+      if (audio && visible < rect.height / 2) {
+        audio.dispatchEvent(new CustomEvent("ngobrolin:seek-pinned", { detail: { ...detail, timecode: link } }));
+      } else {
+        window.dispatchEvent(new CustomEvent("ngobrolin:seek-video", { detail }));
+      }
+    });
+    copy.dataset.seekInitialized = "true";
+  })();
+</script>
+
+<style is:inline>
+  .episode-summary-note h2 {
+    margin-block: 2rem 0.65rem;
+    color: var(--color-ink);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .episode-summary-note > h2:first-child {
+    margin-block-start: 0;
+  }
+
+  .episode-summary-note h3 {
+    margin-block: 1.5rem 0.4rem;
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .episode-summary-note p + p,
+  .episode-summary-note ul + p {
+    margin-block-start: 1em;
+  }
+
+  .episode-summary-note ul {
+    margin-block-start: 0.75em;
+    padding-inline-start: 1.25em;
+    list-style: disc;
+  }
+
+  .episode-summary-note li + li {
+    margin-block-start: 0.5em;
+  }
+
+  .episode-summary-note a {
+    color: var(--color-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+</style>

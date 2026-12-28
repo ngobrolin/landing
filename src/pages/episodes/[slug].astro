@@ -3,7 +3,13 @@ import Layout from "../../layouts/Layout.astro";
 import EpisodeMedia from "../../components/EpisodeMedia.astro";
 import EpisodeComparison from "../../components/EpisodeComparison.astro";
 import EpisodeArticle from "../../components/EpisodeArticle.astro";
-import { getEpisodeArticle, transcriptPath } from "../../lib/episode-articles";
+import EpisodeSummaryNote from "../../components/EpisodeSummaryNote.astro";
+import {
+    getEpisodeArticle,
+    getEpisodeSummaryNoteDeck,
+    companionPath,
+    transcriptPath,
+} from "../../lib/episode-articles";
 import Transcript from "../../components/Transcript.astro";
 import Summary from "../../components/Summary.astro";
 import { getEpisodes, formatDuration, type Episode } from "../../lib/episodes";
@@ -66,9 +72,12 @@ const nextEpisode = currentIndex > 0 ? episodes[currentIndex - 1] : null;
 const summary = getSummary(episode.videoId);
 const transcript = getTranscript(episode.videoId);
 const article = getEpisodeArticle(episode.videoId);
-const title = article?.seoTitle ?? getEpisodePageTitle(episode, summary);
-const metaDescription = article?.metaDescription ?? getMetaDescription(episode, summary);
-const schemaSummary = article ? { brief: article.intro, keyPoints: [] } : summary;
+const primaryArticle = article && !article.companion ? article : undefined;
+const companionArticle = article?.companion ? article : undefined;
+const summaryNoteDeck = getEpisodeSummaryNoteDeck(episode.videoId);
+const title = primaryArticle?.seoTitle ?? getEpisodePageTitle(episode, summary);
+const metaDescription = primaryArticle?.metaDescription ?? getMetaDescription(episode, summary);
+const schemaSummary = primaryArticle ? { brief: primaryArticle.intro, keyPoints: [] } : summary;
 const siteUrl =
     Astro.site?.toString().replace(/\/$/, "") || "https://ngobrol.in";
 
@@ -87,22 +96,22 @@ const episodeUrl = `${siteUrl}/episodes/${episode.slug}`;
 // Visible text drops the trailing show-name credit; the <title>, og:title and
 // the share text keep it.
 const displayTitle = getDisplayTitle(episode.title);
-const deck = article?.intro ?? getDeck(summary?.brief);
-const heading = article?.heading ?? displayTitle;
-if (article) breadcrumbSchema.itemListElement[2].name = heading;
+const deck = primaryArticle?.intro ?? summaryNoteDeck ?? getDeck(summary?.brief);
+const heading = primaryArticle?.heading ?? displayTitle;
+if (primaryArticle) breadcrumbSchema.itemListElement[2].name = heading;
 
-const articleSchema = article && {
+const articleSchema = primaryArticle && {
     '@context': 'https://schema.org',
     '@type': 'Article',
     '@id': `${episodeUrl}/#article`,
     mainEntityOfPage: { '@id': `${episodeUrl}/#webpage` },
-    headline: article.heading,
-    description: article.metaDescription,
+    headline: primaryArticle.heading,
+    description: primaryArticle.metaDescription,
     image: [episode.thumbnail],
     inLanguage: 'id-ID',
     author: { '@type': 'Organization', '@id': `${siteUrl}/#organization`, name: 'Ngobrolin WEB', url: `${siteUrl}/` },
-    datePublished: article.publishedAt,
-    dateModified: article.updatedAt,
+    datePublished: primaryArticle.publishedAt,
+    dateModified: primaryArticle.updatedAt,
 };
 
 const shortDate = (iso: string) =>
@@ -115,7 +124,7 @@ const shortDate = (iso: string) =>
     image={episode.thumbnail}
     imageAlt={getEpisodeImageAlt(episode.title)}
     preloadImage={optimizedThumbnail.src}
-    ogType={article ? "article" : "video.other"}
+    ogType={primaryArticle ? "article" : "video.other"}
 >
     <!-- Structured Data -->
     <Fragment slot="head">
@@ -158,12 +167,12 @@ const shortDate = (iso: string) =>
                 -->
                 <h1 class:list={["type-page text-ink", deck ? "mb-4" : "mb-6"]}>
                     {heading}
-                </h1>{article && <p class="type-meta text-ink-muted mb-3">{displayTitle}</p>}
+                </h1>{primaryArticle && <p class="type-meta text-ink-muted mb-3">{displayTitle}</p>}
                 {deck && (
                     <p class="type-lead text-ink mb-6" data-testid="episode-deck">
                         {deck}
                     </p>
-                )}{article?.comparison && <EpisodeComparison comparison={article.comparison} />}
+                )}{primaryArticle?.comparison && <EpisodeComparison comparison={primaryArticle.comparison} />}
 
                 <!-- EpisodeMedia sets the Video / Audio saja toggle on this row, so the meta line costs no extra height. -->
                 <EpisodeMedia
@@ -192,16 +201,47 @@ const shortDate = (iso: string) =>
                     boilerplate, and it carries sponsor ad copy.
                 -->
                 <div class="mt-10 md:mt-14">
-                    {article ? (
-                        <EpisodeArticle article={article} videoId={episode.videoId}
+                    {primaryArticle ? (
+                        <EpisodeArticle article={primaryArticle} videoId={episode.videoId}
                             transcriptUrl={transcript ? transcriptPath(episode.slug) : undefined} />
+                    ) : summaryNoteDeck ? (
+                        <EpisodeSummaryNote videoId={episode.videoId} />
                     ) : <Summary videoId={episode.videoId} />}
                 </div>
+
+                {companionArticle && (
+                    <aside
+                        class="mt-10 p-5 md:p-6 bg-surface-raised border border-surface-border rounded-lg"
+                        aria-labelledby="companion-article-heading"
+                        data-testid="companion-article-callout"
+                    >
+                        <p class="type-meta text-ink-muted mb-1">
+                            Artikel pendamping dari segmen episode ini
+                        </p>
+                        <h2 id="companion-article-heading" class="type-title text-ink mb-2">
+                            <a
+                                href={companionPath(episode.slug)}
+                                class="hover:text-accent-text transition underline underline-offset-4"
+                            >
+                                {companionArticle.heading}
+                            </a>
+                        </h2>
+                        <p class="type-reading text-ink-body mb-3">
+                            {companionArticle.metaDescription}
+                        </p>
+                        <a
+                            href={companionPath(episode.slug)}
+                            class="inline-flex items-center gap-1.5 type-control text-accent-text hover:text-ink transition underline underline-offset-4"
+                        >
+                            Baca panduan pendamping
+                        </a>
+                    </aside>
+                )}
             </div>
         </div>
 
         <!-- The transcript as a tool, on its own raised band like the homepage archive. -->
-        {!article && <div class:list={["mt-10 md:mt-14", transcript && "bg-surface-raised py-12 md:py-16"]}>
+        {!primaryArticle && <div class:list={["mt-10 md:mt-14", transcript && "bg-surface-raised py-12 md:py-16"]}>
             <div class="container mx-auto px-4">
                 <div class="max-w-4xl mx-auto">
                     <Transcript videoId={episode.videoId} />

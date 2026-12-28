@@ -1,0 +1,179 @@
+---
+import { getImage } from "astro:assets";
+import Layout from "../../../layouts/Layout.astro";
+import EpisodeMedia from "../../../components/EpisodeMedia.astro";
+import EpisodeComparison from "../../../components/EpisodeComparison.astro";
+import EpisodeArticle from "../../../components/EpisodeArticle.astro";
+import { getEpisodeArticle, transcriptPath } from "../../../lib/episode-articles";
+import { getEpisodes, formatDuration, type Episode } from "../../../lib/episodes";
+import {
+  generateBreadcrumbSchema,
+  getDisplayTitle,
+  getEpisodeImageAlt,
+  getTranscript,
+} from "../../../lib/seo";
+
+export function getStaticPaths() {
+  return getEpisodes()
+    .filter(({ videoId }) => getEpisodeArticle(videoId)?.companion)
+    .map((episode) => ({ params: { slug: episode.slug }, props: { episode } }));
+}
+
+interface Props {
+  episode: Episode;
+}
+
+const { episode } = Astro.props;
+const article = getEpisodeArticle(episode.videoId)!;
+const transcript = getTranscript(episode.videoId);
+const displayTitle = getDisplayTitle(episode.title);
+const duration = formatDuration(episode.duration);
+const formattedEpisodeDate = new Date(episode.publishedAt).toLocaleDateString(
+  "id-ID",
+  {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  },
+);
+const optimizedThumbnail = await getImage({
+  src: episode.thumbnail,
+  width: 640,
+  height: 360,
+  format: "webp",
+});
+const siteUrl =
+  Astro.site?.toString().replace(/\/$/, "") || "https://ngobrol.in";
+const episodeUrl = `${siteUrl}/episodes/${episode.slug}/`;
+const pageUrl = `${episodeUrl}panduan/`;
+const breadcrumbSchema = generateBreadcrumbSchema(episode, siteUrl);
+breadcrumbSchema.itemListElement.push({
+  "@type": "ListItem",
+  position: 4,
+  name: article.heading,
+  item: pageUrl,
+});
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${pageUrl}#article`,
+  mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+  headline: article.heading,
+  description: article.metaDescription,
+  image: [episode.thumbnail],
+  inLanguage: "id-ID",
+  author: {
+    "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
+    name: "Ngobrolin WEB",
+    url: `${siteUrl}/`,
+  },
+  datePublished: article.publishedAt,
+  dateModified: article.updatedAt ?? article.publishedAt,
+};
+---
+
+<Layout
+  title={article.seoTitle}
+  description={article.metaDescription}
+  image={episode.thumbnail}
+  imageAlt={getEpisodeImageAlt(episode.title)}
+  preloadImage={optimizedThumbnail.src}
+  ogType="article"
+>
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(breadcrumbSchema)}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(articleSchema)}
+    />
+  </Fragment>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <article class="pt-8 md:pt-12 pb-12 md:pb-16">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+        <nav aria-label="Breadcrumb" class="mb-5">
+          <ol class="flex items-center gap-2 type-meta text-ink-muted">
+            <li>
+              <a href="/" class="hover:text-ink transition">Beranda</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a href="/episodes/" class="hover:text-ink transition">Episode</a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <a
+                href={`/episodes/${episode.slug}/`}
+                class="hover:text-ink transition"
+              >
+                EP {episode.episodeNumber}
+              </a>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li class="text-ink truncate min-w-0" aria-current="page">
+              {article.heading}
+            </li>
+          </ol>
+        </nav>
+
+        <p class="type-meta text-ink-muted mb-3">
+          Artikel pendamping · Dari segmen di{" "}
+          <a
+            href={`/episodes/${episode.slug}/`}
+            class="text-accent-text underline underline-offset-2 hover:text-ink transition"
+          >
+            EP {episode.episodeNumber}: {displayTitle}
+          </a>
+        </p>
+        <h1 class="type-page text-ink mb-4">{article.heading}</h1>
+        <p class="type-lead text-ink mb-6" data-testid="companion-intro">
+          {article.intro}
+        </p>
+        {article.comparison && (
+          <EpisodeComparison comparison={article.comparison} />
+        )}
+
+        <EpisodeMedia
+          episode={episode}
+          displayTitle={displayTitle}
+          thumbnail={optimizedThumbnail.src}
+        >
+          <p slot="lead" class="type-meta text-ink-muted tabular-nums">
+            <span class="font-bold text-ink">EP {episode.episodeNumber}</span>
+            <span aria-hidden="true"> · </span>
+            <time datetime={episode.publishedAt}>{formattedEpisodeDate}</time>
+            {duration && (
+              <>
+                <span aria-hidden="true"> · </span>
+                {duration}
+              </>
+            )}
+          </p>
+        </EpisodeMedia>
+
+        <div class="mt-10 md:mt-14">
+          <EpisodeArticle
+            article={article}
+            videoId={episode.videoId}
+            transcriptUrl={transcript ? transcriptPath(episode.slug) : undefined}
+          />
+        </div>
+
+        <p class="mt-10 pt-6 border-t border-surface-border type-meta text-ink-muted">
+          Kembali ke ringkasan lengkap episode:{" "}
+          <a
+            href={`/episodes/${episode.slug}/`}
+            class="text-accent-text underline underline-offset-2 hover:text-ink transition"
+          >
+            EP {episode.episodeNumber}: {displayTitle}
+          </a>
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

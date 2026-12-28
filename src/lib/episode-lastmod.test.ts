@@ -97,6 +97,13 @@ describe('getEpisodeLastModified with invalid dates', () => {
     expect(lastmod('2024-01-10T12:00:00Z')).toBe('2026-04-02T00:00:00.000Z');
   });
 
+  it('ignores companion articles when computing episode lastmod', () => {
+    write('articles', { companion: true, publishedAt: '2026-11-20T00:00:00Z', updatedAt: '2026-11-21T00:00:00Z' });
+    write('summaries', { generatedAt: '2026-08-26T00:00:00Z', updatedAt: '2026-11-14T00:00:00Z' });
+    write('transcripts', { generatedAt: '2026-11-15T00:00:00Z' });
+    expect(lastmod('2024-01-10T12:00:00Z')).toBe('2026-11-15T00:00:00.000Z');
+  });
+
   it('keeps legacy data unchanged: Z timestamps, no updatedAt', () => {
     write('summaries', { generatedAt: '2026-08-26T00:00:00Z' });
     write('transcripts', { generatedAt: '2026-05-13T12:50:22.193Z' });
